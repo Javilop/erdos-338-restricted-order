@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Recognizing equality of additive orders from a fixed pattern of sums"
+title: "Er Magnific: Recognizing equality of additive orders from a fixed pattern of sums"
 type: software
 message: "Please cite the relevant paper and the exact code revision, including the upstream results it uses."
 authors:
@@ -13,7 +13,7 @@ preferred-citation:
   authors:
     - family-names: Lopez
       given-names: Javi
-  title: "Recognizing equality of additive orders from a fixed pattern of sums"
+  title: "Er Magnific: Recognizing equality of additive orders from a fixed pattern of sums"
   year: 2026
   url: "https://github.com/Javilop/erdos-338-restricted-order/blob/main/paper.pdf"
 references:

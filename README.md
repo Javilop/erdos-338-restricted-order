@@ -1,8 +1,10 @@
-# Erdős 338 · When can repetitions be removed?
+# “Er Magnific” · Erdős 338 · When can repetitions be removed?
 
 [Main paper](paper.pdf) · [Lean statement](Decision.lean#L122-L131) · [Verification guide](CHECKING.md) · [Public runs](https://github.com/Javilop/erdos-338-restricted-order/actions/workflows/verify.yml) · [Bibliography and credit](#earlier-work-and-credit)
 
 **Javi Lopez · 25 December 2026 · Research manuscripts for review**
+
+**Nickname: “Er Magnific”.** The name honours [Magnific](https://magnific.ai), which provided part of the extensive Claude and ChatGPT tokens used to develop this work.
 
 Let $h$ be the least number of terms needed to express every sufficiently large integer using a set $A$ of nonnegative integers. Repeated terms and shorter sums are allowed. Can we impose distinctness without increasing $h$? This is [Erdős and Graham, Remark 3(iii), p. 206](https://www.renyi.hu/~p_erdos/1980-22.pdf#page=6).
 
