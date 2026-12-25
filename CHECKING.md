@@ -1,6 +1,6 @@
 # Verification guide
 
-The formal object for part (iii) is the last theorem of [Decision.lean](Decision.lean). It uses the two order functions, not just upper bounds for them. The file [Together.lean](Together.lean) puts this statement next to the first two, whose proofs and definitions come from Rahim Iqbal. The proposed right hand side of the final equivalence is ours. Its mathematical interest has to be judged in addition to checking that the equivalence holds.
+The formal object for part (iii) is the last theorem of [Decision.lean](Decision.lean). It uses the two order functions, not just upper bounds for them. The file [Together.lean](Together.lean) puts this statement next to the first two, whose proofs and definitions come from Rahim Iqbal. The right hand side of the final equivalence is ours. Its mathematical interest has to be judged in addition to checking that the equivalence holds. The negative answer to (iii) stated in the [README](README.md) rests on the difference hierarchy theorems listed below, with the scope given in the [rank paper](papers/rank.pdf).
 
 ## Run locally
 
