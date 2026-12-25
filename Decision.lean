@@ -4,8 +4,8 @@ import LinearRule
 import Derivative
 import FixedLaw
 
-/-! A condition in terms of values of one-variable polynomials and signed differences.
-No coverage or distinctness tests occur in its definition. -/
+/-! Two exact conditions. The first, in namespace Hausdorff, bounds a variation of one-variable polynomial tables;
+by count_rule the bound counts the missing integers. The catalogue answer at the end uses the petal transversal test of FixedLaw.lean. -/
 noncomputable section
 namespace Erdos338.Hausdorff
 open Finset Filter
