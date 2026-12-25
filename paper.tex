@@ -1,0 +1,1163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Recognizing equality of additive orders from a fixed pattern of sums},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 338(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}A fixed pattern of sums}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 25 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\github}{\href{https://github.com/Javilop/erdos-338-restricted-order}{\texttt{Javilop/erdos-338-restricted-order}}}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{\texttt{#2}}}
+\newcommand{\titlepagehead}[1]{%
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 25 December 2026}
+\end{center}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.022}
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+
+\newcommand{\hp}{\widehat h}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bin}[2]{\tbinom{#1}{#2}}
+\newcommand{\nat}{\mathbb N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Om}{\Omega}
+\newcommand{\nred}{\normalfont\color{rust}\sffamily}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\labelset}[1]{\{#1\}}
+\begin{document}
+\titlepagehead{Recognizing equality of additive orders\\[2pt]
+from a fixed pattern of sums}
+
+\begin{abstract}
+Let $A$ be an arbitrary asymptotic basis of ordinary order $h$.
+Choose any $k>h$. We give a fixed pattern of at most $5k$ comparisons
+of groups of $k$ rows that characterizes equality with the restricted
+order. It defines a hypergraph of
+bounded rank on $A$. The orders agree exactly when a finite
+set of vertices meets all edges. We prove a finite inverse
+theorem for subset sums and give two such tests with different
+quantitative content. For one test the size of the cover bounds
+the number of gaps. For the other, even an empty cover is compatible
+with arbitrarily many gaps and no computable bound from a program
+for the basis. We give explicit certificates for triangular numbers
+and modular obstructions for squares with the odd terms translated.
+\end{abstract}
+
+\section{The question}
+
+Let $h(A)$ be the least $h$ such that every sufficiently large integer
+is a sum of at most $h$ elements of $A\subseteq\N$, with repetitions
+allowed. Use $\hp(A)$ when the summands must be distinct, and set
+either order to $\infty$ when it does not exist. We take $0\in\N$.
+Removing zero from $A$ leaves both orders unchanged. Throughout,
+assume $h=h(A)<\infty$.
+
+\EG~\cite[p.~206, Remark 3(iii)]{EG} ask for necessary and sufficient
+conditions for $h(A)=\hp(A)$. Their two examples are the positive
+squares, with orders $4,5$, and the positive triangular numbers, with
+orders $3,3$. The separate questions about finiteness of the restricted
+order and a bound in terms of $h$ have answers due to Chen, Yang and
+Zhao~\cite{CYZ} and Iqbal~\cite{Iq}. We use them only to put all
+three statements together in the accompanying formal development.
+
+A condition that tests the existence of a distinct representation
+of each integer in turn would leave the main difficulty intact.
+We instead define a configuration on the elements of $A$. Its
+building blocks are ordinary words of length at most $h$ sharing
+some fixed entries. A successful configuration uses one simple
+output word. There is no prescribed sum for this word, and no
+comparison in the configuration pairs it with an input word.
+
+\hd{Scope.}
+The criterion is infinitary. With $h$ supplied, the size of each
+configuration is fixed, but a cover has to work throughout the
+basis. Section~\ref{sec:scope} explains the quantitative distinction
+between our two tests. Section~\ref{sec:examples} treats the two
+classical examples. The main equivalence uses elementary combinatorics
+and has a proof in Lean.
+
+\clearpage
+\section{The configuration}\label{sec:config}
+
+A \emph{word} is a finite multiset of elements of $A$. Write $|X|$
+for its length, $X(a)$ for a multiplicity, $\wt(X)=\sum_a aX(a)$
+for its weight, and $X+Y$ for multiset sum. A word is \emph{simple}
+when its multiplicities are at most one. Sets can be viewed as
+simple words. We use $[k]=\{1,\ldots,k\}$.
+
+\begin{definition}[Input]
+A sunflower of budget $h$ consists of a root word $R$ and nonempty
+petals $P_i$, $i\in I$, on positive elements of $A$. The supports of
+the petals are pairwise disjoint and avoid the support of $R$.
+Put $X_i=R+P_i$ and require $|X_i|\le h$.
+A petal is \emph{active} if there is no finite $C\subseteq A$ with
+\[
+ |C|+|P_i|\le h,\qquad C+P_i\ \text{simple},\qquad \wt(C)=\wt(R).
+\]
+Require all petals to be active. A repeated entry in a petal suffices.
+\end{definition}
+
+The root comparison uses at most $h-1$ summands on either side.
+For an infinite family with simple petals of the same size, any
+one eligible simple replacement of the root misses all but finitely
+many petals. This explains the role of the root.
+
+\begin{definition}[Pattern]\label{def:pattern}
+Take $2k+1$ positions in two disjoint sets $E=\{e_i:i\in[k]\}$,
+$F=\{f_i:i\in[k]\}$ and one marked position $z$. Use $U-a+b$ to
+denote replacement of $a\in U$ by $b\notin U$. Define $\cT_k$ by
+the following list of $k$-sets, dropping duplicates.
+\[
+\begin{array}{ll}
+ L_j=\{f_1,\ldots,f_j,e_{j+1},\ldots,e_k\} & 0\le j\le k,\\
+ D_i=E-e_i+f_i & 1\le i\le k,\\
+ A_i=E-e_i+z,\quad B_i=F-f_i+z,\quad C_i=E-e_i+f_1 & 1\le i\le k .
+\end{array}
+\]
+Here $L_0=E$, $L_k=F$ and $D_1=L_1=C_1$, so $|\cT_k|\le5k-1$.
+\end{definition}
+
+\begin{definition}[Display]\label{def:display}
+Assign a word $Y_p$ of length at most $h$ to each position.
+Require $Y_z$ to be simple. Choose an injection
+$\phi:\cT_k\to\bin Ik$. For each $T\in\cT_k$ form
+\[
+ U_T=\sum_{i\in\phi(T)}X_i,\qquad V_T=\sum_{p\in T}Y_p.
+\]
+We require only the following two tests on each pair.
+\begin{equation}\label{eq:groups}
+ \wt(U_T)=\wt(V_T),\qquad
+ \#\{a:U_T(a)>V_T(a)\}\ge k.
+\end{equation}
+\end{definition}
+
+The second test survives cancellation and division of the coefficient
+vector by its greatest common divisor. We call the maximum of the two
+remaining lengths the primitive order. Every comparison in
+\eqref{eq:groups} has primitive order at least $k$. This statement
+concerns individual queries. It places no restriction on what can
+be deduced by combining their answers.
+
+
+\clearpage
+\section{The characterization}\label{sec:main}
+
+Fix $k>h=h(A)$ and put
+\[
+           w=2k+1,\qquad q=(2h+1)w+1 .
+\]
+On vertex set $A$, form the hypergraph $\mathcal H$ of rank at most
+$hq$ as follows. For each active sunflower with $q$ petals and no
+display, include the edge
+\[
+                         \bigcup_{i=1}^{q}\supp(P_i).
+\]
+The root does not contribute to the edge. For $\mathcal H_s$ include
+only \emph{spaced} inputs, indexed so that
+$i<j$, $a\in P_i$, $b\in P_j$ imply $ha<b$.
+
+\begin{theorem}\label{thm:main}
+The following are equivalent.
+\begin{enumerate}
+\item $\hp(A)=h$.
+\item Some finite subset of $A$ meets every edge of $\mathcal H$.
+\item Some finite subset of $A$ meets every edge of $\mathcal H_s$.
+\item Every countably infinite active sunflower has a display.
+\item Finite active sunflowers without a display have bounded size.
+\end{enumerate}
+For (2) and (3), any $q\ge (2h+1)w$ works. One may also allow a
+challenger to select any family of at most $5k$ groups on the same
+positions, requiring a cover that works for all those choices.
+\end{theorem}
+
+For a given finite input all comparisons are finite. In a display
+every used output entry is at most the sum of the $k$ largest input
+weights. Unused rows may be empty. Every entry needed for a root
+check is at most $\wt(R)$.
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=0.84cm]
+\tikzset{pt/.style={circle,draw=teal,fill=sea,minimum size=7.6mm,
+  inner sep=0pt,text=ink},lab/.style={font=\small\sffamily,text=muted}}
+\foreach \i in {1,2,3,4}{
+  \draw[muted!55,line width=.6pt] (\i,1.3)--(\i,-.2);
+  \node[pt] at (\i,1.3) {$e_{\i}$};
+  \node[pt] at (\i,-.2) {$f_{\i}$};
+}
+\node[pt,fill=ink,draw=ink,text=white] at (5.15,.55) {$z$};
+\node[lab,anchor=east] at (.4,1.3) {$E$};
+\node[lab,anchor=east] at (.4,-.2) {$F$};
+\node[lab,anchor=west] at (6,.55) {one marked position};
+\draw[teal,line width=.8pt,->] (5.92,.55)--(5.58,.55);
+\node[lab,anchor=west] at (6,1.3) {exchange positions in pairs};
+\node[lab,anchor=west] at (6,-.2) {then use the three stars};
+\end{tikzpicture}
+
+\small\color{muted}The pattern for $k=4$ has nine positions.
+Each line joins the two entries of a diagonal exchange.
+\end{center}
+
+The following stronger separation property of weights is used
+only in the inverse proof. Neither hypergraph tests it.
+
+\begin{definition}
+Call a sequence of label weights $x_j$ \emph{separated at $k$} if
+for all $k$-sets $a,b,c,d$ of labels,
+\[
+ x(a)+x(b)=x(c)+x(d) \quad\Longrightarrow\quad
+ {\bf1}_a+{\bf1}_b={\bf1}_c+{\bf1}_d,\qquad
+ x(a)=\sum_{j\in a}x_j .
+\]
+This holds in particular for a $B_{2k}$ sequence, where sums of
+$2k$ labels with repetitions determine their multiset.
+\end{definition}
+
+\begin{lemma}[Recovery of a marked weight]\label{lem:recover}
+Let $t_p$ be real weights on the $2k+1$ positions, and $x_j$ real
+weights separated at $k$. If an injection of $\cT_k$ into $k$-sets
+of labels satisfies $x(\phi(T))=\sum_{p\in T}t_p$ for all $T$ in
+the pattern, then $t_z=x_u$ for a label in one of the images.
+\end{lemma}
+
+\clearpage
+\begin{proof}
+Identify sets with incidence vectors when we add or subtract them.
+Any equality $T+T'=V+V'$ between two sums of two groups transports
+under $\phi$ to the corresponding vector equality, by separation.
+Put $H=\phi(E)$, $K=\phi(F)$ and $H_i=\phi(D_i)$.
+
+\hd{Diagonal exchanges.}
+The path $L_0,\ldots,L_k$ satisfies
+\[
+           H+\phi(L_i)=H_i+\phi(L_{i-1}).
+\]
+On each coordinate of $H$, this says that the indicator of a
+missing label in $\phi(L_i)$ is the sum of the missing indicators
+in $H_i$ and $\phi(L_{i-1})$. Thus the sets $H\setminus H_i$ are
+pairwise disjoint and avoid $K$. Each is nonempty since
+$D_i\ne E$ and the map is injective. There are $k$ such sets
+inside $H$ of size $k$. They are singletons $\{a_i\}$ exhausting
+$H$, and $H\cap K=\varnothing$.
+
+\hd{Three stars.}
+We have
+\[
+ H_i+\phi(B_i)=K+\phi(A_i),\qquad
+ \phi(A_1)+\phi(C_i)=\phi(C_1)+\phi(A_i).
+\]
+By the first identity $H\setminus\{a_i\}\subseteq\phi(A_i)$.
+Choose $u\in\phi(A_1)\setminus\phi(C_1)$ by injectivity.
+The second identity puts $u$ in every $\phi(A_i)$. If $u=a_i$
+then $\phi(A_i)=H$, again impossible. Thus $u\notin H$ and
+\[
+              \phi(A_i)=H-a_i+u,\qquad
+              t_{e_i}+x_u=x_{a_i}+t_z .
+\]
+Sum the latter equalities over $i$. The $t_{e_i}$ and $x_{a_i}$
+have equal total by the group $E$, so $t_z=x_u$.
+\end{proof}
+
+\begin{lemma}[Extraction]\label{lem:extract}
+If $\hp(A)>h$, for any fixed $k\ge2$ there is an infinite active
+sunflower with weights separated at $k$, none of which is the
+weight of a simple word of length at most $h$.
+\end{lemma}
+\begin{proof}
+Choose one ordinary word on positive entries for each sufficiently
+large integer with no such simple expression. We have an infinite
+family of distinct words of length at most $h$. Choose a common
+subword $R$ of maximum length among those occurring in infinitely
+many of these words. In the corresponding family, any fixed symbol
+occurs in only finitely many residual words, since otherwise $R$
+could be enlarged. Discard empty residuals and any meeting $R$.
+
+Greedily take residuals $P_i$ avoiding all earlier ones. At each step
+only finitely many choices are forbidden. We may also require each
+new weight to exceed $2k$ times the sum of all earlier weights.
+The last index with a nonzero multiplicity difference then rules out
+a collision of two unequal multisets of $2k$ weights. All petals
+are active, since a root repair would give a simple expression.
+\end{proof}
+
+The extraction is a bounded multiset version of the sunflower
+argument of Erd\H{o}s and Rado~\cite{ER}. The separation factor
+can be made as large as desired.
+
+
+\clearpage
+\begin{lemma}[Private symbols]\label{lem:private}
+If at least $(2h+1)w$ rows of an active sunflower admit simple
+words of the same weight within budget $h$, then there is a display.
+In fact the \emph{same} assignment works on all $k$-sets of the
+$w$ positions, and all its output words are simple.
+\end{lemma}
+\begin{proof}
+For these rows choose simple words $S_i$ of the indicated weights.
+Some $a_i\in P_i$ has $S_i(a_i)<P_i(a_i)$. Otherwise we could remove
+$P_i$ from $S_i$ and use the remainder as $C$ in the root test.
+The $a_i$ are distinct. Draw an arrow from $j$ to $i\ne j$ if
+$a_i\in S_j$. Each vertex has at most $h$ outgoing arrows. Each
+nonempty induced subgraph has a vertex with at most $h$ incoming
+arrows as well, by averaging. Selecting it and deleting it and
+its neighbors removes at most $2h+1$ vertices. Repeat to find
+$w$ independent vertices.
+
+Assign one selected index $g(p)$ to each position and put
+$Y_p=S_{g(p)}$. Use $\phi(T)=g(T)$, the set of assigned indices.
+For a group of $k$ positions the $k$ private symbols are all in
+strict surplus, because no other selected output contains them.
+The total weights agree by construction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume (1) and choose $N$ such that all integers at least $N$ have
+simple words of length at most $h$. The finite set $A\cap[1,N)$
+meets every edge of $\mathcal H$. Otherwise each of the $q$ nonempty
+petals contributing to a disjoint edge has all symbols at least
+$N$. Lemma~\ref{lem:private} gives a display, a contradiction.
+This proves (2), and (2) implies (3).
+
+If (1) fails, use Lemma~\ref{lem:extract}. Its infinite sunflower
+has no display on any subfamily. Indeed, apply Lemma~\ref{lem:recover}
+with $x_i=\wt(X_i)$ and $t_p=\wt(Y_p)$. The simple word $Y_z$
+would have the weight of an input row. Given any proposed finite
+cover, we can choose $q$ petals disjoint from it, each with all its
+entries exceeding $h$ times every earlier petal symbol. This uses
+disjointness and the finiteness of every initial segment. The
+resulting edge contradicts (3).
+
+The same extraction contradicts (4) and (5). Under (1), at most
+$N$ rows have weight below $N$, by disjointness of petals on
+positive symbols. Lemma~\ref{lem:private} proves (4) and (5).
+It also proves the version with a choice of groups since it works
+simultaneously on the full layer. For the converse it is enough
+that the challenger can choose $\cT_k$.
+\end{proof}
+
+\hd{Quantifiers.}
+A cover need not avoid the root or apply to separate words taken
+in isolation. A display can use different assignments in different
+groups. The next example shows why the inverse step is needed.
+
+\clearpage
+\section{What a finite comparison can detect}\label{sec:finite}
+
+\begin{example}[Every row can fail]\label{ex:every}
+Fix $h\ge3$, $k>h$ and put $m=(h-1)k$. Include all positive
+multiples of $m$. For each tag $a=1,\ldots,k$ also include
+$a+mu$, $0\le u<h$, with two exceptions. Omit tag $k-2$
+entirely, and at tag $k-1$ retain only $k-1$.
+
+Every sufficiently large sum with at most $h+1$ entries needs a
+multiple of $m$. Write a residue as $ak+b$, $0\le a\le h-2$,
+$0\le b<k$. For $b\ne k-2$, one can use $a$ tags $k$ and tag
+$b$ when positive. For $b=k-2$, use $1,k-3$ in its place,
+with distinct lifts even if they coincide. These choices use at
+most $h-1$ finite terms except at residue $m-2$. There we can
+use $h-3$ copies of $k$ and two of $k-1$ ordinarily, while
+$h-1$ distinct finite terms cannot work. The deficit from the
+maximum $(h-1)k$ is two, requiring the missing tag or two
+different labels of tag $k-1$. Fewer finite terms fall short.
+The first construction with $h$ distinct finite terms handles
+this last residue as well. The orders are $h,h+1$.
+
+Take the root $R$ consisting of $h-3$ copies of $k$ and two
+copies of $k-1$. For petals take $\{mi\}$ for consecutive
+sufficiently large indices, starting with an even index. Every
+input weight is $m(i+1)-2$, so all the rows fail to have simple
+lifts in budget $h$. For each of $w$ even indices whose successors
+are present, use the simple output
+\[
+           Y_i=\{m(i+1),h-3\}
+\]
+with the second entry omitted at $h=3$. The positive entry $h-3$
+when needed is an allowed tag. Map each $k$-set of the chosen
+even indices to itself with the \emph{least} index replaced by its
+successor. This is injective, since the sole odd index recovers
+the change. The input total rises by $m$, exactly balancing $k$
+output increments of $h-1$. The positive surplus contains $k-1$
+as a label and the $k-1$ retained even-index petals.
+
+Thus all groups pass, with no possible matching of the individual
+weights. The interval can have any sufficiently large length,
+including $q$ for Theorem~\ref{thm:main}. This calculation also
+appears in the quantitative companion~\cite{overlap}.
+\end{example}
+
+\hd{A smallest concrete instance.}
+With $h=3$, $k=4$, the alphabet is the positive multiples of eight
+together with $1,9,17,3,4,12,20$. The root is $3+3$. For example
+the four even indices $100,102,104,106$ match the input indices
+$101,102,104,106$. The four output weights are $808,824,840,856$.
+Their sum is $3328$. All input weights are six modulo eight.
+
+
+\clearpage
+\subsection{How many groups and positions are needed?}
+
+The recovery lemma is related to the reconstruction problem for
+subsets of a fixed size~\cite{SS}. There one typically starts with
+the complete multiset of subset sums. Here a small prescribed
+subfamily embeds in a possibly larger set of sums. One needs just
+one marked weight. The transport of each binary incidence
+coordinate is also related to Boolean functions of degree one
+on the full Johnson layer~\cite[\S3]{FI}. The proof above uses only
+the specified comparisons.
+
+\begin{proposition}\label{prop:lower}
+A single family of $k$-sets forcing even one coincidence between
+position and label weights in Lemma~\ref{lem:recover} needs at
+least $2k+1$ positions and at least $k+2$ groups. Both bounds
+still apply if the label weights have the $B_{k^2}$ property.
+\end{proposition}
+\begin{proof}
+For at most $2k$ positions, pad to $2k$ and take $v_j=b^j$ for
+$j=0,\ldots,2k-1$, with $b>k^2+2k$ a multiple of $k$. Put
+\[
+ M=kb^{2k},\quad x_j=M+kv_j,\qquad
+ t_j=M+\sum_{\ell=0}^{2k-1}v_\ell-kv_j.
+\]
+Complementation matches every group. The $x_j$ have the desired
+separation by digits, and no $t_j$ agrees with an $x_i$ modulo $k$.
+This is the classical reflection at twice the subset size.
+
+For $1\le l\le k+1$ groups choose at most $l-1$ positions $U$
+distinguishing them by intersection. Start with no positions and
+split a nonsingleton class until all classes are singletons.
+Give each $i\in U$ two private labels $p_i<q_i$. Include $k-|U|$
+more labels common to every group. Match a group by taking $q_i$
+when it contains $i$, and $p_i$ otherwise, together with all common
+labels. Let $D$ be the labels for the empty set under this rule,
+$P=\sum_{j\in D}v_j$, where we use the same powers with as many
+indices as needed. Put $x_j=kv_j$ and
+\[
+  t_i=P+k(v_{q_i}-v_{p_i})\quad(i\in U),\qquad t_i=P\quad(i\notin U).
+\]
+The rule is injective and matches sums. Equality $t_i=x_j$ would
+give $P+kv_a=kv_j+kv_c$ for some $a,c$, allowing $a=c$. There
+are no carries, and the digits of $P$ on $D$ are one modulo $k$.
+This is impossible. The empty family plainly cannot suffice.
+\end{proof}
+
+The minimum width is attained exactly in Theorem~\ref{thm:main}.
+The companion on short families~\cite{width} reduces the number of
+groups at that width to $k+(2+o(1))\log k/\log\log k$ for
+$B_{k^2}$ inputs, and proves a general lower bound of $k+4$.
+This stronger separation is available at no cost in the extraction
+lemma, by increasing the factor there. Thus for the application the
+leading constants in both lower bounds are attainable simultaneously.
+
+\clearpage
+\subsection{A finite estimate for omitted groups}\label{sec:noise}
+
+For $l\ge w$, take position weights $t_1,\ldots,t_l$ and any
+collection $\G$ of $k$-sets of these positions. Suppose the map
+$\phi$ on $\G$ is injective, preserves sums and takes values in
+$k$-sets of labels separated at $k$. Write
+\[
+ \eta=1-\frac{|\G|}{\binom lk},\qquad
+ L=\{p:t_p\ne x_j\ \text{for all }j\text{ used by }\phi\}.
+\]
+\begin{proposition}\label{prop:noise}
+One has $|L|/l\le 5k\eta$.
+\end{proposition}
+\begin{proof}
+Place a copy of $\cT_k$ in the $l$ positions by a uniform random
+injection. Its marked point is uniform, and each group is uniform
+on the $k$-sets. Whenever the marked point lies in $L$, at least
+one group must be absent from $\G$, by Lemma~\ref{lem:recover}.
+The union bound proves the estimate.
+\end{proof}
+
+Here is a version allowing repeated entries even in every output
+row at the start of the test. Use one function $c:A\to[h]$ for the
+whole output. Define
+\[
+       D=\sum_{p=1}^l\left(|Y_p|-|\{c(a): a\in Y_p\}|\right).
+\]
+The deficit of a word is zero precisely when its occurrences use
+different colors. Each nonsimple word costs at least one.
+
+\begin{corollary}\label{cor:budget}
+In the bounded-size-of-obstructions formulation (5) of
+Theorem~\ref{thm:main}, one may instead ask for any $l\ge w$ output
+rows of length at most $h$, the same injection and comparisons
+\eqref{eq:groups} on a family $\G$ of their $k$-sets, and a coloring
+with
+\[
+                          D/l+5k\eta<1 .
+\]
+This test implies the version with $D=\eta=0$ on every sufficiently
+large input. Even $l$ proportional to the input size is then possible.
+\end{corollary}
+\begin{proof}
+On the separated bad family every simple output has weight outside
+the input. Thus $|L|\ge l-D$, contradicting Proposition~\ref{prop:noise}.
+Conversely, using the notation of Lemma~\ref{lem:private}, select
+at least $1/(2h+1)$ of the repairable inputs with private symbols.
+Independently color all used labels uniformly with $h$ colors.
+A given simple row of length at most $h$ has distinct colors with
+probability at least $h!/h^h$. Retain a realization with at least
+that fraction of the rows. All groups on the retained rows match
+with private symbols and no deficit.
+\end{proof}
+
+A variant with a fixed tolerance $D/l\le1/2$ and $\eta<1/(10k)$
+follows. In the formal development, a simultaneous coloring and
+selection argument gives the explicit retained fraction
+$1/(2(2h)^{h+1})$ for large inputs. The sharper asymptotic overlap
+law in~\cite{overlap} uses its own column costs and eligibility rule.
+
+
+\clearpage
+\section{What can be bounded from a certificate?}\label{sec:scope}
+
+Let $\tau,\tau_s$ denote the minimum cover sizes of $\mathcal H$
+and $\mathcal H_s$ respectively, with value $\infty$ when there
+is no finite cover. Let $M$ count the positive-entry words of length
+at most $h$ with no simple lift of the same weight within this
+budget. In this section we use the particular family in
+Definition~\ref{def:pattern}.
+
+\begin{theorem}\label{thm:scope}
+For $h\ge2$ and $k>h$ we have $\tau_s\le\tau\le hM$. Moreover,
+when $\tau$ is finite, $M$ is bounded by an explicit primitive
+recursive function of $h,k,\tau$. In contrast, there are uniformly
+computable, ultimately periodic examples of orders $h,h$ with
+$\tau_s=0$ on which there is no computable upper bound from an
+index for membership on any of the following quantities.
+\begin{itemize}
+\item $\tau$, $M$ or the number of different weights counted by $M$.
+\item A cutoff beyond which every integer is a sum of at most $h$
+      distinct elements.
+\end{itemize}
+Here the program for membership is supplied without a starting point
+for eventual periodicity. The empty spaced cover is supplied.
+\end{theorem}
+
+\begin{proof}[Proof of the bounds]
+Inclusion gives the first inequality. Take the support of all words
+counted by $M$ as a cover for the second. Any missed configuration
+would have all rows liftable, and Lemma~\ref{lem:private} would apply.
+Put
+\[
+ B=(q+1)^{4k}+1,\qquad l=\tau+qB,\qquad
+ f(0,r)=1,\quad f(d,r)=d(r-1)f(d-1,r+1).
+\]
+We claim $M\le\sum_{d=0}^h f(d,l)$. More than $f(d,r)$ distinct
+words of fixed length $d$ contain an $r$-petal sunflower. To see
+this, take a maximal disjoint family. If it has fewer than $r$ rows,
+its union of supports has size at most $d(r-1)$. Some symbol
+appears in more than $f(d-1,r+1)$ words. Strip one occurrence and
+use induction. At most one of the resulting $r+1$ petals contains
+this symbol. Discard such a petal if necessary and restore the
+occurrence in the root. The case $d=0$ is vacuous.
+
+Thus a violation would give $l$ failed rows in a sunflower, all active.
+At least $qB$ petals avoid a fixed minimum cover. If some weight $n$
+appears $q$ times there, a display on these rows would give
+$t_z=n$ by adding the equations for the $A_i$ and subtracting $k-1$
+copies of the equation for $E$. This is impossible. Otherwise at
+least $B$ different weights occur. Choose $q$ of them forming a
+$B_{2k}$ set greedily. A new collision with unequal multiplicities
+of the next symbol determines its weight uniquely. There are at most
+$(q+1)^{4k}$ pairs of ordered tuples, including those excluding
+previously chosen weights by repetition. Equal multiplicities cancel
+and give no new collision. Lemma~\ref{lem:recover} now excludes a
+display. Either way a missed edge contradicts the cover.
+\end{proof}
+
+\clearpage
+\subsection{An arbitrarily large block invisible to the spaced cover}
+
+We adapt the residue construction in~\cite{overlap}, compressing
+the variable sites into a single short interval. Write
+\[
+ R_0=4h^2,\qquad J=4R_0,\qquad m=hJ-R_0+1,\qquad H=\binom h2 .
+\]
+Use the positive labels $mu+a$ in either of the following ranges.
+\[
+ \begin{array}{c|c}
+  \text{tag }a&\text{quotient }u\\ \hline
+  R_0\le a\le J & u\ge0\\
+  1\le a<R_0 & 0\le u\le H .
+ \end{array}
+\]
+Choose an integer $L>10h(H+1)$ and a finite $U\subset[L,5L/4]$
+with no nonconstant three-term arithmetic progression. For each
+$u\in U$ add $c_u=mu+R_0/2$ and remove $2c_u$. Allow $U$ empty.
+
+\hd{Simple lifts away from the deleted labels.}
+The sums of $v$ different tags from $[R_0+1,J]$ fill
+\[
+       [v(R_0+1)+\tbinom v2,\ vJ-\tbinom v2].
+\]
+Starting with the first $v$ tags, repeatedly increase any tag
+that can be increased by one while preserving strict order.
+The intervals for $1\le v\le h$ meet or are adjacent since
+$vJ+1\ge(v+1)(R_0+1)+v^2$ for $v<h$, and they reach $m$.
+Raising one quotient covers all positive numbers of residues
+$R_0+1,\ldots,m-1$ and zero. Residue $R_0$ itself is available
+outside deletions. For residue $1\le a<R_0$ and quotient $v$
+use the singleton when $v\le H$. Otherwise take $h$ tags
+$J-(R_0-1-a),J,\ldots,J$ of total $m+a$, with distinct quotients
+$0,\ldots,h-2,v-1-\binom{h-1}2$. These labels are all retained.
+
+\hd{Exact count.}
+A word of length at most $h$ of weight $2c_u$ has raw tag sum
+$R_0$ since $hJ=m+R_0-1$. Any tag at least $R_0$ would require
+the removed singleton. Fewer than two added labels would give
+total quotient at most $5L/4+hH<2L$. Two use all the tag budget.
+The remaining equation $x+y=2u$ in $U$ forces $x=y=u$.
+Thus precisely the doubled $c_u$ fail, with $|U|$ distinct weights.
+No nonempty sum of fewer than $h$ entries has residue zero. This
+proves both orders equal $h$ for each finite choice.
+
+\hd{Two covers.}
+In a spaced input at most one petal can consist entirely of added
+symbols since their ratios are below two. Discard it. The remaining
+$q-1$ rows admit lifts and suffice by Lemma~\ref{lem:private}. Thus
+$\tau_s=0$. On the other hand, if $B$ added symbols escape a cover
+for $\mathcal H$, we can choose $q$ whose doubled weights are
+$B_{2k}$ as before. Use the doubled symbols as petals and the empty
+root. This gives
+\[
+                     |U|-(q+1)^{4k}\le\tau\le |U|.
+\]
+For the upper bound cover just the added symbols.
+
+\clearpage
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:scope}]
+Given a machine, use the reference alphabet if it never stops.
+If it stops at step $t\ge1$ put
+\[
+    L=100h(H+1)3^t,\qquad
+    U=L+\Big\{\sum_{i=0}^{t-1} e_i3^i:e_i\in\{0,1\}\Big\}.
+\]
+There are no carries when testing three-term progressions, so this
+gives an allowed set with $2^t$ members. Membership at input $n$
+is decided by simulating $n$ steps. A later stop changes only labels
+larger than $n$. Thus the membership programs are uniform. Every
+alphabet differs by finitely many labels from the same reference
+alphabet. A computable upper bound as in the theorem would bound
+$t$ whenever the machine stops, deciding the halting problem.
+\end{proof}
+
+In particular the statement that a specified spaced cover works
+need not identify a last exceptional weight, or even bound their
+number effectively. This comparison concerns the information in a
+witness. Conversely, equal orders alone do not guarantee an empty spaced
+cover. In the construction above take instead $U=\{b,b^2,\ldots,b^l\}$
+for $b>10(h+k)(H+1)$. At a weight $2c_u$, even one larger added
+label overshoots, while a single label with index at most $u$ plus
+the bounded labels falls short. Two labels can only be $c_u,c_u$.
+Thus the orders are still $h,h$. The doubled petals on any $q$
+added labels are spaced, with weights separated by base-$b$ digits
+after subtracting the common offset. They forbid a display, so
+$\tau_s\ge l-q+1$. The number of failed words is $l$ in both this
+example and a compressed block of the same size.
+
+\section{Evaluating the two classical examples}\label{sec:examples}
+
+\subsection{A cover for triangular numbers}
+
+Write $\mathcal T^+=\{u(u+1)/2:u\ge1\}$. The ordinary order is
+three. For the lower bound the triangular residues modulo nine
+are $0,1,3,6$, and the sum of two misses five. For the upper bound,
+Gauss's theorem suffices. The input below implies the upper bound
+too.
+
+\begin{proposition}\label{prop:triangle}
+For $h=3$ and every $k>3$ the vertex set
+$\mathcal T^+\cap[1,79)$ meets every edge of $\mathcal H_s$.
+The same is true with $A\cap[1,79)$ for any $A$ containing all
+positive triangular numbers, at budget three.
+\end{proposition}
+
+\begin{proof}
+Use the following pairwise consequence of Halter-Koch~\cite[p.~13,
+Corollary 1(c) and footnote 2]{HK}. Of any two different integers
+greater than $627$ and congruent to three modulo eight, at least
+one is a sum of three different positive squares. Indeed the largest
+listed exception is $627$ and there is at most one additional possible
+exception. Its location plays no role here. The original statement
+asks in addition for a primitive triple, which we can forget.
+
+In a spaced input avoiding the cover the $q$ weights are at least
+$79$ and increase strictly. In fact $\wt(P_i)\le h\max P_i<\min P_j$
+for $i<j$. Apply the pairwise assertion to $8\wt(X_i)+3$.
+The three square roots in a successful triple must be odd. Replacing
+an absolute root $v$ by $(v^2-1)/8$ gives a triangular number,
+or zero which we omit. Thus at most one row can be lost. There
+are still $7(2k+1)$ rows, sufficient by Lemma~\ref{lem:private}.
+\end{proof}
+
+
+\clearpage
+For $k=4$ the spaced test therefore works on any $64$ active rows
+with petal entries at least $79$. It is important to state the
+input honestly. The three-square theorem by itself gives eventual
+distinct representations of triangular numbers' sums, via the same
+change of variables. What the argument above supplies is an explicit
+cover for a test on the alphabet without locating a last failure.
+
+\subsection{An obstruction from powers of four}
+
+Call $A$ \emph{aligned} if for every $r\ge0$ some odd residue $c_r$
+satisfies
+\begin{equation}\label{eq:aligned}
+ 4^r a\in A\quad\Longrightarrow\quad
+     4\mid a\quad\text{or}\quad a\equiv c_r\pmod8 .
+\end{equation}
+The allowed residue may change from one level to the next.
+All squares satisfy this with $c_r=1$.
+
+\begin{proposition}\label{prop:aligned}
+If $A$ is aligned and has ordinary order four, then no finite
+set meets all edges of $\mathcal H_s$ at $h=4$. For each $b\ge0$
+this applies in particular to every aligned superset of
+\[
+ A_b=\{n^2:n>0,\ 2\mid n\}\ \cup\
+            \{n^2+2b:n>0,\ 2\nmid n\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose at most four symbols, after removing a common factor $4^r$,
+sum to a multiple of four. By~\eqref{eq:aligned}, either all are
+divisible by four or four belong to the odd class. In the latter
+case their sum is four modulo eight. Thus at a multiple of eight
+we can divide all entries by four.
+
+Represent $4^{r+1}$ ordinarily for $r$ large. Divide $r$ times to
+obtain a word of weight four at level $r$. If neither one nor four
+occurred, only zero and three could occur, which is impossible.
+Consequently $4^r\in A$ or $4^{r+1}\in A$ for each sufficiently
+large $r$.
+
+Choose $q$ of these powers $D_i=4^{d_i}$ outside the proposed cover,
+with exponents increasing in steps of at least two. Use the rows
+$(D_i,D_i,D_i)$ with empty root. They are active and spaced. The
+weights $x_i=3D_i$ are separated at every $k$, since a comparison of
+two sums of two groups reduces to base-four digits of size at most
+two after removing the factor three. A display would recover
+$t_z=3D_i$ for some $i$. The following stronger estimate precludes
+this. For $D=4^r\in A$ and a simple word $Y$ of length at most four,
+\begin{equation}\label{eq:floor}
+ \wt(Y)\equiv3D\pmod{4D}\quad\Longrightarrow\quad
+                 \wt(Y)\ge15D .
+\end{equation}
+Indeed, divide as above until reaching level $r$, unless four odd
+entries occur at level $r-1$. At level $r$ we have $c_r=1$ modulo
+eight since $D\in A$. Three distinct odd entries cost at least
+$1+9+17=27$ in units of $D$. In the preceding-level case four
+different odd entries cost at least $1+9+17+25=52$ in units of
+$D/4$, giving at least $13D$ and hence $15D$ by the congruence.
+
+It remains to check the order assertion for the stated examples.
+Each $A_b$ is aligned, with $c_0=1+2b$ and all higher residues one.
+Any aligned set misses $3c_0+4$ modulo eight in three slots. Indeed
+reduction modulo four would require three odd entries. To reach
+$n\ge6b$ when $4\mid n$, use Lagrange on $n/4$ and double the roots.
+Otherwise choose $s\in\{1,2,3\}$ with $(1+2b)s\equiv n\bmod4$.
+Every four-square representation of $n-2bs$ has exactly $s$ odd
+roots. Raising just those squares by $2b$ gives the desired ordinary
+word. Discard zeros.
+\end{proof}
+
+
+\clearpage
+\subsection{A modular estimate for the same obstruction}
+
+The next result only needs group comparisons modulo a number whose
+bit length is independent of $k$ when the scales are fixed.
+
+\begin{proposition}\label{prop:modular}
+Use $x_i=3\cdot4^{d_i}$ for finitely many distinct exponents
+$d_i$ with $4^{d_i}\in A$, where $A$ is aligned. Put $R=\max_i d_i$
+and $M=4^{R+1}$. On an output set $J$ of at least $2k+1$ positions
+give at least half the positions simple words of length at most four
+on $A$. Call those positions clean, and let $t_j$ denote their
+weights. Elsewhere allow arbitrary nonnegative integer $t_j$.
+Suppose an injection $\phi$ on a family $\G\subseteq\bin Jk$ gives
+\[
+  Y(e)=\sum_{j\in e}t_j\equiv X(e)=\sum_{i\in\phi(e)}x_i\pmod M,\qquad
+  2\binom{2k+1}k\left(1-\frac{|\G|}{\binom{|J|}k}\right)<1 .
+\]
+Then some $e\in\G$ consisting only of clean positions satisfies
+\[
+                    4X(e)<M,\qquad Y(e)\ge X(e)+M>5X(e).
+\]
+\end{proposition}
+
+\begin{proof}
+More than half the $w$-subsets of $J$ are complete, by the union
+bound over $k$-subsets. Swap the unclean positions with an equally
+large subset of the clean positions by an involution. Some complete
+block has complete image. One of the two contains at least $k+1$
+clean positions, since the total clean count across the two is at
+least $2k+1$.
+
+On this block equality between sums of pairs of groups transports
+to incidence vectors as before. Indeed three is invertible modulo
+$M$ and every digit is at most two, so each base-four expansion
+after removing three lies in $[0,M)$. For any $k$-set $e$ and any
+outside position $z$ in the block we can therefore use the incidence
+part of Lemma~\ref{lem:recover} with $E=e$. It gives a bijection
+$i\mapsto f(i)$ from $e$ to $\phi(e)$ and a label $u$ outside
+$\phi(e)$ such that
+\[
+                 \phi(e-i+z)=\phi(e)-f(i)+u .
+\]
+Take $k$ clean positions. If the highest scale occurs in their image,
+exchange its owner for one spare clean position. The new label lies
+outside the old image. We have found a clean group $e$ with
+$X(e)\le\sum_{j<R}3\cdot4^j=4^R-1$.
+
+Use the incidence formula again at this group. Subtraction gives
+$t_i-x_{f(i)}\equiv t_z-x_u\bmod M$ for all $i\in e$.
+If $Y(e)<X(e)+M$, the congruence implies $Y(e)=X(e)$.
+All differences then lie in $[-X(e),X(e)]$, an interval of
+length below $M$. They are equal, and their sum is zero.
+Thus $t_i=x_{f(i)}$ throughout the clean group, violating
+\eqref{eq:floor}. This proof never divides by $k$ modulo $M$.
+\end{proof}
+
+
+\clearpage
+\section{A finite table for unions of triangular sequences}\label{sec:rays}
+
+Let $m\ge2$ and $\varnothing\ne C\subseteq\{0,\ldots,m-1\}$.
+For each $b\in C$ include the sequence
+\[
+            b+mT_n,\qquad T_n=n(n+1)/2,\qquad n\ge0,
+\]
+optionally omitting $O(Y^{1-\delta})$ indices through $Y$ with
+fixed $0<\delta\le1$. Call the retained sequences the rays.
+Allow any extra set $E$ disjoint from the rays, and let $A$ be
+the resulting union. Write $E(X)=|E\cap[0,X]|$. Assume along some
+unbounded sequence of $X$ that
+\begin{equation}\label{eq:thinE}
+              (1+E(X))^{m-1}=o\big(\sqrt{\log X}\big).
+\end{equation}
+This includes every finite $E$.
+
+For each residue $r$ modulo $m$, choose at least three tags from
+$C$, with repetition, and any number of tags from the residues of
+$E$, with the combined sum equal to $r$ modulo $m$. Let $L(r)$ be
+the minimum total length with unlimited use of each occupied extra
+residue. Let $L^*(r)$ be the minimum when an extra residue can be
+used at most as many times as it occurs in $E$. Count this capacity
+separately from tags of $C$. An empty minimum is infinity.
+
+\begin{theorem}\label{thm:rays}
+The orders are
+\[
+             h(A)=\max_r L(r),\qquad \hp(A)=\max_r L^*(r).
+\]
+Every finite entry is at most $m+2$. Thus the alphabet $C$ and
+the extra residue populations capped at $m-1$ suffice. For $m=1$
+the formula gives both orders three provided $E(X)=o(\sqrt X)$
+on an unbounded sequence, or if $h(A)\ge3$ is given.
+\end{theorem}
+
+\begin{proof}
+Freeze three $C$ tags in a shortest list. Among any $m$ further
+tags a nonempty consecutive block sums to zero modulo $m$ by
+the partial sums principle. Removing it respects both conventions.
+Thus a shortest list uses at most $m+2$ tags in total. If a length
+is infinite then even an expression with fewer than three ray
+terms cannot reach that residue. Otherwise we could append a
+multiple of $m$ copies of some tag in $C$.
+
+Consider a budget $j$ below a finite maximum and take a residue
+whose length exceeds $j$. All expressions there in budget $j$
+use at most two ray terms. Since $8(T_u+T_v)+2$ is a sum of two
+squares, Landau's estimate~\cite{LR} gives an upper bound
+\[
+      O_m\left(\frac{X(1+E(X))^{m-1}}{\sqrt{\log X}}\right)
+\]
+for the number of different sums through $X$ with two ray terms.
+The exponent uses $j\le m+1$. With one or zero such terms the
+bounds are $O_m(\sqrt X(1+E(X))^m)$ and
+$O_m((1+E(X))^{m+1})$. All are $o(X)$ on the given subsequence.
+The same reasoning applies for $m=1$ under the stated growth
+bound, and otherwise the assumed order gives the lower bound.
+
+\clearpage
+For the upper bounds choose a shortest list in each residue.
+Realize the extra labels according to the given convention and
+fix all except three ray terms at different retained indices.
+After subtracting the fixed labels and remaining offsets and
+dividing by $m$, the remaining task is a sum of three triangular
+numbers of prescribed total $t$. If $D=8t+3$, the signed
+three-square count is $\gg_\eps D^{1/2-\eps}$ by the
+Gauss--Siegel bound~\cite[\S4, (4.1)]{RWY}. Every root is odd.
+A specified absolute root costs $O_\eps(D^\eps)$ by the two-square
+divisor bound. Equality of two absolute coordinates has the same
+cost by the divisor bound for $2x^2+y^2$. Both follow by factoring
+the norm in $\Z[i]$ and $\Z[\sqrt{-2}]$, respectively, which are
+norm-Euclidean by rounding the two coefficients. A zero residual
+norm costs at most one solution. Avoid all previous indices, index
+zero, coincidences and the union of the omitted sets. Their total
+cost is $O_\eps((1+D^{(1-\delta)/2})D^\eps)$, smaller than the lower
+bound for $\eps<\delta/4$ and $D$ sufficiently large. This supplies
+the three ray terms in their assigned residues. It proves the
+upper bounds with an ineffective threshold.
+\end{proof}
+
+\hd{The growth hypothesis.}
+For each of the two formulas with finite maximum $l\ge4$, it
+suffices to replace $m-1$ in~\eqref{eq:thinE} by $l-3$.
+For $l=3$, $E(X)=o(\sqrt X)$ on a subsequence suffices.
+Some control is needed. With $m=2$, $C=\{0\}$, intact rays and
+$E=\{1+2T_i:i\ge0\}$ the table predicts $4,4$, whereas using
+both tags as rays gives $3,3$. Even a large finite set $E$ can
+make the first omissions at a lower budget very late. One can
+fill an arbitrarily long initial interval while retaining both
+residues in $E$ and the same table at $C=\{0\}$.
+
+\clearpage
+\subsection{Effective covers without omissions}
+
+Suppose the two finite maxima agree at $h$ and the rays are intact.
+Use one minimizing distinct list per residue. For a route with
+three ray terms use $t\ge79$. At most one weight in that residue
+above the resulting starting point can fail, by the pairwise
+argument of Proposition~\ref{prop:triangle}. A zero index is allowed.
+
+For a route with $j\ge4$ ray terms we give two elementary ways
+to compute a sufficient threshold. The first uses only the
+pairwise theorem already cited. It also gives an algorithm for
+the exact last failure of a sum of $j$ distinct $T_i$ with zero
+available. Put $s=j-3$, $S(n)=\sum_{i=0}^{s-1}T_{n+i}$ and
+let $n_0$ be the least positive integer with
+\[
+           T_n\ge(s+1)n+s(s+1)/2+80+s.
+\]
+The inequality persists for $n\ge n_0$, and $n_0\le 3s+14$ by
+substitution. For every $t$ in
+\[
+       [S(n)+79+n+s,\ S(n)+T_n-1]
+\]
+use the $s$ consecutive indices starting at $n$, with the option
+of increasing only the last by one. The two remaining triangular
+weights are different and in $[79,T_n)$. At least one is a sum
+of three distinct triangular numbers including a possible zero
+by Halter-Koch. Their indices are less than $n$. These intervals
+meet or are adjacent since $S(n+1)-S(n)=sn+s(s+1)/2$.
+
+Thus $S(n_0)+79+n_0+s=O(j^3)$ suffices. Below this value the
+usual descending cardinality recursion for subset sums gives
+the exact finite complement in polynomial time in $j$. For
+$j=4$ the threshold from the intervals is $215$. The finite
+test lowers it to $52$, with $51$ missing. The first terms
+of any $j$-term sum already cost $\binom{j+1}3$, so the power
+of $j$ is best possible.
+
+\hd{Alternative using four squares.}
+For independence from the pairwise theorem when $j\ge4$, fix
+$j-4$ different indices and leave four terms free. For remaining
+triangular weight $t$, put
+$D=8t+4$. Jacobi's formula~\cite{Jacobi} gives exactly
+$16\sigma(2t+1)\ge4D$ signed ordered four-square representations
+with all roots odd, on subtracting the all-even count. Define
+\[
+ K=\prod_{p<16}(1-p^{-1/4})^{-2}
+\]
+over primes. The divisor function is at most $K n^{1/4}$ for $n>0$
+by $1+a\le2^a$ at larger primes. Each coincidence of absolute roots
+or use of a fixed index in a specified position costs at most
+$2(2\sqrt D+1)\,4KD^{1/4}\le24KD^{3/4}$. Fix one coordinate
+and the exceptional condition, and count the remaining two squares.
+Consequently $D>(6K(6+4(j-4)))^4$ suffices for a distinct lift.
+
+Choose $H_0$ above the resulting starting points, accounting for
+the actual fixed labels and offsets. For $q=(2h+1)w+m$, the set
+$A\cap[1,H_0)$ covers the spaced hypergraph. The input weights
+increase strictly, so at most $m$ rows can be lost. Apply
+Lemma~\ref{lem:private} to the others.
+
+\begin{example}
+Let $m=5$, $C=\{0\}$ and $E=\{1,2,6,11,16\}$. The largest extra
+cost is two ordinarily and three with capacities, because residue
+four needs $2+1+1$ without reusing $2$. The orders are $5,6$.
+Adjoining $7$ makes them $5,5$.
+\end{example}
+
+
+\clearpage
+\section{Verification and scope}\label{sec:lean}
+
+The formal sources are available in \github. A reader interested
+only in the characterization can start with the following files.
+\begin{description}
+\item[\src{Transversal.lean}{Transversal.lean}]
+The theorem \texttt{cover\_criterion} gives existence of a single
+choice of groups with the stated width and linear bound, valid
+for every $A,h,q$ in range, for both kinds of cover. The family
+is constructed inside the proof. The code numbers the marked
+position zero. It allows finite sets of natural numbers as
+covers, equivalently their intersections with $A$.
+\item[\src{FixedLaw.lean}{FixedLaw.lean}]
+The theorem \texttt{fixed\_characterization} uses the challenger
+version with the fixed $q$ of Section~\ref{sec:main}, for
+$k=h+d+1$ and arbitrary $d\ge0$. This proof has no external
+mathematical hypotheses beyond the basis assumption.
+\item[\src{Decision.lean}{Decision.lean} and
+\src{Together.lean}{Together.lean}]
+The statement \texttt{erdos\_338.variants.eq\_order} specializes
+to $d=0$. The conjunction \texttt{three\_questions} uses
+Iqbal's code for the other two parts, sharing the same definitions
+of the orders. In particular we claim no new answer to those parts.
+\item[\src{DisplayExamples.lean}{DisplayExamples.lean} and
+\src{TriangleOrders.lean}{TriangleOrders.lean}]
+The square obstruction and the shifted examples are unconditional.
+For the triangular example the formal proof takes
+\texttt{halterKochPair} as an explicit input. It includes the
+reduction from the pairwise theorem to a spaced cover and the
+lower bound on ordinary order.
+\end{description}
+
+The finite example, the comparison of the two cover sizes and
+the general table of Section~\ref{sec:rays} are paper proofs. The
+formal results concern the declarations named in the repository.
+The interpretation of the original request for a characterization
+is a separate mathematical judgment.
+
+\hd{Related work.}
+Gao~\cite{Gao} gave a criterion via completion of one weight at
+a time and examples with prescribed failures. Iqbal~\cite{Iq}
+treated equality at order two and gave a topological obstruction
+at every fixed order at least two. The present construction
+compares groups of rows, and its soundness uses recovery from an
+unlabelled matching on a sparse family. The spaced version can
+give a certificate with no bound on the number of exceptions.
+We do not infer a general decision algorithm on arbitrary programs
+for sets of integers.
+
+\hd{Acknowledgments.}
+Javi Lopez coordinated the project. OpenAI Codex (GPT-6) developed
+the arguments, prepared the text and formal proofs and ran the
+computational checks. Claude contributed mathematical discussions,
+objections, the two choices of indices in Section~\ref{sec:rays}
+and independent checks of examples. No external referee
+or acceptance is implied by these checks.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4.5pt}
+\bibitem{CYZ}
+S.-Q. Chen, Q.-H. Yang and L. Zhao,
+\href{https://arxiv.org/abs/2611.33191v2}
+{On a problem of Erd\H{o}s and Graham related to restricted order},
+arXiv:2611.33191v2 (2026).
+
+\bibitem{EG}
+P. Erd\H{o}s and R. L. Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}
+{On bases with an exact order},
+\emph{Acta Arith.} 37 (1980), 201--207.
+
+\bibitem{ER}
+P. Erd\H{o}s and R. Rado,
+\href{https://doi.org/10.1112/jlms/s1-35.1.85}
+{Intersection theorems for systems of sets},
+\emph{J. London Math. Soc.} 35 (1960), 85--90.
+
+\bibitem{Jacobi}
+J. A. Ewell,
+\href{https://www.fq.math.ca/Scanned/41-3/ewell.pdf}
+{An elementary proof of Jacobi's four-square theorem},
+\emph{Fibonacci Quart.} 41 (2003), 224--228.
+
+\bibitem{FI}
+Y. Filmus and F. Ihringer,
+\href{https://doi.org/10.1016/j.jcta.2018.11.006}
+{Boolean degree 1 functions on some classical association schemes},
+\emph{J. Combin. Theory Ser. A} 162 (2019), 241--270.
+
+\bibitem{Gao}
+L. Gao,
+\href{https://github.com/Leo66Gao/solved-conjectures/blob/97eb6c82709c928553559851cf8a5d99a5afb332/erdos-338/part-iii/completion-cores.pdf}
+{Completion cores and equality of additive-basis orders},
+manuscript and Lean formalization (2026), revision \texttt{97eb6c8}.
+
+\bibitem{HK}
+F. Halter-Koch,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa42/aa4212.pdf\#page=2}
+{Darstellung nat\"urlicher Zahlen als Summe von Quadraten},
+\emph{Acta Arith.} 42 (1982), 11--20.
+
+\bibitem{Iq}
+R. Iqbal,
+\href{https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512}
+{Erd\H{o}s Problem 338. Restricted order existence, uniform order
+bounds, order-2 equality, and higher-order obstructions},
+Lean formalization v2.0.0 (2026), revision \texttt{07b506a}.
+
+\bibitem{overlap}
+J. Lopez, \emph{Overlap of unlabelled sums and the two orders
+of an additive basis}, companion paper (2026),
+\src{papers/overlap.pdf}{papers/overlap.pdf}.
+
+\bibitem{width}
+J. Lopez, \emph{Sparse tests for matching sums at minimum width},
+companion paper (2026), \src{papers/width.pdf}{papers/width.pdf}.
+
+\bibitem{RWY}
+Z. Rudnick, I. Wigman and N. Yesha,
+\href{https://www.numdam.org/item/10.5802/aif.3068.pdf\#page=21}
+{Nodal intersections for random waves on the 3-dimensional torus},
+\emph{Ann. Inst. Fourier} 66 (2016), 2455--2484.
+
+\bibitem{SS}
+J. L. Selfridge and E. G. Straus,
+\href{https://msp.org/pjm/1958/8-4/pjm-v8-n4-p17-p.pdf}
+{On the determination of numbers by their sums of a fixed order},
+\emph{Pacific J. Math.} 8 (1958), 847--856.
+
+\bibitem{LR}
+M. Waldschmidt,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LandauRamanujan.pdf}
+{On the Landau--Ramanujan constant},
+lecture, RKMVU, Belur Math, 27 November 2018, p.~2.
+\end{thebibliography}
+\end{document}

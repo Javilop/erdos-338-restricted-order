@@ -1,0 +1,2204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Overlap of unlabelled sums and the two orders of an additive basis},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 338(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Overlap of unlabelled sums}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 25 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\github}{\href{https://github.com/Javilop/erdos-338-restricted-order}{\texttt{Javilop/erdos-338-restricted-order}}}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{\texttt{#2}}}
+\newcommand{\titlepagehead}[1]{%
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 25 December 2026}
+\end{center}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.022}
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\rep}{r_{\rm dist}}
+\newcommand{\hp}{\widehat h}
+\begin{document}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\bcoef}[2]{\tbinom{#1}{#2}}
+\titlepagehead{Overlap of unlabelled sums and the two\\[2pt]
+orders of an additive basis}
+
+\begin{abstract}
+Fix $k\ge3$. Let $S$ be a $B_{2k}$ set and $t_1,\dots,t_L$ integers outside $S$.
+At most a fraction \mbox{$(1-1/k)^{k-1}+o(1)$} of the $k$-subsets of positions can
+be matched injectively by equal sum to $k$-subsets of $S$. We find
+the sharp bound even when some positions may lie in $S$, with
+quantitative stability. The proof recovers translates from the
+matching and solves a return problem for independent steps.
+For bases of ordinary order $h$ we obtain an equality criterion
+in which any comparison of primitive order at least $h$ requires
+at least $k>h$ different uncancelled summands on one side.
+We detect bounded gaps and give exact evaluations at order two, on
+squares and on triangular numbers. Finally we construct a set of
+squares with $\asymp(X\log X)^{1/4}$ entries up to $X$. For any
+superset of ordinary order at least four, equality depends only on
+a congruence test on single entries and which powers of four are present.
+\end{abstract}
+
+\section{Matching groups of summands}\label{intro}
+
+Write $h(A)$ for the least $h$ such that every sufficiently large integer
+is a sum of at most $h$ elements of $A$, allowing repetitions. Write
+$\hp(A)$ for the corresponding order with distinct summands. Either
+order can be infinite. We work with positive integers, since discarding
+zero preserves both orders. Unless a budget is specified separately,
+take $h=h(A)<\infty$. For $h=1$ the orders agree. In Remark~3(iii) of \cite[p.~206]{EG},
+\EG{} ask for conditions under which they agree in general. The
+positive squares have orders $4,5$, while the positive triangular
+numbers have orders $3,3$.
+
+Here is a condition involving only relations among members of $A$.
+Fix an integer $k>h\ge2$. To compare two multisets, cancel common
+terms and divide all remaining multiplicities by their common gcd.
+The \emph{primitive order} is the larger of the two remaining sizes,
+counting multiplicity. Give the empty relation order zero. A comparison
+is eligible in either of the following cases.
+\begin{itemize}
+\item the primitive order is less than $h$, or
+\item at least one of the two sides has $k$ or more different
+uncancelled terms.
+\end{itemize}
+For eligible comparisons we ask whether the sums agree. If so we say
+the comparison passes. Thus we omit all primitive orders in $[h,k)$
+and even higher orders when both supports have size below $k$.
+For groups, take the multiset union on each side before applying
+this rule. A sunflower is a family of different sets with constant
+pairwise intersection. Its members may have different sizes.
+
+\begin{theorem}[Sunflower criterion]\label{short}
+The equality $\hp(A)=h$ holds if and only if the following condition
+holds.
+
+\smallskip
+\noindent\emph{For every infinite family $\cX$ of different multisets of
+at most $h$ elements of $A$, each having a repetition, there are
+arbitrarily large finite sunflowers $\cY$ of sets of at most $h$
+elements of $A$ for which more than half of $\binom{\cY}{k}$ can be
+matched injectively to $\binom{\cX}{k}$ by passing comparisons.}
+
+\smallskip
+More precisely, put
+\[
+                        \gamma_k=(1-1/k)^{k-1}.
+\]
+In the equality case the matched fraction can be one. Otherwise there
+is a family $\cX$ for which every such matching has fraction at most
+$\gamma_k+o(1)$ as $|\cY|\to\infty$. This constant is best possible.
+\end{theorem}
+
+Group matches need not arise from a correspondence of individual
+members. Section~\ref{fibres} gives perfect matches where no input
+row has a simple replacement of the same sum. In the converse direction
+we choose a family with few additive coincidences.
+
+\subsection{The underlying inverse problem}
+
+Say that $S\subset\Z$ is a $B_{2k}$ set if sums of $2k$ elements of
+$S$, with repetition, determine the multiset of summands. By padding,
+the same holds at every smaller positive order. In the classical
+reconstruction problem one is given the entire multiset of $k$-sums
+of an unknown multiset. See Fomin's survey~\cite{Fomin} on the question
+of Moser. Here we consider partial overlap, permit the two sides to
+have different sizes and impose the uniqueness hypothesis on one side.
+
+For $0\le z\le1$ let
+\begin{equation}\label{phi}
+ R_k(z)=\sum_{j=0}^{\lfloor k/2\rfloor}
+ \frac{k!}{j!^2(k-2j)!}\,z^{k-2j}
+ \left(\frac{1-z}{2}\right)^{2j},
+ \qquad
+ \Phi_k(z)=\max\{\gamma_k,R_k(z)\}.
+\end{equation}
+Set $\Phi_k(z)=1$ for $z>1$. The polynomial $R_k$ is the return
+probability of a walk with steps $0,1,-1$ of probabilities
+$z,(1-z)/2,(1-z)/2$.
+
+\begin{theorem}[Partial overlap and stability]\label{inverse}
+Let $k\ge3$ be fixed, $S$ a $B_{2k}$ set and $t_1,\ldots,t_L$
+integers, with repetitions allowed. Suppose at most $qL$ positions
+have $t_i\in S$, where $q\ge0$. If a fraction $P$ of the $k$-subsets
+of positions are matched injectively to $k$-subsets of $S$ of equal
+sum, then
+\begin{equation}\label{inverseineq}
+ P\le\Phi_k(q)+O_k(L^{-\beta_k}),
+ \qquad \beta_k=\frac{1}{5\cdot 2^{k-1}} .
+\end{equation}
+The leading term is sharp for every $q$. For fixed $0\le q<1$, put
+$\tau=(\Phi_k(q)-P)_++L^{-\beta_k}$. When $\tau$ is sufficiently
+small, we can discard $O_{k,q}(\tau L)$ positions so that the
+remaining values are distinct and can be partitioned between the
+translates in one of these rows, in
+the indicated proportions up to $O_{k,q}(\sqrt\tau)$.
+\[
+\begin{array}{c|c|c}
+\text{permitted when}&\text{translates}&\text{proportions}\\ \hline
+ \Phi_k(q)=\gamma_k&S+d,\ S-(k-1)d&1-1/k,\ 1/k\\
+ \Phi_k(q)=R_k(q)&S,\ S+d,\ S-d&q,\ (1-q)/2,\ (1-q)/2 .
+\end{array}
+\]
+Here $d$ is a nonzero integer that can depend on the instance.
+\end{theorem}
+
+\subsection{Relation to other questions on bases}
+
+The existence of a finite restricted order, its size and its equality
+to a given ordinary order are separate questions. Hegyv\'ari,
+Hennecart and Plagne~\cite{HHP} studied bounded gaps for sums of
+distinct terms and gave examples of unbounded gaps already at the
+ordinary budget $h\ge3$. We give a trichotomy at that fixed budget
+in Section~\ref{gaps}. The overlap condition in Theorem~\ref{short}
+is infinite. Rahim Iqbal~\cite{Iqbal} gives the midpoint criterion
+at order two and a continuous reduction from the set of binary
+sequences of finite support at every fixed order. In particular the equality
+class is not $G_\delta$ on the space of bases of a fixed order
+$h\ge2$. Leo Gao~\cite{Gao} gives a completion criterion for a
+single integer and a construction with prescribed failures. These
+are relevant precedents for our examples. In
+Sections~\ref{sharp}--\ref{fibres} we study which information survives
+when the observations are scores on groups.
+
+The exclusion of individual orders from the comparisons concerns the
+queries themselves. Several higher-order relations can together imply
+a lower-order one. We make no claim of an algorithm terminating on a
+finite prefix of every infinite basis. Sections~\ref{modulus}--\ref{wirsing} give more direct ways to evaluate the condition
+for specific classes.
+
+\section{An exact return probability}\label{return}
+
+We first solve the probabilistic part of Theorem~\ref{inverse}.
+Ju\v{s}kevi\v{c}ius and Kurauskas~\cite{JK} and
+Kurauskas~\cite{K} study related concentration problems with bounds
+on the largest atom. Here only the mass at the origin is constrained, and the same step law is used throughout.
+
+\begin{theorem}\label{atom}
+Let $Z_1,\ldots,Z_k$ be independent with common law $\mu$ on $\Z$,
+where $k\ge3$. Then for $0\le q\le1$,
+\[
+  \sup_{\mu(0)\le q}\Pr(Z_1+\cdots+Z_k=0)=\Phi_k(q).
+\]
+The right side equals $\gamma_k$ on $[0,1/2]$ and is strictly less
+than one on $[0,1)$. For any fixed nonzero integer $d$, the two terms
+in~\eqref{phi} are attained by the respective laws
+\[
+  \begin{array}{c|c|c}
+       &\text{locations}&\text{probabilities}\\ \hline
+   \gamma_k & d,\,-(k-1)d & 1-1/k,\ 1/k\\
+   R_k(q) & 0,\,d,\,-d & q,\ (1-q)/2,\ (1-q)/2 .
+  \end{array}
+\]
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10.4cm,y=3.45cm,font=\footnotesize\sffamily]
+\fill[cool] (0,0) rectangle (1,1);
+\foreach \x in {0.25,0.5,0.75} {\draw[white,thick](\x,0)--(\x,1);}
+\foreach \y in {0.25,0.5,0.75} {\draw[white,thick](0,\y)--(1,\y);}
+\draw[muted](0,1)--(0,0)--(1,0);
+\draw[muted,densely dashed](0.78218,0)--(0.78218,0.4096);
+\draw[rust,thick,dashed] plot[samples=90,domain=0:0.78218]
+      (\x,{\x^5+5*\x^3*(1-\x)^2+1.875*\x*(1-\x)^4});
+\draw[teal,line width=1.35pt](0,0.4096)--(0.78218,0.4096);
+\draw[teal,line width=1.35pt] plot[samples=40,domain=0.78218:1]
+     (\x,{\x^5+5*\x^3*(1-\x)^2+1.875*\x*(1-\x)^4});
+\fill[ink](0.78218,0.4096) circle[radius=1.6pt];
+\node[left,ink]at(0,1){$1$};
+\node[left,ink]at(0,0.4096){$\gamma_5$};
+\node[below,ink]at(0,0){$0$};
+\node[below,ink]at(0.5,0){$1/2$};
+\node[below,ink]at(0.78218,0){$0.782\ldots$};
+\node[below,ink]at(1,0){$1$};
+\node[right,ink]at(1.015,0){$q$};
+\node[above,teal]at(.35,.46){$\Phi_5(q)$};
+\node[below,rust]at(.36,.20){$R_5(q)$};
+\end{tikzpicture}
+\caption{At five steps the two-point law remains optimal up to the
+crossing of $R_5(q)$ with $\gamma_5=256/625$. Beyond it a symmetric
+three-point law is optimal.}\label{figure}
+\end{figure}
+
+\begin{proof}
+The two examples follow by counting signs. For the upper bound we
+use Erd\H{o}s's antichain method for the Littlewood--Offord
+problem~\cite{ErdosLO} and the usual chain argument for the LYM
+inequality~\cite{Lubell}.
+In any antichain of subsets of $[k]=\{1,\ldots,k\}$ the fractions
+occupied on the separate ranks add to at most one. A uniform random
+permutation has at most one of its initial segments in the antichain,
+and the segment of each length is uniform on its rank. Consequently
+under independent choices of probability $p$ the mass of the
+antichain is at most the largest binomial weight of any permitted
+rank.
+
+At rank $1\le j<k$ the maximum over $p$ is
+\[
+ b_j=\binom kj (j/k)^j(1-j/k)^{k-j}\le\gamma_k .
+\]
+Indeed $b_{j+1}/b_j$ is the ratio of $(1+1/j)^j$ to
+$(1+1/(k-j-1))^{k-j-1}$. The function $(1+1/x)^x$ is strictly
+increasing for $x>0$, so the maximum occurs only at the two end
+ranks $1,k-1$.
+
+Write $z=\mu(0)$. Suppose $z=0$. A missing sign rules out a return.
+With both signs present, draw positive and negative alternatives
+independently for each coordinate from the corresponding conditional
+laws. Choose the positive alternative with probability $p=\Pr(Z_1>0)$.
+Given the alternatives, the sets of positive choices producing zero
+form an antichain with both end sets excluded.
+This proves the bound $\gamma_k$.
+
+The same bound holds if a nonzero atom has mass greater than $1/2$.
+Reverse signs so that $p>1/2$. We may take $p<1$ and use a nonpositive
+alternative in place of the negative one. A return at rank zero
+makes the antichain $\{\varnothing\}$, of mass $(1-p)^k<2^{-k}<\gamma_k$.
+If instead every atom has mass at most $1/2$, the law is a mixture
+of uniform measures on distinct pairs. Divide a unit circle into successive
+half-open intervals of lengths the atom masses and read the labels
+at a uniform point and its antipode. Interchanging the points preserves
+the uniform measure. Given $k$ independent unordered pairs,
+the choices of the larger entry giving a return form an antichain.
+Its mass is at most $\binom{k}{\lfloor k/2\rfloor}2^{-k}\le\gamma_k$.
+This also gives $R_k(z)\le\gamma_k$ for $z\le1/2$.
+
+It remains to consider $1/2<z<1$. Put $r=1-z$ and let $\phi(t)$
+be the characteristic function of the conditional nonzero part.
+Write $\langle f\rangle$ for the mean on $[0,2\pi]$. The return
+probability is
+\[
+                 \left\langle \operatorname{Re}
+                             \big((z+r\phi(t))^k\big)\right\rangle .
+\]
+The identity follows by integrating the absolutely convergent
+Fourier series. We treat two ranges.
+
+\smallskip
+\noindent\emph{The range $z\le k/(k+3)$.}
+By convexity of the modulus to the $k$-th power, and invariance of
+circle measure under multiplication by any nonzero integer, the mean
+is at most
+\[
+      \left\langle |z+r e^{it}|^k\right\rangle
+         =\left\langle(1-2zr(1-\cos t))^{k/2}\right\rangle .
+\]
+This increases with $z\ge1/2$. For $k=3$ this range is empty.
+For $4\le k\le7$ replace $k$ on the modulus by $2\lfloor k/2\rfloor$
+and take $z=k/(k+3)$. The binomial theorem gives respectively
+\[
+        \frac{913}{2401},\qquad \frac{803}{2048},\qquad
+        \frac{245}{729},\qquad \frac{17429}{50000},
+\]
+each smaller than the corresponding $\gamma_k$. For $k\ge8$,
+$kzr\ge3k^2/(k+3)^2\ge3/2$. Using $1-u\le e^{-u}$ gives the bound
+\[
+ \left\langle e^{-(3/2)(1-\cos t)}\right\rangle
+   =e^{-3/2}\sum_{j\ge0}\frac{(9/16)^j}{(j!)^2}
+   <e^{-1}\le\gamma_k .
+\]
+For the strict inequality, sum to $j=4$ and bound the rest by $64/63$
+times the term at $j=5$, since the subsequent ratios are at most
+$1/64$. The result is $1208700091/734003200<211/128$, the latter
+being the Taylor sum for $e^{1/2}$ through degree four.
+
+\smallskip
+\noindent\emph{The range $z>k/(k+3)$.}
+For $w=z+r\phi(t)$ we have
+\[
+        |\arg w|\le\arcsin(r/z)\le \arcsin(3/k)\le3\pi/(2k)
+\]
+by the disk of radius $r$ about $z$ and the chord bound for sine.
+On this sector $\operatorname{Re}(w^k)\le(\operatorname{Re}w)^k$.
+Indeed for $|\arg w|\le\pi/(2k)$ this follows by concavity of
+$\log\cos$ and continuity at the endpoints. On the rest of the sector
+the left side is nonpositive. Convexity on the positive reals and
+$z\ge r$ now bound the mean by
+\[
+                          \langle(z+r\cos t)^k\rangle=R_k(z).
+\]
+Here we used the conditional distribution of the nonzero integer
+again. The last expression increases with $z\ge1/2$ by pointwise
+monotonicity. Since $z\le q$, this proves the required bound, including
+the asserted properties of $\Phi_k$. The case $z=1$ is immediate.
+\end{proof}
+
+\section{From matching edges to translations}\label{boxes}
+
+We prove Theorem~\ref{inverse}. Think of the matched $k$-sets as
+edges of a hypergraph, with an edge labelled by its image in
+$\binom Sk$. A complete $k$-partite box with two vertices in each part
+is the key configuration. Such boxes are classical in extremal
+hypergraph theory~\cite{ErdosBox}. The additional information here
+comes from the rigidity of the edge labels on a box.
+
+\subsection{Rigidity of a box}
+
+Two matched edges cannot have the same numerical sum, by injectivity
+and $B_k$, which follows from $B_{2k}$ by padding. Only $O_k(L^{k-1})$
+edges use a repeated value, since there are at most that many such
+value multisets. Discard these
+edges and collapse equal output values. What remains is a simple
+$k$-uniform hypergraph on $T=\{t_1,\ldots,t_L\}$, now viewed as a set.
+We may add isolated dummy vertices to reach $L$.
+
+\begin{lemma}\label{rigid}
+On any complete box of pairs $\{t_{j,0},t_{j,1}\}$, $1\le j\le k$,
+there are $2k$ different elements $s_{j,a}$ of $S$ and integers $d_j$
+such that
+\[
+ t_{j,a}=s_{j,a}+d_j,\qquad
+ \sum_{j=1}^k d_j=0.
+\]
+The edge at bits $(a_1,\ldots,a_k)$ has label
+$\{s_{j,a_j}:1\le j\le k\}$. Each pair alone determines its $d_j$.
+\end{lemma}
+
+\begin{proof}
+On every square face, the two diagonal sums of the numerical edge
+sums agree. The $B_{2k}$ property makes this an identity of the
+incidence vectors of the labels. For each $s\in S$, its membership
+indicator in the edge label therefore has all mixed second differences
+zero on the cube. It is affine in the bits, since each first
+difference is independent of the other bits.
+
+An affine function taking values in $\{0,1\}$ on a cube depends on
+at most one bit. Its range has width equal to the sum of the absolute
+values of its integer slopes. Each bit must change the label by
+injectivity, and the number of label members is fixed at $k$. Each
+bit therefore contributes at least one member on either choice.
+Counting the $k$ members forces exactly one for every bit and excludes
+constant members. This gives the asserted $s_{j,a}$. Subtracting edge
+sums along each bit now gives
+\[
+        t_{j,0}-s_{j,0}=t_{j,1}-s_{j,1}=d_j .
+\]
+The edge equation gives $\sum_j d_j=0$. A nonzero difference in a
+$B_2$ set has at most one ordered expression. Consequently the
+ordered pair of $t$'s determines the ordered pair of $s$'s and hence
+the translation.
+\end{proof}
+
+\subsection{A small exceptional set of edges}
+
+For $d\in\Z$ write $V_d=T\cap(S+d)$ and $v_d=|V_d|$. Uniqueness of
+nonzero differences gives
+\begin{equation}\label{pieces}
+       |V_d\cap V_e|\le1\quad(d\ne e),\qquad
+                 \sum_d v_d(v_d-1)\le L(L-1).
+\end{equation}
+For the sum, each ordered pair of distinct elements of $T$ occurs for
+at most one translation.
+
+Set $\eta=L^{-1/5}$ and call a translation large if $v_d\ge\eta L$.
+There are at most $2\eta^{-2}$ large translations for large $L$.
+Remove every edge admitting a description by large translations
+$d_j$ summing to zero, with its vertices $t_j\in V_{d_j}$ and its
+label given by the $t_j-d_j$. A complete box in the residual
+hypergraph has at least one part with a translation that is not large.
+Choose that part in at most $k$ ways and the other ordered pairs in
+at most $L^{2k-2}$ ways. By Lemma~\ref{rigid}, those pairs determine
+their translations, and the zero-sum equation determines the remaining
+translation. Its pair has at most $\eta^2 L^2$ choices. There are at
+most $k\eta^2 L^{2k}$ ordered boxes.
+
+Let $f$ indicate an ordered residual edge on the $k$-fold product
+of the uniform vertex space, with zero on repeated vertices. If its
+mean is $\delta$, then
+\begin{equation}\label{cs}
+ \delta^{\,2^k}\le
+       \E\prod_{\omega\in\{0,1\}^k}
+                  f(x_{1,\omega_1},\ldots,x_{k,\omega_k})
+       \le k\eta^2+\binom{2k}{2}/L .
+\end{equation}
+All $2k$ variables are independent. For the first inequality duplicate
+the coordinates successively. At each step the new average is the
+mean square of the preceding conditional mean, hence at least the
+square of the preceding average. For the second inequality use the
+count of boxes and bound the probability of any coincidence among the
+variables. Thus $\delta\ll_k L^{-\beta_k}$.
+
+We can now partition almost all matched edges according to their
+translations. Discard the residual edges and every edge meeting an
+intersection between two large pieces. By~\eqref{pieces} the latter
+cost at most $2k\eta^{-4}/L$ in ordered density. Delete the
+intersections from the pieces. Every remaining vertex in these
+pieces has a single assigned translation, and each remaining edge
+uses translations summing to zero, with the label recovered by
+subtracting them.
+
+Put mass $1/L$ at the assigned translation of each such vertex. This
+gives a subprobability $\nu$ on $\Z$ with $\nu(0)\le q$. Counting
+ordered edges and writing $(L)_k=L(L-1)\cdots(L-k+1)$ gives
+\begin{align}
+  P&\le O_k(L^{-1})+
+         \frac{L^k}{(L)_k}\left\{\nu^{*k}(0)+\delta+
+                                  2k\eta^{-4}/L\right\}\notag\\
+   &\le \nu^{*k}(0)+O_k(L^{-\beta_k}).                         \label{mainnu}
+\end{align}
+The first error accounts for repeated values discarded before
+collapsing. Put the unused probability at any nonzero integer.
+The convolution mass at zero can only increase. Theorem~\ref{atom}
+now proves~\eqref{inverseineq}.
+
+\subsection{Sharpness}
+
+For $q>1$ take $q=1$ in this construction. Partition $L$ different
+elements of $S$ in the proportions of an optimal law in
+Theorem~\ref{atom}, rounding to have at most $\lfloor qL\rfloor$ unchanged positions. Translate
+the parts by the corresponding steps, with $|d|$ so large that there
+are no unintended intersections or coincidences. For this construction
+we may take $S$ finite, for example $L$ successive powers of $2k+1$.
+Every $k$-set with zero total translation matches its original
+$k$-set. Sampling without replacement has the asserted limiting
+probabilities, proving sharpness.
+
+\subsection{Quantitative stability}\label{stability}
+
+We give details for all fixed $0\le q<1$. In this subsection
+constants may depend on $k,q$. Complete $\nu$ of~\eqref{mainnu} to
+a probability $\mu$ by distributing the missing mass equally over
+$L$ new, distinct, nonzero integers. Then
+\[
+           \mu(0)\le q,\qquad \mu^{*k}(0)\ge\Phi_k(q)-O(\tau).
+\]
+We prove that all but $O(\tau)$ of this probability is on the two
+or three step locations in one of the asserted rows. This will also
+show that the added mass is $O(\tau)$, since at most $3/L$ of it
+can be on those locations.
+
+If no atom exceeds $1/2$, the fair-pair bound in
+Section~\ref{return} is strictly below $\gamma_k$ for $k\ge3$.
+Indeed the maximum at an end rank $1$ or $k-1$ requires parameter
+$1/k$ or $1-1/k$, and the other interior ranks have strictly smaller
+maxima. We may exclude this case for sufficiently small $\tau$.
+
+\smallskip
+\noindent\emph{A nonzero atom exceeds $1/2$.}
+Orient signs so that the probability $p$ of a positive step exceeds
+$1/2$. The sign argument gives the upper bound $\gamma_k$,
+so this case requires $\Phi_k(q)=\gamma_k$. Among the admissible
+binomial weights for $p\ge1/2$, only that of rank $k-1$ reaches
+$\gamma_k$, at $p_*=1-1/k$. Its maximum is strict with a negative
+second derivative there. Consequently $p=p_*+O(\sqrt\tau)$, by
+Taylor's theorem near $p_*$ and compactness away from it. All other
+admissible ranks have a fixed gap. The chain inequality forces the
+expected fraction of rank $k-1$ occupied by the return antichain to
+be $1-O(\tau)$.
+
+For independent conditional magnitudes $U_i>0$ from the positive
+side and $V\ge0$ from the nonpositive side this says
+\[
+                   \Pr(U_1+\cdots+U_{k-1}=V)=1-O(\tau).
+\]
+Conditioning in turn on all but one variable forces each law to have
+an atom of mass $1-O(\tau)$. The atom locations satisfy $(k-1)u=v$,
+since the most likely joint outcome cannot fail the equation.
+Undoing the sign changes gives the first row.
+
+\smallskip
+\noindent\emph{The zero atom $z$ exceeds $1/2$.}
+The estimates for $z\le k/(k+3)$ in Section~\ref{return} have a
+strict gap. Thus $\mu^{*k}(0)\le R_k(z)$ and
+$\Phi_k(q)=R_k(q)$ are necessary for small $\tau$. The derivative
+of $R_k$ is positive on $(1/2,1)$, by differentiating its circle
+integral. It follows that $z=q+O(\tau)$. In particular $z$ stays
+in a compact subinterval of $(1/2,1)$.
+
+Write $X$ for a draw from the conditional nonzero law $\sigma$.
+In the last convexity step of Section~\ref{return}, the function
+$x\mapsto(z+(1-z)x)^k$ on $[-1,1]$ has second derivative bounded
+below by a positive constant. Its integrated Jensen gap is
+$O(\tau)$. Hence by Taylor's theorem and orthogonality of cosines,
+\[
+   O(\tau)\ \ge\ \big\langle\operatorname{Var}_{X}(\cos(Xt))\big\rangle
+       =\frac12\left(1-\sum_{a\ge1}\Pr(|X|=a)^2\right).
+\]
+Some $d>0$ therefore satisfies $\Pr(|X|=d)=1-O(\tau)$.
+Restrict the conditional law to this pair and renormalize it.
+The return probability changes by $O(\tau)$ by coupling $k$
+independent draws. If the probability on $d$ in the new pair is
+$p$, its return polynomial is~\eqref{phi} with each
+$((1-z)/2)^{2j}$ replaced by $((1-z)^2p(1-p))^j$.
+The loss in the term $j=1$ alone is at least a positive constant
+times $(p-1/2)^2$. Thus $p=1/2+O(\sqrt\tau)$, as required.
+
+In both cases the subprobability $\nu$ accounts for $L-O(\tau L)$
+distinct values. Assign one position to each such value on the
+indicated pieces. This gives the stated proportions and finishes the
+proof of Theorem~\ref{inverse}.
+
+This argument also identifies all maximizing laws in
+Theorem~\ref{atom} for $q<1$. Apply the same two probability
+arguments directly to a maximizing law with zero deficit. All mass
+then lies on the displayed locations with the displayed weights,
+and either row is possible at the unique crossing of $R_k$ and
+$\gamma_k$ in $(1/2,1)$. Uniqueness of the crossing follows from
+the strict fair-pair bound at $1/2$ and monotonicity above it.
+
+\section{An infinite family and finite arrays}\label{arrays}
+
+\subsection{Proof of the sunflower criterion}
+
+We use the sunflower lemma of Erd\H{o}s and Rado~\cite{ER}.
+An infinite family of different sets of bounded size contains
+an infinite sunflower. If some point occurs infinitely often,
+restrict to those occurrences, remove the point, and induct on the
+size bound. Otherwise choose disjoint sets greedily. The finite
+version gives a sunflower of $r$ sets among more than $s!(r-1)^s$
+different sets of size at most $s$. Pad with private elements to
+size $s$. A maximal disjoint family either suffices or covers
+at most $s(r-1)$ points, one occurring more than $(s-1)!(r-1)^{s-1}$
+times. Remove it and induct, starting from $s=0$.
+
+Suppose first $\hp(A)=h$. In the family $\cX$ of
+Theorem~\ref{short} the sums are unbounded, by positivity and bounded
+row size. Pass to rows $X_i$ of strictly increasing sums, and for
+each choose a set $Y_i$ of the same sum and size at most $h$,
+discarding an initial segment if needed. Apply the infinite sunflower
+lemma to $\supp X_i\cup Y_i$, thinning first so these supports are
+different. On the finite common root, thin again to make the two
+multiplicity patterns constant. Every coordinate outside the root now
+occurs at just one row index and the $Y_i$ form a sunflower.
+
+If infinitely many row differences $X_i-Y_i$ have a positive term
+outside the root, use just these rows. On every $k$ of them there are
+at least $k$ different uncancelled positive terms. This works also
+with negative terms. Otherwise all but finitely many differences are
+confined to the root and are a single fixed vector. In those rows
+the outside parts agree and are nonempty after discarding at most
+one row. The fixed vector has primitive order at most $h-1$.
+Every group reduces to the same lower-order relation. In all cases
+we have a full matching on arbitrarily large sunflowers.
+
+If the orders differ, choose different, arbitrarily large ordinary
+sums having no expression in at most $h$ distinct members. Thin so each
+sum exceeds $2k$ times the previous one. These sums form a $B_{2k}$
+set, by considering a largest remaining summand after cancelling
+common terms. Take one ordinary multiset for each. None of the totals
+of the members of any output sunflower belongs to this $B_{2k}$ set.
+Theorem~\ref{inverse} at $q=0$ applies even if all orders of comparison
+are permitted. The matched fraction is at most $\gamma_k+o(1)$,
+uniformly as the sunflower grows. Since $k\ge3$, $\gamma_k<1/2$.
+This proves the equivalence. We give sharpness in Section~\ref{sharp}.
+
+\subsection{The column statistic}
+
+Here the row budget $h\ge2$ may be any integer with $h\ge h(A)$.
+Fix $h<b\le k$, and put
+\[
+  p_h=h!/h^h,\qquad c_h=2^{-2h-1}p_h,\qquad
+  L=\lfloor c_hN\rfloor .
+\]
+Use sizes $N$ with $L\ge k$. Index $A$ increasingly by $a_1,a_2,\ldots$.
+Identify multisets with count vectors of indices, or equivalently
+of labels $a_u$. A multiset is simple if its defect $e(U)=|U|-|\supp U|$ is zero.
+
+\begin{definition}\label{score}
+An input $X$ consists of $N$ rows $X_i=R+P_i$ of size at most $h$,
+each having a repetition. The root $R$ and petals $P_i$ are
+multisets. Petal supports are pairwise disjoint and avoid $\supp R$.
+Petals have common size $s>0$. Either each has a repetition
+or every petal is simple. Their defects may differ.
+
+An output $Y$ is an $L$-by-$h$ array of indices and blanks.
+Write $Y_j$ for the count vector of its $j$-th row, ignoring blanks.
+Let $n_\ell(u)$ count occurrences of $u$ in column $\ell$ and define
+\begin{equation}\label{budget}
+   D(Y)=\sum_{u\ge1}\left(\sum_{\ell=1}^h n_\ell(u)
+                            -\max_{1\le\ell\le h}n_\ell(u)\right).
+\end{equation}
+Impose $D(Y)\le qL$ for $q\ge0$. This cost is the fewest occurrences
+outside a preferred column $\pi(u)$ chosen for each $u$. At most
+one copy per row can be in that column, so
+$D(Y)\ge\sum_j e(Y_j)$. Equality holds exactly when each index has
+a column holding it in every row in which it occurs. For prescribed
+row multisets, equality is achievable by placement exactly when one
+$h$-colouring is injective on each row support. Zero cost means every
+occurrence sits in its preferred column. The rows $\{a,b\},\{b,c\},\{c,a\}$
+at $h=2$ show why simplicity alone fails.
+
+For $I\in\binom{[N]}k$ and $J\in\binom{[L]}k$, form
+$\xi=\sum_{i\in I}X_i-\sum_{j\in J}Y_j$.
+A match requires $\sum_u \xi_u a_u=0$ and either primitive order
+less than $h$ or $\max\{|\supp \xi^+|,|\supp \xi^-|\}\ge b$,
+using the positive and negative parts. The score $Q_q(X)$ is the largest fraction of
+$\binom{[L]}k$ matchable injectively to $\binom{[N]}k$, maximizing
+over admissible outputs. Put
+\[
+                       Q_q(N)=\min_X Q_q(X).
+\]
+We suppress $A,h,b,k$ except where needed.
+\end{definition}
+
+Theorem~\ref{short} uses this comparison rule with $b=k$ and no
+column constraint. The displays in our companion paper
+\emph{Recognizing equality of additive orders from a fixed pattern of sums}
+require $|\supp\xi^+|\ge k$, with no low-order clause.
+
+Inputs exist by taking disjoint doubled labels. The extrema exist
+since matching sizes are integers in a finite interval. For fixed $X$ each matched label is at most $kh$ times the
+largest input label by positivity. Unused rows may be made blank,
+since deletion never raises the cost for any fixed $\pi$.
+Thus only the minimum over $X$ has an infinite search domain.
+
+\subsection{An integer threshold}
+
+Let $\rho=\rho_h(A)$ be the least integer such that every sufficiently
+large integer has an expression in at most $h$ terms of defect at
+most $\rho$. Then $0\le\rho\le h-1$, with $\rho=0$ precisely when
+$\hp(A)\le h$.
+
+\begin{theorem}[Column threshold]\label{threshold}
+For $h\ge\max(2,h(A))$ and $q\ge\rho$, every sufficiently large family has score one.
+For $0\le q<\rho$,
+\begin{equation}\label{budgetineq}
+                Q_q(N)\le\Phi_k(q/\rho)+O_k(L^{-\beta_k}).
+\end{equation}
+Thus the least column budget giving $\limsup_N Q_q(N)=1$ is $\rho$.
+For every fixed $0\le q<1$,
+\[
+ \hp(A)\le h\quad\Longleftrightarrow\quad
+      \exists N_0\ \forall N\ge N_0\ \forall X\quad Q_q(X)=1 .
+\]
+At $h=h(A)$ this tests equality of the two orders.
+\end{theorem}
+
+\begin{proof}
+For the upper bound choose infinitely many increasing totals with
+every ordinary expression in budget $h$ of defect at least $\rho$.
+The assumption $\rho>0$ and its minimality give such totals, and
+ordinary coverage supplies expressions. Pass to a common row size
+and a sunflower of the supports, then make the root multiplicities
+constant and the petal repetition type uniform. The outside parts
+are nonempty after discarding at most one row. Thin again so the
+totals increase by factors greater than $2k$, and take the first $N$
+rows for $X$. Their totals form a $B_{2k}$ set $S$.
+
+The cost bound in Definition~\ref{score} charges at least $\rho$
+for each row whose total belongs to $S$. At most $qL/\rho$
+positions have such totals. Theorem~\ref{inverse}
+proves~\eqref{budgetineq}.
+
+Conversely, only $O_{A,h}(1)$ different rows have totals in the
+finite initial interval without the prescribed expressions.
+For each remaining $X_i$ choose $U_i$ of the same sum and
+defect at most $\rho$ in budget $h$.
+
+\smallskip
+\noindent\emph{Private positive coefficients.}
+Suppose at least $N/2$ of the chosen differences $X_i-U_i$ have
+a positive coefficient at some index of $P_i$. Colour the indices
+independently by two signs, and independently by $h$ column colours,
+using the uniform law in both colourings. A row survives if every
+nonzero coefficient of its difference has its prescribed sign in
+the first colouring and the support of $U_i$ gets different column
+colours in the second. Its survival probability is at least
+$2^{-2h}p_h=2c_h$. Thus at least $L$ rows can be retained together.
+Put one occurrence of each index in its assigned column, then place
+any others in unused slots. This realizes cost $\sum_i e(U_i)\le\rho L$
+on the selected $L$ rows by Definition~\ref{score}. On every group of $k$ retained rows
+the differences have no cancellation against one another. The
+private positive indices give at least $k$ different positive terms.
+Matching to the corresponding input indices works on every group.
+
+\smallskip
+\noindent\emph{Replacement of the root.}
+Otherwise at least $N/2-O_{A,h}(1)$ representatives contain $P_i$
+as a multiset. Write $U_i=P_i+B_i$ there. Each $B_i$ has the sum
+of $R$ and size at most $h-s$. Choose $B$ of smallest defect
+among these $B_i$. For each row of this subfamily,
+\[
+                   e(P_i)+e(B)\le e(P_i)+e(B_i)\le e(U_i)\le\rho .
+\]
+Within this subfamily discard the at most $h$ petals meeting $B$.
+At least $N/2-O_{A,h}(1)-h\ge L$ remain for large $N$.
+Use $P_i+B$ on any $L$ of them. Fixed columns for $B$ and disjoint
+petals give cost $L e(B)+\sum_i e(P_i)\le\rho L$.
+Each group gives $k(R-B)$, of primitive order at most $h-s<h$.
+\end{proof}
+
+\begin{lemma}\label{half}
+If at least $N/4$ input rows have distinct expressions in budget
+$h$, then $Q_0(X)=1$.
+\end{lemma}
+\begin{proof}
+For simple petals, if $R$ has a distinct expression $B$ of size
+at most $h-s$, use $B$ on all but at most $h$ rows. Here $N-h\ge L$.
+Otherwise each successful lift loses a private petal occurrence.
+The sign test involves at most $2h-1$ labels since $X_i$ repeats,
+so survival has probability at least $2^{1-2h}p_h=4c_h$.
+Thus some colouring retains at least $L$ rows. Section~\ref{fibres} disproves a converse.
+\end{proof}
+
+\clearpage
+\section{A trichotomy for gaps}\label{gaps}
+
+We return to $h=h(A)$ and put $F_h(A)=\{\sum_{a\in E}a:E\subseteq A,\ |E|\le h\}$.
+Say $F_h(A)$ has bounded gaps if, for some $G$, every sufficiently late
+interval of $G$ consecutive integers meets it. Vary $k$ at cutoff
+$b=h+1$ and column cost $q=0$, writing $Q^{(k)}(N)$ for the minimum score.
+
+\begin{theorem}\label{gaptheorem}
+Exactly one of the following three cases occurs.
+\begin{enumerate}
+\item If $F_h(A)$ is cofinite, $Q^{(k)}(N)=1$ eventually for every
+$k>h$.
+\item If $F_h(A)$ has bounded gaps and infinite complement, then
+$\limsup_N Q^{(k)}(N)\le\gamma_k$ for every $k>h$. For every
+sufficiently large multiple $k$ of an integer depending only on $h$
+and the gap bound,
+\[
+                          \liminf_N Q^{(k)}(N)>0 .
+\]
+\item If $F_h(A)$ has unbounded gaps, then for every $k>h$,
+\[
+                       Q^{(k)}(N)\ll_k L^{-1/2^k}.
+\]
+\end{enumerate}
+\end{theorem}
+
+Positivity at some comparison order detects bounded gaps, while
+a value above $\gamma_k$ in the upper limit detects cofiniteness.
+To achieve zero cost we must fit lifts of several shifted totals
+to the \emph{same} assignment of labels to columns.
+
+\begin{proof}
+The first case and the upper bound in the second follow from
+Theorem~\ref{threshold} and $\Phi_k(0)=\gamma_k$.
+
+\smallskip
+\noindent\emph{Unbounded gaps.}
+Choose positive integers $s_i$ such that
+$s_i>2k s_{i-1}$ and $[s_i-w_i,s_i]$ misses $F_h(A)$, with
+$w_i>s_{i-1}$ for $i>1$. Arbitrarily long gaps arbitrarily far out
+allow this choice. We can assume all $s_i$ have ordinary expressions.
+Thin these expressions to the required input families as in the
+proof of Theorem~\ref{threshold}. For their totals $S$ and any set
+$T$ of output totals at cost zero, $T\cap S$ is empty. Furthermore
+for $d<0$ the condition $s_i+d\in T$ implies
+$w_i<|d|\le s_i$. These intervals for $|d|$ are disjoint.
+
+Consequently $|T\cap(S+d)|\le1$ for every $d<0$. There is no complete
+box as in Lemma~\ref{rigid}. Its translations would sum to zero and
+include a negative one used twice. Apply~\eqref{cs} with the entire
+collapsed hypergraph and with zero boxes, and add back the
+$O_k(1/L)$ error for repeated entries. This proves the third case.
+
+\smallskip
+\noindent\emph{Bounded gaps.}
+Suppose every interval of $G$ consecutive large integers meets
+$F_h(A)$. We give a construction that does not require the complement
+to be infinite.
+
+First fix an integer $M$ depending only on $h$ with this property.
+Given $M$ ordered pairs of sets $(U_j,V_j)$ of size at most $h$ each,
+with the $U_j$ all different, there are $j_1<j_2<j_3$ for which
+\begin{equation}\label{three}
+                        U_{j_1},\quad V_{j_2},\quad U_{j_3}
+\end{equation}
+can simultaneously be coloured with $h$ colours, injectively on
+each set. To prove this take $r=2^{4h+1}+1$ and
+$M=1+2^{2h}(2h)!(r-1)^{2h}$. Each union $U_j\cup V_j$ occurs at
+most $2^{2h}$ times. The finite sunflower lemma supplies $r$ such
+unions forming a sunflower. There are at most $2^{4h}$ possible
+patterns for the two intersections with its common root. Three
+indices have the same pattern. On the root we have just two
+subsets to colour injectively. Colour their intersection first
+and reuse available colours on the two disjoint remainders.
+The parts outside the root in~\eqref{three} are disjoint, so
+complete the colouring separately on each one.
+
+Now take any input $X$, let $r_0$ be the numerical sum of its root
+and write $w_i$ for the sum of row $i$. Use $M$ consecutive disjoint
+intervals of length $G$ starting at $r_0+G+1$. For all but $O_{A,h,G}(1)$
+rows, one can choose two magnitudes $v_j,u_j$ in each interval and
+sets $U_j,V_j$ of size at most $h$ representing $w_i+v_j$ and
+$w_i-u_j$ respectively. Indeed $w_i-r_0$ is the petal sum. The nonempty
+disjoint petals have only boundedly many sums below any fixed bound.
+All the translated intervals therefore fall in the range of the gap
+hypothesis outside a bounded number of rows.
+
+Apply~\eqref{three} in each such row. The three shifted lifts have
+shifts $+v,-u,+w$, where
+\[
+               r_0<v<u<w,\qquad \lambda=u-v,\quad \mu=w-u,\quad \lambda+\mu\le MG .
+\]
+There are at most $(MG)^3$ possible triples for the whole family.
+Pass to a subfamily of size $\gg_{h,G} N$ with the same triple.
+Choose a uniform independent colour in $[h]$ for every label.
+For each remaining row the three lifts are simultaneously injectively
+coloured with probability at least $h^{-3h}$, since such a colouring
+exists and at most $3h$ labels are involved. A common colouring thus
+works on $\gg_{h,G} N$ rows.
+
+Draw an arrow from one of these rows to another when one of the three
+lifts of the first meets the petal of the second. There are at most
+$3h$ outgoing arrows per row. Every induced undirected subgraph has
+average degree at most $6h$, so successive deletion of a vertex of
+degree at most $6h$ and colouring in reverse order gives an independent
+set of size $\gg_{h,G}N$.
+
+Choose $k\ge2(h+1)$ divisible by $2\operatorname{lcm}(1,2,\ldots,MG)$.
+Retain at most $L$ rows of this independent set, still $\gg_{h,G}N$
+of them, with cardinality a multiple of $k$. Give them the three
+shifts $+v,-u,+w$ in respective proportions
+\[
+                \frac{\mu}{2(\lambda+\mu)},\qquad \frac12,\qquad
+                \frac{\lambda}{2(\lambda+\mu)} .
+\]
+Use the assigned colours as columns and leave any unused rows blank.
+Every $k$-set of the retained rows in these exact proportions has zero
+total shift. Each of its $k/2$ negative shifts loses a private petal
+index, because $w_i-u<w_i-r_0$ is smaller than the petal sum. No
+other selected lift can cancel that index by independence. Thus at
+least $h+1$ positive indices remain, so the comparison passes.
+Match each such group to the corresponding group of input rows.
+The matched fraction is bounded below by a positive constant depending
+only on $h,G,k$. Indeed the retained fraction is bounded below and
+the specified integral group counts have a positive limiting
+multinomial probability for each of the finitely many $\lambda,\mu$.
+All bounds were uniform in $X$. This proves the theorem.
+\end{proof}
+
+\subsection{The complete minimum score at order two}\label{ordinarytwo}
+
+Every large odd integer has a distinct lift at order two, giving
+the gap bound of two proved by Hegyv\'ari, Hennecart and Plagne~\cite{HHP}.
+Here we can compute the overlap for every basis and comparison order.
+
+\begin{theorem}\label{ordtwo}
+Let $h(A)=2$ and $k\ge3$. At cutoff $b=3$ we have
+\[
+  \lim_N Q_q(N)=
+  \begin{cases}
+     1 &\text{if }\hp(A)=2,\\
+     \Phi_k(q)&\text{if }\hp(A)>2 .
+  \end{cases}
+\]
+The same conclusion holds for every $3\le b\le k$ when
+$\Phi_k(q)=\gamma_k$ or $q\ge1$.
+\end{theorem}
+
+\begin{proof}
+Only the lower bound for $\hp(A)>2$ and $0\le q<1$ remains by
+Theorem~\ref{threshold}. Here $\rho=1$, $L=\lfloor N/64\rfloor$,
+and the input rows are $2\{y_i\}$ with different labels $y_i$,
+since petals are nonempty. Put $x_i=2y_i$. By Lemma~\ref{half}
+we may assume more than $3N/4$ rows fail.
+
+We record a simultaneous selection fact. Suppose that on $M\gg N$
+failed rows we have two fixed nonzero shifts and a lift by a set
+of size at most two for each shifted sum. As before, choose independent
+signs and two column colours. Require the difference between input
+and lift to have all prescribed signs and the lift to have distinct
+colours. A single assignment works for each shift separately on at least
+\begin{equation}\label{twolists}
+                              M/16-o(N) \quad\text{rows}.
+\end{equation}
+
+Indeed first force a negative sign at every label in more than
+$\sqrt N$ of the lifts, counting both shifts. There are $O(\sqrt N)$
+such labels. Discard rows with those input labels, so a forced sign
+is never adverse. Each test still has probability at least $1/16$.
+For a fixed shift the lifted sets are different, as the $x_i$ are
+different. Their colour tests are pairwise independent, even when
+two pairs share one label, by conditioning on its colour.
+After the forced signs, the random sign tests involve a common
+variable for only $O(N^{3/2})$ pairs of rows, since a remaining label
+is used in at most $\sqrt N$ lifts and one input. The variance for
+each shift is therefore $O(N^{3/2})$. Chebyshev's inequality, with
+deviation $N^{7/8}$, proves both bounds simultaneously.
+
+\smallskip
+\noindent\emph{The two-point law.}
+For each sufficiently large failed row, take shifts
+$d,-(k-1)d$ with $d=1$ or $-1$. Either orientation works for even
+$k$. For odd $k$ at least one of $x_i\pm(k-1)$ has a distinct lift.
+If both failed, the two halves $y_i\pm(k-1)/2$ would belong to $A$
+and would represent $x_i$ distinctly. Thus one orientation works
+on $M\ge3N/8-O_A(1)$ rows, with $k$ fixed. By~\eqref{twolists}
+both lists exceed $L$ in size for large $N$. Choose disjoint lists
+of total size $L$ with $\lfloor L/k\rfloor$ rows of the second type.
+A group with one shift of that type has the right total. Each of
+the $k$ input labels still has a positive coefficient, since its own
+lift contains at most one copy and signs prevent cancellation between
+rows. This gives $\gamma_k-o(1)$ for every permitted cutoff.
+
+\smallskip
+\noindent\emph{The three-point law.}
+It remains to consider $\Phi_k(q)>\gamma_k$, so $q>1/2$, and $b=3$.
+There is an even $e\in A$. Otherwise all large odds would belong to
+$A$ and all large evens would have distinct odd lifts. We find a
+fixed odd shift $d$ for which many rows have a two-element lift
+of $x_i+d$ avoiding $y_i$.
+
+Take the $4e$ odd integers $\sigma$ with $|\sigma|<4e$.
+For each sufficiently large failed row, at least $2e$ of them have
+$y_i+\sigma\notin A$, since opposite choices cannot both belong.
+For such a $\sigma$, if $x_i+\sigma\notin A$, its two-term lift
+is distinct by parity and avoids $y_i$. Otherwise
+$\{x_i+\sigma,e\}$ is a two-element lift at shift $\sigma+e$
+avoiding $y_i$. For a given row each shift is obtained at most twice, and at
+most $4e+e/2$ odd shifts occur over the entire family. Averaging
+gives a common shift $d$ on
+\[
+               M\ge (3N/4-O_A(1))\,e/(4e+e/2)=N/6-O_A(1)
+\]
+rows. At $-d$ use any distinct lift, available by parity.
+
+The lists in~\eqref{twolists} each exceed $L/2$ for large $N$.
+Select $L-\lfloor qL\rfloor$ different rows split as equally as
+possible between them. Use the assigned column colours.
+Copy $\lfloor qL\rfloor$ other inputs. Each fills both columns and
+adds exactly one to the cost, even if its label occurs in a lift.
+These copies cancel in the group differences.
+
+A group with equal numbers of both shifts has the right total.
+Unshifted groups give a zero relation. For the others we need three
+different uncancelled negative labels. A lift at $d$
+supplies two. For a fixed such pair, only $O(1)$ rows at $-d$
+can fail to supply a third. If their two negative labels equal the
+pair, their total is fixed. If they have only one negative label,
+it equals $x_j-d$ or $y_j-d$ according as the lift is a singleton
+or contains $y_j$. Each possibility occurs at most once per label.
+Signs exclude cancellation across rows. The exceptional pairs
+therefore spoil at most $O_k(L^{k-1})$ groups. Matching to the
+corresponding input indices gives $R_k(q)-o(1)$ and finishes the
+proof.
+\end{proof}
+
+\clearpage
+\section{Realizing the sharp bounds on bases}\label{sharp}
+
+We construct one basis for each possible positive column threshold.
+It attains the inverse bound over the whole budget interval,
+simultaneously for all $k>h$ when $b=h+1$.
+
+\begin{theorem}\label{realization}
+For every $h\ge2$ and $1\le\rho\le h-1$ there is a basis $A$ of
+orders $h,h+1$, with column threshold $\rho$, such that for every
+$h<b\le\min(k,2h)$ and $q\ge0$,
+\begin{equation}\label{exact}
+                        \lim_N Q_q(N)=\Phi_k(q/\rho).
+\end{equation}
+The same basis realizes the sharp constant in Theorem~\ref{short}.
+\end{theorem}
+
+\begin{proof}
+Put $r=\rho+1$ and define
+\[
+ R_0=2h^2 r,\qquad J=4R_0,\qquad m=hJ-R_0+1,\qquad H=\binom h2 .
+\]
+Call $a$ the tag and $u$ the quotient of a label $mu+a$,
+$0\le a<m$. Choose integers $U_1>2h(H+1)$ and $U_{i+1}>2hU_i$.
+Start with the following labels.
+\begin{enumerate}
+\item All labels with tags $R_0,\ldots,J$.
+\item The labels of tags $1,\ldots,R_0-1$ and quotients $0,\ldots,H$.
+\item At the quotients $U_i$, an extra label of tag $R_0/r$.
+\end{enumerate}
+For $B\subseteq\N_{>0}$ delete exactly the labels
+\[
+                       n_i=rmU_i+R_0,\qquad i\in B,
+\]
+and write $A_B$ for the resulting set.
+
+\smallskip
+\noindent\emph{Exact exceptions.}
+Sums of $v$ different tag values from $[R_0+1,J]$ fill
+\[
+        [v(R_0+1)+\bcoef v2,\ vJ-\bcoef v2] .
+\]
+Subtract the staircase $0,1,\ldots,v-1$ from a strictly increasing
+list to see this. The intervals for $1\le v\le h$ meet or are
+adjacent and reach at least $m$. In fact the separation inequality
+is $vJ+1\ge(v+1)(R_0+1)+v^2$ for $v<h$ and $H\le R_0-1$.
+This covers every positive integer of residue $R_0+1,\ldots,m-1$
+or zero, by lifting one tag to any required higher quotient.
+Residue $R_0$ is present as a singleton except at the deleted labels.
+
+For $1\le a<R_0$ and quotient $u\le H$ use the label itself.
+At $u>H$ take the $h$ tags
+$J-(R_0-1-a),J,\ldots,J$ of total $m+a$. The quotients
+\[
+                         0,\ldots,h-2,\quad u-1-\bcoef{h-1}2
+\]
+sum to $u-1$ and are distinct, since the last is at least $h-1$.
+
+At a deleted $n_i$ the raw tag sum in at most $h$ slots must be
+$R_0$, since $hJ=m+R_0-1$. The only possible tag at least $R_0$
+would give the missing singleton. Every other term has quotient at
+most $H$ or among the $U_j$. A quotient larger than $U_i$ is
+impossible by spacing. If fewer than $r$ copies of $U_i$ were used,
+all smaller quotients together would contribute less than $U_i$.
+Thus precisely $r$ copies of the extra label at $U_i$ are required.
+Their tags already exhaust $R_0$.
+
+This proves that every positive integer is represented ordinarily,
+and the only failures at the distinct budget are the deleted sites,
+each with a unique ordinary multiset of defect $\rho$. The least
+ordinary order is $h$, because $h-1$ positive tags have sum strictly
+between zero and $m$. At budget $h+1$ the deleted sites are recovered
+for all large $i$, since $m+R_0=hJ+1$ lies in the interval of
+sums of $h+1$ different tags from $[R_0+1,J]$. Thus for infinite
+$B$ the two orders are $h,h+1$ and the threshold is $\rho$.
+
+\smallskip
+\noindent\emph{The two-point term.}
+Take $B$ infinite. By Lemma~\ref{half} we need only consider
+families in which more than half the rows fail. Each such row is
+an $r$-fold repetition of one extra label, different for different
+rows. Use $L$ of them, beyond any fixed initial segment as $N$ grows.
+
+For large $i$ the shifts $n_i+1,n_i-(k-1)$ avoid the entire list
+of possible deletions by spacing. Use the preceding coverage
+constructions for their residues modulo $m$. If the least residue
+of $R_0-(k-1)$ lies strictly between $0$ and $R_0$, use the second
+construction, allowing repeated tag $J$. All tags used are at least $R_0$.
+Distribute the quotient among the $v$ terms by reserving the
+staircase $0,\ldots,v-1$ and splitting the rest equally up to
+rounding in nondecreasing order. This gives distinct quotients
+$rU_i/v+O_{h,k}(1)$. Since $1\le v\le h$ and $U_{i+1}>2hU_i$,
+different rows use disjoint sets of labels, at zero column cost.
+
+Use the second shift on $\lfloor L/k\rfloor$ rows and the first on
+the rest. Every $k$-set with one negative shift matches its original
+indices, since all $k$ extra labels survive cancellation. Its fraction
+is
+\[
+       \frac{\lfloor L/k\rfloor\binom{L-\lfloor L/k\rfloor}{k-1}}
+                 {\binom Lk}=\gamma_k+O_k(1/L).
+\]
+This construction also proves sharpness in Theorem~\ref{short}.
+In any infinite input family, either infinitely many rows admit a
+distinct expression, in which case the positive sunflower argument
+works on those rows, or infinitely many are the indicated
+repetitions. The shifted representatives above are disjoint, hence
+a sunflower with empty root.
+
+\smallskip
+\noindent\emph{The three-point term.}
+Suppose $0\le q\le\rho$. Leave $\lfloor(q/\rho)L\rfloor$ of the
+repeated rows unchanged, in fixed columns. Divide the remaining rows
+as equally as possible between shifts $+d,-d$, where $d=\lfloor m/2\rfloor$.
+The shifted residues $R_0+d$ and $m+R_0-d$ both lie in
+\[
+                         [h(R_0+1)+H,\ hJ-H].
+\]
+Indeed $J=4R_0$, and both residues differ from
+$2hR_0+R_0/2$ by at most one. Thus one may use $h$ distinct
+complete tags strictly above $R_0$. As before, distribute quotients
+evenly. The new labels are distinct across shifted rows and disjoint
+from the extra labels. The total column cost is exactly
+$\rho\lfloor(q/\rho)L\rfloor$.
+
+Match every $k$-set containing equal numbers of positive and negative
+shifts to the corresponding input indices. If it contains only
+unchanged rows the relation is zero. Otherwise the uncancelled
+negative support contains at least $2h$ different labels, so the
+comparison passes. The matched fraction tends to $R_k(q/\rho)$.
+Together with the two-point term and Theorem~\ref{threshold} this
+proves~\eqref{exact}, including $q\ge\rho$.
+\end{proof}
+
+\begin{corollary}\label{single}
+For any $h\ge2$ there is an infinite sequence of sites among
+which a single failure can be moved, or removed, while keeping
+the scores fixed on \emph{all} indexed input families for all $k>h$,
+$h<b\le k$ and $q\ge0$.
+\end{corollary}
+\begin{proof}
+Compare $A_\varnothing$ with $A_{\{i\}}$. The increasing enumeration
+changes from the deleted site onwards. The domain of the index
+arrays stays the same. In every family at most one row can fail,
+so every score is one by Lemma~\ref{half}.
+\end{proof}
+
+\section{What can be seen in a group comparison?}\label{fibres}
+
+The following examples separate the numerical scores from the
+availability, multiplicities and counts of individual row repairs.
+They concern the observations before the final test for equality.
+
+\subsection{A perfect match with no individual replacements}
+
+Fix any $h\ge3,\ k>h$ and put $m=(h-1)k$. Take all positive
+multiples of $m$. Add no labels of tag $k-2$, only the label $k-1$
+of its tag, and the $h$ labels $a+mu$ with $0\le u<h$ for every
+other tag $a\in\{1,\ldots,k\}$.
+
+This basis has orders $h,h+1$. At either budget a sufficiently large
+total needs at least one free multiple of $m$. Express a residue as $ak+c$, with
+$0\le a\le h-2,\ 0\le c<k$. For $c\ne k-2$, at most $h-1$ distinct
+finite labels suffice for the residue. When $c=k-2$, use $a$ tags
+$k$ and the two tags $1,k-3$, choosing different labels if the last
+two coincide. This still needs at most $h-1$ finite slots unless
+$a=h-2$, the residue $m-2$. In that case $h-3$ tags $k$ and two
+tags $k-1$ suffice ordinarily. To fall short of the maximum
+$(h-1)k$ by two in at most $h-1$ finite slots, one would need a tag
+$k-2$ or two different labels of tag $k-1$ for a distinct lift.
+Ordinary budget $h-1$ already misses this residue since
+$(h-2)k<m-2$.
+
+Use root $R$ consisting of $h-3$ copies of the actual label $k$
+and two copies of $k-1$. Take one-element petals $\{mi\}$ for a
+consecutive interval of $N$ positive indices $i$ beginning at an
+even integer larger than the sum of all finite labels. The row
+totals are $m(i+1)-2$, so no row has a distinct representation.
+
+For $L$ even indices $i$ with $i+1$ also in the interval, use the
+output sets $\{m(i+1),h-3\}$, omitting the second term for $h=3$.
+Use fixed columns for both terms. Every $k$-set of these outputs
+matches. Keep the corresponding input indices, except that the least
+selected index is replaced by its successor. This adds $m=k(h-1)$
+to the input total, balancing the $k$ shifts of size $h-1$. The
+sole odd index recovers the replaced even one, giving injectivity.
+After cancellation the positive support contains the label $k-1$
+and the remaining $k-1$ even-index petals. Thus
+\[
+                            Q_0(X)=1
+\]
+for every admissible size, although the totals on the two sides
+occupy different residue classes row by row. In this same basis,
+choosing indices with the row totals increasing by factors greater
+than $2k$ gives $Q_0(X)\le\gamma_k+o(1)$ by Theorem~\ref{inverse}.
+Both families consist entirely of failures.
+
+\subsection{The same individual representations on two bases}
+
+\begin{proposition}\label{twobases}
+For each $h\ge3,\ k>h$ there are two bases $A^-,A^+$ of ordinary
+order $h$ and a sequence of input rows on the same enumeration
+indices such that their totals and their complete lists of ordinary
+representations in at most $h$ terms coincide, even as indexed
+multisets. All the rows fail individually. The scores $Q_0(X)$ on
+the first $N$ rows tend respectively to $0$ and $\gamma_k$.
+\end{proposition}
+
+\begin{proof}
+Choose an integer $Z_0>k$ and positive multiples $M_i$ of $4h$
+with $M_i>100kh(Z_{i-1}+1)$. Put
+\[
+ \Delta_i=\frac{M_i}{2h},\qquad x_i=M_i+\Delta_i,\qquad
+ Z_i=hM_i+2\Delta_i,\qquad s_i=hM_i+3\Delta_i/2.
+\]
+Here $Z_i$ denotes a numerical endpoint. Take $A^-$ to consist
+of the intervals $[Z_{i-1}+1,M_i]$ and the labels $x_i$.
+For $A^+$ replace the two labels $Z_i+1,Z_i+2$ at the start of the
+next interval by $s_i-(k-1),s_i+1$, for every $i\ge1$.
+
+Both orders in the ordinary sense are $h$. Indeed with $B_i=Z_{i-1}+3$
+the ordinary $h$-fold sums using zero, one or two copies of $x_i$
+and the remaining entries from $[B_i,M_i]$ fill
+\[
+             [jx_i+(h-j)B_i,\ jx_i+(h-j)M_i],\qquad 0\le j\le2.
+\]
+The three intervals overlap and the first overlaps $[B_i,M_i]$,
+by the spacing and $h\ge3$. The removed $Z_i+1,Z_i+2$ are covered
+in $A^+$ by $s_i+1$ and the additional term $\Delta_i/2$ or
+$\Delta_i/2+1$. The values $hM_i$ require $h$ terms, since
+$(h-1)x_i<hM_i$ and all larger available labels exceed $hM_i$.
+
+On $A^-$ no number in
+\begin{equation}\label{gapband}
+                         (hM_i+\Delta_i,Z_i]
+\end{equation}
+is a sum of at most $h$ distinct entries. Only one label up to $Z_i$
+exceeds $M_i$. Use as input rows
+\[
+          X_i=2\{x_i\}+(h-3)\{M_i\}+\{M_i-\Delta_i/2\}.
+\]
+They are disjoint petals with repetitions, empty root and totals $s_i$.
+Every ordinary representation of $s_i$ is the same on the two
+bases. Indeed
+$(h-1)x_i+Z_{i-1}+2<hM_i$. Thus no term at most $Z_{i-1}+2$
+can suffice with $h-1$ terms up to $x_i$. The extra
+$s_i-(k-1)$ cannot participate because every label exceeds $k-1$,
+and $s_i+1$ is too large. All terms must come from the common part
+of the stage, where the enumeration indices agree since each earlier
+change replaced two labels by two others.
+
+Let $S$ be the first $N$ row totals, a $B_{2k}$ set by spacing.
+For $A^-$ and any set $T$ of output totals at cost zero, we have
+$S\cap T=\varnothing$. For $d<0$, the condition $s_i+d\in T$
+implies $\Delta_i/2\le |d|\le s_i$ by~\eqref{gapband}. These intervals
+are disjoint. As in Section~\ref{gaps}, there is no complete box,
+so $Q_0(X)\ll_k L^{-1/2^k}$.
+
+On $A^+$ take singleton outputs at $s_i+1$ or $s_i-(k-1)$, using
+the latter on $\lfloor L/k\rfloor$ of the $L$ selected rows.
+Every group using the latter type once matches. All private input
+labels survive cancellation. The matched fraction tends to $\gamma_k$,
+the upper bound from Theorem~\ref{inverse}.
+\end{proof}
+
+\subsection{Equal finite counts}
+
+The function $N\mapsto Q_0(N)$ is not determined by the number of
+failing multisets. For infinite counts compare $A^-$ above with
+Theorem~\ref{realization}. Their minimum scores tend to zero and
+$\gamma_k$ respectively. Even with the same finite count and the
+same orders, one can separate the two scores at arbitrarily large
+scales.
+
+Indeed truncate $A^-$ after $N$ stages. In subsequent stages omit
+$x_i$ and follow the dense interval up to $M_i$ by a gap ending at
+$Z_i=hM_i-\binom h2$. The next dense interval starts immediately
+after this endpoint. The distinct $h$-fold sums of the dense interval
+fill
+\[
+         [h(Z_{i-1}+1)+\bcoef h2,\ hM_i-\bcoef h2],
+\]
+overlapping the dense interval itself. The endpoints require $h$
+ordinary terms. Thus both orders are $h$, the number $f_N$ of
+failing multisets is finite and the first $N$ rows still force
+$Q_0(N)\ll_k L^{-1/2^k}$.
+
+Take a basis from Section~\ref{sharp} with exactly $f_N$ singleton
+deletions. There is exactly one failing multiset per deleted site.
+Its minimum score at size $N$ is at least $\gamma_k-o(1)$ uniformly
+in the number of deletions. Indeed if at least half the rows admit
+distinct expressions, apply Lemma~\ref{half}. Otherwise the
+two-point construction of Section~\ref{sharp} uses only $L$ of the
+failed rows, beyond a fixed initial interval independent of the
+chosen subcollection of deletions. The possible deletion list is
+lacunary even before selecting that subcollection.
+
+\section{Evaluation from a fixed modulus}\label{modulus}
+
+Here we start with any infinite $A$, allowing $h(A)=\infty$.
+Fix $m\ge1$. Let $C\subseteq\{0,\ldots,m-1\}$ be the residues occurring infinitely
+often, and $F$ the finite set of labels in the other residues. For
+$a\in C$ put
+\[
+             U_a=\{u\ge0:mu+a\in A\},\qquad
+             W(u)=\{a\in C:u\in U_a\}.
+\]
+Suppose each $U_a$ has lower asymptotic density greater than $1/2$.
+There is no periodicity assumption on the word $W$ over $2^C$.
+
+For a multiset $\alpha$ of labels in $F$, write $s(\alpha)$ for its
+numerical sum. At a fixed budget $h\ge2$ the following table uses finite
+blocks of $W$. Write $w(-d)$ for the letter $d$ places before the end
+of such a block, with $w(0)$ its last letter. For each residue $t$
+and block $w$, let $c(t,w)$ be the minimum cost from these two lists,
+with the empty minimum interpreted as infinity.
+\begin{enumerate}
+\item Include $e(\alpha)$ whenever $a_1,\ldots,a_\ell\in C$,
+$\ell\ge2$, $|\alpha|+\ell\le h$ and
+$s(\alpha)+\sum_i a_i\equiv t\pmod m$.
+\item Include $e(\alpha)$ whenever $a\in C$, $|\alpha|+1\le h$,
+$s(\alpha)+a\equiv t\pmod m$ and
+\[
+                   a\in w(-d),\qquad d=(s(\alpha)+a-t)/m .
+\]
+\end{enumerate}
+Use blocks of length one plus the largest possible $d$, or length
+one if no such offsets occur. These offsets are nonnegative integers.
+
+\begin{theorem}\label{word}
+Let $c$ be the maximum of $c(t,w)$ over all residues and all blocks
+of the stated length recurring infinitely often in $W$. Then
+$h(A)\le h$ exactly when $c$ is finite. In that case $\rho_h(A)=c$,
+the least column budget giving upper limiting score one.
+\end{theorem}
+
+\begin{proof}
+Two variable terms of infinite classes suffice at every large
+quotient of the required residue, with bounded lists of labels
+freely avoidable. Indeed if the two quotient sets are $U_a,U_{a'}$,
+the sets $U_a\cap[0,M]$ and $M-(U_{a'}\cap[0,M])$ intersect in
+$\gg M$ integers. This includes $a=a'$, when at most one choice gives
+equal labels. For a pattern in the first list, reserve two of the
+infinite classes for this step and use different fixed labels for
+the others. All sufficiently large lifts then have the displayed
+cost. For the second list the variable label occurs at the stated
+offset. Nonrecurrent blocks account for only a bounded initial
+interval. Thus if $c<\infty$ the table gives $\rho_h(A)\le c$.
+
+Conversely choose a maximizing pair $t,w$. At arbitrarily late
+occurrences of $w$ the corresponding totals in residue $t$ exceed
+$h\max(F\cup\{0\})$. Any lift uses at least one infinite class.
+Its finite-label part belongs to one of the two lists. This forces
+defect at least $c$, including impossibility if that value is infinite.
+Apply Theorem~\ref{threshold} at budget $h$.
+\end{proof}
+
+If each $U_a$ is cofinite the word is eventually constant. Only $C$
+and the finite residue-class populations capped at $h$ are needed.
+A finite class with $u$ labels used $v$ times costs
+$\max(0,v-u)$ for $u>0$, and an absent class cannot be used.
+For example, adjoining $2$ to the positive integers congruent to
+$0,1\bmod6$ gives $\rho_3=1$ and $\rho_4=0$. At residue 5, budget
+three requires two copies of $2$, while four slots allow $2,1,1,1$
+as residues.
+
+\subsection{Sharp windows at arbitrarily small positive densities}
+
+Fix $h\ge3,\ j\ge h-1,\ t\ge2$ and let $r=h-1,\ m=tr+1$.
+Let $B$ be a set of positive integers of lower density above $1/2$.
+Put
+\[
+ A=mB\ \cup\ \{a+mu:1\le a\le t,\ 0\le u<j\}.
+\]
+Let $g$ be the supremum of lengths of strings of missing positions
+recurring infinitely often in $B$, taking $g=0$ for cofinite $B$
+and allowing $g=\infty$. Define
+\[
+               W_e=r(j-1)+1-(r-e)(r-e-1),\qquad 0\le e\le r-1.
+\]
+
+\begin{corollary}\label{window}
+The orders are given by
+\[
+ (h(A),\hp(A))=
+ \begin{cases}
+     (h,h)       & g<W_0,\\
+     (h,h+1)     & W_0\le g<W_{r-1},\\
+     (h+1,h+1)   & W_{r-1}\le g .
+ \end{cases}
+\]
+For each $0\le e<r$ we have $\rho_h(A)\le e$ exactly when $g<W_e$,
+taking $\rho_h(A)=\infty$ if $h(A)>h$. The least length at which
+the recurrent binary factors of $B$ decide this inequality is $W_e$.
+\end{corollary}
+
+\begin{proof}
+Every large total needs a freely varying multiple of $m$. With $h-1$
+available positions the top residue $tr$ cannot be reached. At budget
+$h$ all tags through $t(r-1)$ have a pattern using two free terms
+and at most $r-1$ distinct finite labels. The remaining tags use
+$r$ finite labels, with $r-1$ copies of tag $t$ and one tag from
+$1,\ldots,t$.
+
+The top residue requires $r$ copies of tag $t$. At cost at most $e$
+its possible quotient offsets are exactly
+\[
+             [\bcoef{r-e}2,\ r(j-1)-\bcoef{r-e}2].
+\]
+Indeed choose $r-e$ different offsets in $[0,j-1]$ and then $e$
+arbitrary offsets there. The sums fill the interval and no smaller
+or larger value is possible. When the last tag differs from $t$,
+use at least $\max(1,r-1-e)$ different offsets in tag $t$ and one
+offset for the last tag. Their sum interval contains the preceding
+one. Thus only the occurrence of a missing block of length $W_e$
+matters. At budget $h+1$ every tag has a pattern with two free terms
+and distinct finite labels. Theorem~\ref{word} gives the formulas.
+
+For $W=W_e>1$, in an otherwise full word insert isolated gaps of
+length $W-1$ with intervening full stretches tending to infinity.
+Compare with a word having gaps of length $W$ in the same manner.
+The recurrent factors of every length less than $W$ coincide, while
+the words lie on opposite sides of the threshold. For $W=1$ compare
+a cofinite word and one with isolated single holes. The gaps can
+be placed so sparsely that $B$ has density one in all examples.
+\end{proof}
+
+For $h=3,\ j=3$ the two window lengths governing the orders are
+3 and 5, independently of $t$. When $B$ has density one, $A$ has
+density $1/m$, which can be arbitrarily small at this fixed pair
+$h,j$.
+
+\section{Triangular numbers and squares}\label{arithmetic}
+
+The orders are classical. We compute group scores, including their
+dependence on the column budget for squares. Our arithmetic inputs
+give pointwise information about representations.
+
+\begin{theorem}\label{quad}
+For positive triangular numbers at budget three, $Q_0(N)=1$ for
+$N\ge N_0$, with $N_0$ ineffective. This remains true if
+$O(y^{1-\delta})$ indices through $y$ are removed, for any fixed
+$\delta>0$. Without deletions, $Q_0(X)=1$ at every admissible size
+if no total occurs in more than half the rows.
+For positive squares at budget four, whenever
+$5\le b\le\min(k,8)$,
+\begin{equation}\label{squarescore}
+                         \lim_N Q_q(N)=\Phi_k(q/2).
+\end{equation}
+For $q\ge2$ every admissible family already has score one.
+In the infinite sunflower formulation the triangular numbers have
+optimal fraction one. For the squares the best possible uniform
+upper limiting fraction is $\gamma_k$.
+\end{theorem}
+
+\subsection{The triangular case}\label{triangles}
+
+Write $T_u=u(u+1)/2$ for $u\ge1$ and retain the original indices
+after any deletions. For a positive total $n$ put $D=8n+3$ and
+consider integer triples $v_1^2+v_2^2+v_3^2=D$.
+
+For $D\equiv3\pmod8$ the signed ordered count is
+$\gg_\eps D^{1/2-\eps}$ by the Gauss--Siegel lower bound, as recorded
+for example in \cite[\S4, (4.1)]{RWY}. The implied constant is
+ineffective. Every coordinate is odd. Specifying an absolute root
+costs $O_\eps(D^\eps)$ vectors by the two-square divisor bound, and
+an equality of two absolute coordinates costs the same by the bound
+for $2x^2+y^2$. Both binary estimates follow by counting divisors
+of the positive norm in the rings $\Z[i]$ and $\Z[\sqrt{-2}]$.
+These rings are norm-Euclidean by rounding the two coefficients.
+Each rational prime has at most two prime factors with multiplicity
+in either ring, so the divisor estimates follow from the ordinary
+divisor bound. A zero remainder contributes at most one solution of
+the binary equation.
+
+Exclude absolute root one, equal absolute roots, all deleted
+indices and any three specified indices. The index of a coordinate
+$v$ is $(|v|-1)/2$. The loss is
+\[
+ O_\eps\big((1+D^{(1-\delta)/2})D^\eps\big)=o(D^{1/2-\eps})
+\]
+for $0<4\eps<\min(1,\delta)$. Hence every sufficiently large
+$n$ has a lift by three distinct surviving labels $(v_j^2-1)/8$,
+even avoiding the input row. Their residues modulo 9 are among
+$0,1,3,6$, whose two-fold sum misses 5. Thus both orders are three,
+Theorem~\ref{short} gives sunflower fraction one and
+Theorem~\ref{threshold} gives eventual score one.
+
+Without deletions, ordinary coverage alone follows from the
+three-square theorem. For distinct lifts, Halter-Koch~\cite[p.~13,
+Corollary~1(c) and footnote~2]{HK} gives three distinct squares
+for $D\equiv3\pmod 8$, $D>627$, with at most one exception.
+The roots are odd and a zero triangular term may be dropped.
+Through $n=78$, listing sums of at most three different elements of
+$\{1,3,6,10,15,21,28,36,45,55,66,78\}$ leaves precisely
+$2,5,8,12,20,23,33$ among positive totals. At most seven input
+rows can have such totals, since their nonempty disjoint petals
+use labels at most 33. If each total occurs at most $N/2$ times,
+at least $N/2-7\ge N/4$ rows therefore succeed, using $L\ge k>3$.
+Apply Lemma~\ref{half}.
+
+This argument supplies no effective bound on the last failure or
+on $N_0$ for unrestricted arrays. A possible exceptional weight
+$n_*$ may support different repeated rows. The binary estimate for
+$8n_*+3=2x^2+y^2$ bounds their number by $O_\eps(n_*^\eps)$,
+which still depends on $n_*$.
+
+\subsection{The square obstruction and its cost}\label{tower}
+
+The ordinary order of the squares is four by the four-square theorem
+and the obstruction $7\bmod8$ to three squares. Use input petals
+consisting of three copies of $4^{j_i}$ with empty root, spacing the
+$j_i$ so that the successive totals increase by a factor greater than
+$2k$. Every ordinary four-square expression of $3\cdot4^{j_i}$, with
+blanks allowed, has a triple of equal positive entries. At 3 and 12
+this follows from the lists $(1,1,1,0)$, $(9,1,1,1)$ and $(4,4,4,0)$
+of square entries, up to permutation. At subsequent levels reduction
+modulo 8 forces all roots even, giving the assertion by division by 4.
+
+Every output row whose total belongs to this lacunary set therefore
+costs at least two occurrences outside the preferred columns.
+Theorem~\ref{inverse} gives the upper bound in~\eqref{squarescore}.
+In the infinite sunflower problem the same construction gives the
+upper bound $\gamma_k$.
+
+At $q\ge2$ there is a direct perfect matching for any $X$. If at
+least $L$ rows consist of four copies of the same label, the common
+root is empty by disjointness. Replace the four copies of $a$ by
+the singleton $4a$, a square. In every $k$-group the $k$ different
+source labels retain positive coefficient, since a given $a$ can
+be the replacement of at most one other index. Otherwise select $L$
+rows outside this type and copy them unchanged. Their defects are
+at most two. Fix columns for the common root and use the remaining
+columns for the disjoint petals, giving $D(Y)\le2L$. Each matched
+relation is zero.
+
+\subsection{Realizing both extremizers on the squares}\label{squarelower}
+
+For the lower bound in~\eqref{squarescore} we must construct a
+matching for \emph{every} input family. We use four-square counts
+away from large powers of two. For both constructions fix
+$\alpha\in\{1,k-1\}$ and write $w_i$ for the numerical totals of
+the rows.
+
+If at least $L$ rows consist of four copies of the same label, the
+singleton construction just given works with zero column cost.
+Otherwise discard those fewer than $L$ rows and the $o(N)$ rows
+with $w_i<\sqrt N$. For some $1\le d\le30$ at least $0.8N$ rows
+have both
+\begin{equation}\label{shifts}
+                         w_i+d,\qquad w_i-\alpha d
+\end{equation}
+not divisible by $2^B$, where $2^B>30k$ is fixed. Each row rules
+out at most two choices of $d$, by the diameter of each range of
+shifts. Average over those choices, using $c_4<1/100$.
+
+Let $M$ be either integer in~\eqref{shifts} on one such row.
+The two are positive and comparable to $w_i$ for large $N$.
+By Jacobi's four-square formula \cite[Theorem~1]{Ewell}, the
+signed ordered count is
+\[
+                       8(2+(-1)^M)\sigma(\operatorname{odd}(M))
+                            \gg_k M ,
+\]
+where $\operatorname{odd}(M)$ denotes the odd part and $\sigma$
+the sum of positive divisors. Specifying any absolute root costs
+$O_\eps(M^{1/2+\eps})$ choices by summing the binary divisor
+bound over one more root. A repeated absolute root costs the same,
+by fixing that repeated root and using the binary bound. Discard
+zeros, coincidences and occurrences of labels in $X_i$.
+From the remaining $\gg_k M$ choices take one uniformly at random,
+independently for each row and each sign of shift. Every prescribed
+label has probability $o(1)$ of occurrence, uniformly in row and label.
+
+It follows that there is a simultaneous choice for which all but
+$o(N^2)$ pairs of different rows have neither of these conflicts.
+\begin{itemize}
+\item One of the two lifted sets of one row meets an input label
+of the other row.
+\item Lifted sets of the two rows share a label.
+\end{itemize}
+Indeed the probabilities are $o(1)$ by the preceding estimate,
+conditioning on one of the lifts where needed. Fix such a choice.
+
+Colour all labels by independent signs and independent uniform column
+colours in $[4]$, fixing the signs of the common root to be positive.
+Retain a row for a specified shift if all its input labels are
+positive and all four shifted labels are negative with different
+column colours. For the unshifted option require only that the input
+labels are positive. Each of these three tests has probability at least
+$2^{-8}p_4=2c_4$. The candidate lifted labels are disjoint from the
+row's own input. For each test the variance of the number retained
+is $o(N^2)$, since outside the conflict pairs the indicators depend
+on disjoint random variables, the common root signs being fixed.
+The mean is at least $1.6c_4N$. Hence all three lists can
+simultaneously have at least $L$ members. Any prescribed numbers from
+the three lists summing to $L$ can be selected disjointly by greedy
+choice.
+
+Place shifted labels in the columns of their colours. On unshifted
+rows use the original $X_i$, with common root columns fixed. These
+unshifted labels are positive and all shifted labels negative, so
+the two histogram costs add. The total cost is at most twice the
+number of unshifted rows. Whenever the chosen shifts sum to zero in
+a $k$-set, the corresponding input rows have the same aggregate sum.
+
+\smallskip
+\noindent\emph{Two-point law.} Take $\alpha=k-1$, no unshifted rows
+and a proportion tending to $1/k$ of negative shifts. Every $k$-set
+using one negative shift matches, since all $k$ private positive
+petal positions survive. This gives $\gamma_k-o(1)$ at zero column
+cost.
+
+\smallskip
+\noindent\emph{Three-point law.} Take $\alpha=1$ and $0\le q\le2$.
+Leave $\lfloor(q/2)L\rfloor$ rows unshifted and split the rest as
+equally as possible between the two shifts. The groups with equal
+numbers of positive and negative shifts have the right total.
+Unshifted groups give zero relations. Otherwise at least two rows
+are shifted. All but $o(L^k)$ groups avoid the conflict pairs, since
+$L\asymp N$. On these groups the shifted output labels are all
+different, and none cancels, leaving at least eight distinct negative
+labels. The condition $b\le8$ permits their matching. This gives
+$R_k(q/2)-o(1)$ by sampling without replacement. Together with the
+two-point law this proves~\eqref{squarescore}. When
+$\Phi_k(q/2)=\gamma_k$ or $q\ge2$ the formula holds for all
+$5\le b\le k$, since neither construction needed in these cases
+uses the bound $b\le8$.
+
+\smallskip
+\noindent\emph{Infinite sunflowers.}
+Given any infinite collection of different repeated multisets of at
+most four squares, thin to a common root and disjoint nonempty
+petals. Pass to an infinite subfamily on which a fixed $d$ works
+in~\eqref{shifts} for $\alpha=k-1$. Choose the shifted lifts
+successively so that they avoid their own input labels, the common
+root, all previously used labels and each other across different
+rows. At each step pass beyond all petals meeting previous lifted
+labels. Only finitely many rows are lost at each stage. The Jacobi
+estimate permits avoidance of the fixed finite list on every
+sufficiently late row. The output sets are disjoint. Choosing shift
+proportions $1-1/k$ and $1/k$ gives the same lower bound
+$\gamma_k-o(1)$. This proves Theorem~\ref{quad}.
+
+\subsection{The fifth square}
+
+For large $n$ choose a positive root $x$ of parity opposite to $n$,
+with $\sqrt n/4<x<\sqrt n/2$. The remainder $n-x^2$ is odd and
+comparable to $n$. The four-square estimate above, avoiding zeros,
+repeated roots and $x$, supplies the other four terms. Thus the
+restricted order is at most five. The overlap upper bound excludes
+four, giving the classical pair of orders $4,5$. For earlier work see Pall~\cite{Pall} and
+Halter-Koch~\cite{HK} for results on unequal squares.
+
+\subsection{A criterion using disjoint four-term representations}\label{trimmed}
+
+Write
+\[
+                    \Lset=\{4^j(8v+1):j,v\ge0\}
+\]
+with integral parameters. This set contains all positive squares.
+Its residues modulo eight are $0,1,4$. If a sum of at most four
+members is divisible by eight, none can have residue one.
+All its terms are divisible by four and dividing by four preserves
+membership in $\Lset$. Moreover the only members up to $12$ are
+$1,4,9$. Thus the obstruction at $3\cdot4^j$ in Section~\ref{tower},
+including the defect bound of two, holds throughout $\Lset$.
+
+For any $A$ let $\nu_A(n)$ be the maximum number of pairwise
+disjoint four-element subsets of $A$ with sum $n$. Suppose
+$A\subseteq\Lset$ and for each fixed $B\ge1$,
+\begin{equation}\label{disjoint}
+          \nu_A(n)\longrightarrow\infty\qquad(n\to\infty,\ 2^B\nmid n).
+\end{equation}
+In particular $A$ contains both odd and even labels, since it has
+four-term lifts of large odd integers. To represent $n$, choose
+one of two fixed labels of opposite parities so the remainder is odd.
+One of its many disjoint lifts avoids that label. By the
+obstruction just proved,
+\[
+                        h(A)\in\{4,5\},\qquad \hp(A)=5 .
+\]
+
+\begin{theorem}\label{thin}
+Suppose $A\subseteq\Lset$ satisfies~\eqref{disjoint} and $h(A)=4$.
+The column threshold $\rho$ is either two or three, and for
+$5\le b\le\min(k,8)$,
+\[
+                         \lim_N Q_q(N)=\Phi_k(q/\rho).
+\]
+Here $\rho=2$ if and only if for every sufficiently large $a\in A$,
+$4a$ admits some expression in at most four terms other than
+four copies of $a$.
+\end{theorem}
+
+\begin{proof}
+The tower $3\cdot4^j$ forces $\rho\ge2$. The only defect-three
+rows consist of four equal entries, proving the description of
+$\rho$. Theorem~\ref{threshold} gives the upper bound and the
+case $q\ge\rho$.
+
+We explain the changes to the lower bound in Section~\ref{squarelower}.
+Use all the rows in the shift selection, including those with four
+equal labels, discarding only $o(N)$ small totals. For either
+$\alpha$ we again obtain at least $0.8N$ rows satisfying the two
+divisibility conditions. For the fixed $B$ in that construction,
+let $r_N$ be the minimum of $\nu_A(M)$ over $M\ge\sqrt N/2$
+with $2^B\nmid M$. Put $f_N=\min(\sqrt{r_N},\sqrt N)$.
+We have $f_N\to\infty$. Even after avoiding the given row's input
+labels and another $O(f_N)$ labels, we can choose uniformly from
+$r_N-O(f_N)$ disjoint lifts. Every label then has probability
+$o(1)$ of occurrence. This gives the same estimate of
+$o(N^2)$ conflicting pairs. In
+particular the two-point construction works unchanged.
+
+For the three-point construction take $\alpha=1$. If at least $N/2$
+inputs have defect at most $\rho$, take these as the unchanged
+candidates regardless of the shift conditions. Their sign test
+has expectation at least $N/32$ for the number retained, with
+independent tests after fixing root signs. Apply the previous
+variance bounds separately to the two shifted lists.
+Choose $\lfloor(q/\rho)L\rfloor$ unchanged rows and split the rest
+between the two shifts as before.
+
+Otherwise $\rho=2$ and more than $N/2$ inputs have the form
+$4\{y_i\}$. The root is empty, so all input supports are disjoint.
+For all but $O_A(1)$ of these inputs choose an unshifted
+representative $U_i$ of defect at most two. The coefficient at
+$y_i$ in $4\{y_i\}-U_i$ is positive.
+
+Let $\mathcal H$ consist of labels in more than $N/f_N$ chosen $U_i$.
+Then $|\mathcal H|\le4f_N$. Discard the $O(f_N)$ inputs meeting $\mathcal H$
+and avoid $\mathcal H$ when choosing the two shifted lifts. Force negative
+signs on $\mathcal H$. For the unshifted option require a positive sign at
+$y_i$, negative signs at the other labels of $U_i$, and distinct
+column colours on its support. The expected number passing is at
+least
+\[
+                     (N/2-o(N))\,2^{-5}p_4 .
+\]
+Fix the colours on $\mathcal H$ so that this expectation does not decrease.
+The shifted tests remain unaffected. The variance for the unshifted
+list is $o(N^2)$ since outside $\mathcal H$ a label occurs in at most
+$N/f_N+1$ tests, each involving at most five labels. Thus all three
+lists can simultaneously have at least $L$ members.
+
+Choose the rows in the same proportions as above. Put one copy of
+each lifted label in its assigned column, and put remaining copies
+in free slots on that row. The total column cost is at most
+$\rho\lfloor(q/\rho)L\rfloor$. A group of unshifted replacements
+has $k$ different positive coefficients. In a balanced group with
+both shifts the eight negative labels still suffice outside
+$o(L^k)$ groups. Sign consistency prevents cancellation of those
+labels by any other row. This gives the lower bound $R_k(q/\rho)$.
+\end{proof}
+
+\subsection{A finite alphabet for the powers of two}\label{powers}
+
+For a class satisfying~\eqref{disjoint}, take
+$A=\{x^2:x>0,\ x\notin\mathcal D\}$ with
+$|\mathcal D\cap[1,y]|\ll y^{1-\delta}$ for some $0<\delta\le1$.
+Indeed, for $2^B\nmid M$ the loss in Jacobi's count from deleted
+roots is $O_\eps(M^{1-\delta/2+\eps})=o(M)$ for sufficiently
+small fixed $\eps$. We can also exclude zeros, repetitions and any
+fixed number of further labels, uniformly in their values.
+Greedy selection gives~\eqref{disjoint}.
+
+A uniform version of the deletion hypothesis gives a direct
+classification using the binary patterns of $\mathcal D$ on
+finitely many sequences $2^j u$. Suppose that for $C\ge1$,
+$0<\delta\le1$, we have
+\begin{equation}\label{uniform}
+   |\{1\le u\le y:2^ju\in\mathcal D\}|
+       \le C y^{1-\delta}\qquad(j\ge0,\ y\ge1).
+\end{equation}
+Set $\eps=\delta/4$ and, with the product over primes, put
+\[
+  K_\eps=\prod_{p\le 2^{1/\eps}}(1-p^{-\eps})^{-2},
+  \qquad B=\left\lceil ((16C+40)K_\eps)^{4/\delta}\right\rceil .
+\]
+This deliberately large bound makes the alphabet explicit.
+Take the letters
+\[
+        E_j=\{1\le u\le\sqrt B:2^j u\notin\mathcal D\}.
+\]
+For each letter $E$ occurring infinitely often and each
+$1\le m\le B$ with $m\equiv2,4,6\pmod8$, take the minimum defect of a
+representation of $m$ in at most four squares with roots in $E$,
+using infinity if no representation exists. Let $c$ be the maximum
+of this finite table.
+
+\begin{corollary}\label{powercriterion}
+Under~\eqref{uniform}, if $c=\infty$ then both orders are five.
+If $c<\infty$ then the orders are four and five, the column
+threshold at four is $c$, and Theorem~\ref{thin} applies with
+$\rho=c$.
+\end{corollary}
+
+\begin{proof}
+Write $n=4^jm$ by dividing by four for as long as the current
+integer is divisible by eight. Each division forces all four
+roots even. Thus $8\nmid m$, and if $j>0$ then $m$ is even.
+Every representation of $n$ corresponds to one of $m$ with
+its roots multiplied by $2^j$, preserving defect. In the normalized
+equation the forbidden positive roots are those $u$ with
+$2^j u\in\mathcal D$.
+
+For $m>B$ we show that a distinct lift always exists.
+The divisor bound $\tau(t)\le K_\eps t^\eps$ for $t\ge1$
+follows prime by prime. At a large prime use $a+1\le2^a\le
+p^{a\eps}$ and at a small prime majorize
+$(a+1)p^{-a\eps}$ by the sum over all $a\ge0$.
+An equation in two squares of nonnegative norm at most $m$
+has at most $4K_\eps m^\eps$ signed ordered solutions, including
+the case of norm zero. This uses the usual bound $4\tau(t)$
+from factorization in $\Z[i]$.
+
+Jacobi gives at least $6m$ four-square vectors. A forbidden
+absolute root, including zero, costs at most
+$4\cdot2\cdot3\sqrt m\cdot4K_\eps m^\eps$ vectors, by fixing its
+position and sign and summing over a second root. An equality
+of absolute roots costs at most
+$6\cdot2\cdot3\sqrt m\cdot4K_\eps m^\eps$ vectors over all pairs.
+By~\eqref{uniform} the total loss is at most
+\[
+     (96C+240)K_\eps m^{1-\delta/4}<6m .
+\]
+This leaves a distinct lift. For $m\le B$ only $j>0$ matters for
+large $n$. Each even $m$ in the table occurs with every $j>0$,
+and the allowed roots are exactly those read from $E_j$ up to
+$\sqrt m$. Discarding the finitely occurring letters therefore
+gives the claimed orders and threshold.
+\end{proof}
+
+For example, if the deleted indices have bounded $2$-adic valuation
+and satisfy the original power saving, then~\eqref{uniform} holds
+and the only recurrent letter is full. The scores are those of
+the untrimmed squares. Deleting just the powers of two
+satisfies~\eqref{uniform} but prevents the lift of $m=2$ at every
+level, giving equal orders five.
+
+\section{A thin set that controls arbitrary additions}\label{wirsing}
+
+Write $A(X)=|A\cap[1,X]|$. Erd\H{o}s and Nathanson~\cite{EN}
+used disjoint representations and probabilistic selection to find
+thin bases in the squares. Z\"ollner and Wirsing improved the size
+bounds, as discussed in~\cite[p.~316]{Nathanson}. The size estimate
+below is Wirsing's classical scale~\cite{Wirsing}, and our selection
+argument follows Spencer's use of overlapping four-square
+representations~\cite{Spencer}. The passage from a single element
+outside $\Lset$ to a ternary equation was used earlier in this
+project for dense sets of squares. Here we arrange that the same
+thin set works simultaneously for every such element.
+
+\begin{theorem}\label{examplethin}
+There is a set $A_0$ of positive squares, containing no power of
+four, such that
+\[
+                         A_0(X)\asymp (X\log X)^{1/4}
+\]
+and $\nu_{A_0}(n)\ge\lfloor\log n\rfloor$ for every sufficiently
+large $n$ with $8\nmid n$ (natural logarithms). Let $A$ contain all
+but finitely many members of $A_0$ and suppose $h(A)\ge4$.
+Put $I(A)=\{j\ge0:4^j\notin A\}$. Then
+\[
+\begin{array}{c|c|c}
+  \text{condition} & \big(h(A),\hp(A)\big)&\displaystyle\lim_N Q_q(N)\\ \hline
+  A\not\subseteq\Lset & (4,4) & 1\\
+  A\subseteq\Lset,\ I(A)\text{ finite} & (4,5) & \Phi_k(q/2)\\
+  A\subseteq\Lset,\ I(A)\text{ infinite} & (5,5) & 1 .
+\end{array}
+\]
+Use the ordinary order as budget, $k>h(A)$, $b=h(A)+1$ and
+any $q\ge0$. In the middle row the formula holds also for
+$5\le b\le\min(k,8)$. The hypothesis $h(A)\ge4$ is automatic
+if $A(X)=o(X^{1/3})$ or if $A\subseteq\Lset$.
+\end{theorem}
+
+Thus $A_0$ with all powers of four adjoined has orders $4,5$.
+Adding $2$ gives $4,4$, while adjoining just the even-indexed powers
+to $A_0$ gives $5,5$. The counts differ by $O(\log X)$.
+The logarithmic lower bound has optimal order for a uniform guarantee
+at this size, since
+$\sum_{n\le X}\nu_{A_0}(n)\le\binom{A_0(X)}4=O(X\log X)$.
+
+\subsection{Selecting many disjoint representations}
+
+We construct a set $C$ of positive squares excluding powers of four,
+with $C(X)\asymp (X\log X)^{1/4}$ and, for all large $n$,
+\begin{equation}\label{many}
+           8\nmid n\quad\Longrightarrow\quad
+                    \nu_C(n)\ge\lfloor\log n\rfloor .
+\end{equation}
+Include each eligible square $a$ independently with probability
+$\min\{1,(1024\log(2a)/a)^{1/4}\}$.
+Summing over roots gives the stated order for the expected count.
+Its variance is at most that expectation. At $X=2^j$ the probabilities
+of deviations exceeding half the mean are summable by Chebyshev.
+Thus almost surely the size bounds hold at dyadic points and hence
+everywhere by monotonicity.
+
+Fix a large $n$ with $8\nmid n$. Jacobi's formula gives at least
+$6n$ signed ordered vectors. Avoid zeros, coincidences and powers of
+two among the absolute roots. By Section~\ref{squarelower}, the total
+loss is $O_\eps(n^{1/2+\eps}\log n)=o(n)$. Passing to sets costs
+a factor of at most $2^4 4!$. Fix a family $\mathcal F$ of
+$\lfloor n/128\rfloor$ of the resulting four-sets.
+A label occurs in $O_\eps(n^{1/2+\eps})$ members, a pair in
+$O_\eps(n^\eps)$ by the two-square bound, and a triple in at most one.
+
+Use the same independent uniforms to select eligible labels up to $n$
+with probability $p=(1024\log n/n)^{1/4}$. For large $n$ this only
+discards labels, since $\log(2a)/a$ decreases for $a\ge 9$.
+It suffices to find disjoint surviving members of $\mathcal F$,
+a member surviving when all four labels are selected.
+
+We recall the elementary avoidance bound of Janson~\cite{Janson}.
+For any subfamily $\mathcal G$ let $\mu=|\mathcal G|p^4$ and let
+$\Delta$ be the sum of joint survival probabilities over unordered
+intersecting pairs of different members. Then
+\begin{equation}\label{avoid}
+        \Pr(\text{no member of }\mathcal G\text{ survives})
+                           \le\exp(-\mu+\Delta).
+\end{equation}
+For completeness, expose the events $E_i$ of survival in order.
+Let $B_i$ exclude earlier events on members disjoint from member $i$,
+and let $J_i$ index the other earlier events. Given no earlier
+success, the conditional probability of $E_i$ is at least
+\[
+  \Pr(E_i\mid B_i)-\sum_{j\in J_i}\Pr(E_i\cap E_j\mid B_i)
+  \ \ge\ \Pr(E_i)-\sum_{j\in J_i}\Pr(E_i\cap E_j).
+\]
+The first bound drops a denominator at most one and uses a union
+bound. The second uses independence in the first term and Harris's
+inequality~\cite{Harris} in the sum. An increasing and a decreasing
+function of independent bits have nonpositive covariance, by induction
+conditioning on one bit. The conditional covariance has that sign
+by induction and the two conditional means have opposite monotonicity
+on the bit. Multiplying the conditional failure bounds and using
+$1-x\le e^{-x}$ proves~\eqref{avoid}.
+
+Choose the first member and one or two of its labels in $O(n)$
+ways. The degree bounds above count the possible second members,
+so uniformly in $\mathcal G\subseteq\mathcal F$,
+\[
+       \Delta\ll_\eps n^{3/2+\eps}p^7+n^{1+\eps}p^6=o(1)
+\]
+for $\eps<1/4$. Put $t=\lfloor\log n\rfloor$. Removing all members
+meeting any $4t$ prescribed labels costs $o(n)$ members. The remaining
+family has $\mu=(8+o(1))\log n$, so the probability that none survives
+is at most $n^{-8+o(1)}$ by~\eqref{avoid}, uniformly in those labels.
+
+If no $t$ pairwise disjoint members survive, take a maximal
+disjoint collection of $s<t$ survivors. For each prescribed disjoint
+collection, survival has probability $p^{4s}$ and uses bits independent
+of those for members avoiding its union. None of the latter may
+survive. Summing over unordered collections bounds the failure
+probability by
+\[
+ n^{-8+o(1)}\sum_{s<t}\frac{(|\mathcal F|p^4)^s}{s!}
+ \le n^{-8+o(1)}\,2^t\exp(|\mathcal F|p^4/2)
+ \le n^{-4+\log 2+o(1)} .
+\]
+Here $2^{t-s}\ge1$ and $|\mathcal F|p^4\le8\log n$.
+Summability proves~\eqref{many} almost surely. Fix one realization
+with both properties.
+
+\subsection{The exceptional sequences and an extra summand}
+
+Choose $M_0\ge9$ so~\eqref{many} holds beyond $M_0$.
+Descend to $n=4^jm$, $8\nmid m$, as in Corollary~\ref{powercriterion}.
+We add labels for the finitely many sequences with $m\le M_0$.
+
+For each sufficiently large $n$ on them and \emph{every} positive
+$z\le\log n$ outside $\Lset$, write $z=4^e u$, $4\nmid u$.
+Then $u\equiv2,3,5,6,7\pmod8$. Since $4^e\le\log n$ and
+$4^j\ge n/M_0$, uniformly $j-e\ge2$ for large $n$.
+Consequently
+\[
+                  M=(n-z)/4^e\equiv1,2,3,5,6\pmod8,
+                  \qquad M\gg n/\log n .
+\]
+Choose $M=x_1^2+x_2^2+x_3^2$ with different positive roots all
+exceeding $M^{1/4}$, none a power of two. Indeed the Gauss--Siegel
+estimate~\cite[\S4, (4.1)]{RWY} gives $\gg_\eps M^{1/2-\eps}$
+choices. Equal absolute roots or a prescribed absolute root cost
+$O_\eps(M^\eps)$ by Section~\ref{triangles}. The total loss is
+$O_\eps((M^{1/4}+\log M)M^\eps)$, negligible for $\eps<1/8$.
+Adjoin the three squares $4^e x_i^2$.
+They are distinct from $z$ since every positive square belongs
+to $\Lset$.
+
+Adjoin all positive squares through $M_0$ except powers of four
+and close under multiplication by four to obtain $A_0$, still free
+of powers of four. Each added triple uses labels exceeding
+$\sqrt{n-z}$, so only $n\le2X^2$ matter through $X$ for large $X$.
+There are $O(\log X)$ such $n$, each with $O(\log X)$ choices of
+$z$, giving $O((\log X)^3)$ extra labels even after scaling.
+The size bounds follow from $C(X)\le A_0(X)\le\sum_{j\ge0}C(X/4^j)
++O((\log X)^3)$ by geometric summation.
+
+\subsection{Proof of the classification}
+
+Suppose $A_0\setminus A$ is finite. For $n=4^jm$, $m>M_0$, scaling by $4^j$ preserves disjointness.
+Each missing label kills at most one lift in such a family, so
+$\nu_A(n)\ge\lfloor\log m\rfloor-|A_0\setminus A|$.
+For fixed $B$ and $2^B\nmid n$ we have bounded $j$,
+proving~\eqref{disjoint}. Every large $n$ with $m>M_0$ has a
+distinct four-term lift. For bounded $j$ use this inequality, and
+once $4^j$ exceeds every omitted label scale any lift from $C$.
+
+If $z\in A\setminus\Lset$, the triple for this fixed $z$ is
+available on every remaining sufficiently large $n$, since
+$z\le\log n$ and all three labels tend to infinity. Together with
+$z$ it gives a distinct four-term lift. Thus $\hp(A)\le4$ even
+without the order hypothesis, proving the first row when $h(A)\ge4$.
+
+Suppose now $A\subseteq\Lset$. No sum of at most three terms is
+$7\bmod8$. For each $j\ge0$ the only ordinary expression for
+$2\cdot4^j$ in at most four members of $\Lset$ is two copies of
+$4^j$, by descent to $2$. Hence $\hp(A)\ge5$, and infinitely
+many missing powers force $h(A)\ge5$. For the upper bound, fix two labels
+of opposite parities, available by~\eqref{disjoint} on odd totals.
+Subtract one leaving an odd remainder. Of its many disjoint four-term
+lifts at least one avoids that label, giving $\hp(A)\le5$.
+
+If only finitely many powers are missing, for $m\le M_0$ use
+Lagrange's theorem on $m$. Drop zeros and replace four equal entries
+by $m$, itself then a square. Scaling by $4^j$ puts all nonpowers
+of four in $A_0$, so all terms are available for large $j$. Their
+defect is at most two, and $3\cdot4^j$ forces two. This gives
+$h(A)=4$ and $\rho=2$. The middle score follows from
+Theorem~\ref{thin}, the others from Theorem~\ref{threshold}.
+Finally $A(X)=o(X^{1/3})$ allows only $o(X)$ sums of at most
+three terms through $X$.
+
+\paragraph{Sharpness of the omission hypothesis.}
+Adjoin all powers of four to $A_0$ and delete $9\cdot4^j$ for
+$j\in J$. These labels lie in $A_0$ since $M_0\ge9$.
+Every infinite $J$ changes the orders to $5,5$.
+Indeed $14\cdot4^j$ descends to $14$, whose only lift by at most
+four positive squares is $9+4+1$. For odd $n$, at least
+$\lfloor\log n\rfloor-1-\log_4 n\to\infty$ disjoint lifts remain,
+so subtracting $1$ or $4$ again gives the upper bound.
+Given any nonnegative $g(X)\to\infty$, choose the $i$-th deletion
+so late that $g(X)\ge i$ thereafter. The middle row can fail even
+with at most $g(X)$ omissions through $X$.
+
+\clearpage
+\paragraph{Scope and contributions.}
+Javi Lopez directed the project. OpenAI Codex (GPT-6), as the
+primary AI research agent, developed the overlap arguments, prepared
+the article and carried out finite consistency checks. Claude
+reviewed the inverse and order criteria and the column cost.
+These were AI-assisted checks. A companion formalization by this
+project treats a separate finite rigidity argument with a weaker
+error threshold. The sharp inverse theorem, return law and
+applications presented here are proofs on paper.
+
+\small
+\begin{thebibliography}{99}
+
+\bibitem{ErdosLO}
+P. Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1945-04.pdf}
+{On a lemma of Littlewood and Offord},
+\emph{Bull. Amer. Math. Soc.} 51 (1945), 898--902.
+
+\bibitem{ErdosBox}
+P. Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1964-13.pdf}
+{On extremal problems of graphs and generalized graphs},
+\emph{Israel J. Math.} 2 (1964), 183--190.
+
+\bibitem{EG}
+P. Erd\H{o}s and R. L. Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}
+{On bases with an exact order},
+\emph{Acta Arith.} 37 (1980), 201--207.
+
+\bibitem{ER}
+P. Erd\H{o}s and R. Rado,
+\href{https://doi.org/10.1112/jlms/s1-35.1.85}
+{Intersection theorems for systems of sets},
+\emph{J. London Math. Soc.} 35 (1960), 85--90.
+
+\bibitem{EN}
+P. Erd\H{o}s and M. B. Nathanson,
+\href{https://www.renyi.hu/~p_erdos/1981-08.pdf}
+{Lagrange's theorem and thin subsequences of squares},
+in \emph{Contributions to Probability}, Academic Press, 1981, 3--9.
+
+\bibitem{Ewell}
+J. A. Ewell,
+\href{https://www.fq.math.ca/Scanned/41-3/ewell.pdf}
+{An elementary proof of Jacobi's four-square theorem},
+\emph{Fibonacci Quart.} 41 (2003), 224--228.
+
+\bibitem{Fomin}
+D. Fomin,
+\href{https://doi.org/10.1080/00029890.2019.1577088}
+{Is the multiset of $n$ integers uniquely determined by the multiset
+of its $s$-sums?},
+\emph{Amer. Math. Monthly} 126 (2019), 400--417.
+
+\bibitem{Gao}
+L. Gao,
+\href{https://github.com/Leo66Gao/solved-conjectures/blob/97eb6c82709c928553559851cf8a5d99a5afb332/erdos-338/part-iii/completion-cores.pdf}
+{Completion cores and equality of additive-basis orders},
+manuscript and Lean formalization, 2026, revision
+\texttt{97eb6c8270}.
+
+\bibitem{HK}
+F. Halter-Koch,
+\href{https://doi.org/10.4064/aa-42-1-11-20}
+{Darstellung nat\"urlicher Zahlen als Summe von Quadraten},
+\emph{Acta Arith.} 42 (1982), 11--20.
+
+\bibitem{Harris}
+T. E. Harris,
+\href{https://doi.org/10.1017/S0305004100034241}
+{A lower bound for the critical probability in a certain percolation process},
+\emph{Proc. Cambridge Philos. Soc.} 56 (1960), 13--20.
+
+\bibitem{HHP}
+N. Hegyv\'ari, F. Hennecart and A. Plagne,
+\href{https://doi.org/10.1017/S0963548306008224}
+{Answer to a question by Burr and Erd\H{o}s on restricted addition,
+and related results},
+\emph{Combin. Probab. Comput.} 16 (2007), 747--756.
+
+\bibitem{Iqbal}
+R. Iqbal,
+\href{https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512}
+{Erd\H{o}s Problem \#338: Restricted Order Existence, Uniform Order
+Bounds, Order-2 Equality, and Higher-Order Obstructions},
+Lean formalization, version 2.0.0, 2026, revision \texttt{07b506a8eb}.
+
+\bibitem{Janson}
+S. Janson,
+\href{https://doi.org/10.1002/rsa.3240010209}
+{Poisson approximation for large deviations},
+\emph{Random Structures Algorithms} 1 (1990), 221--229.
+
+\bibitem{JK}
+T. Ju\v{s}kevi\v{c}ius and V. Kurauskas,
+\href{https://arxiv.org/abs/1912.08770}
+{On Littlewood--Offord theory for arbitrary distributions},
+arXiv:1912.08770, version 2, 2020.
+
+\bibitem{K}
+V. Kurauskas,
+\href{https://arxiv.org/abs/2603.11043}
+{An asymptotically optimal bound for the concentration function of a
+sum of independent integer random variables}, arXiv:2603.11043, 2026.
+
+\bibitem{Lubell}
+D. Lubell,
+\href{https://doi.org/10.1016/S0021-9800(66)80035-2}
+{A short proof of Sperner's lemma},
+\emph{J. Combin. Theory} 1 (1966), 299.
+
+\bibitem{Nathanson}
+M. B. Nathanson,
+\href{https://www.numdam.org/article/AST_1987__147-148__315_0.pdf}
+{Thin bases in additive number theory},
+\emph{Ast\'erisque} 147--148 (1987), 315--317.
+
+\bibitem{Pall}
+G. Pall,
+\href{https://doi.org/10.2307/2301257}{On sums of squares},
+\emph{Amer. Math. Monthly} 40 (1933), 10--18.
+
+\bibitem{RWY}
+Z. Rudnick, I. Wigman and N. Yesha,
+\href{https://www.numdam.org/item/10.5802/aif.3068.pdf\#page=21}
+{Nodal intersections for random waves on the 3-dimensional torus},
+\emph{Ann. Inst. Fourier} 66 (2016), 2455--2484.
+
+\bibitem{Spencer}
+J. Spencer,
+\href{https://doi.org/10.1007/978-1-4612-2418-1_22}
+{Four squares with few squares},
+in \emph{Number Theory, New York Seminar 1991--1995},
+Springer, 1996, 295--297.
+
+\bibitem{Wirsing}
+E. Wirsing,
+\href{https://doi.org/10.1524/anly.1986.6.23.285}
+{Thin subbases},
+\emph{Analysis} 6 (1986), 285--308.
+
+\end{thebibliography}
+\end{document}

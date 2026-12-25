@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The difference hierarchy for equality of ordinary and restricted additive orders},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 338(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}The difference hierarchy}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 25 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\github}{\href{https://github.com/Javilop/erdos-338-restricted-order}{\texttt{Javilop/erdos-338-restricted-order}}}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{\texttt{#2}}}
+\newcommand{\titlepagehead}[1]{%
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 25 December 2026}
+\end{center}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.022}
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+\newcommand{\eqset}{\mathcal E}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\ttt}{\tbinom}
+\newcommand{\Sig}{\boldsymbol{\Sigma}^0_2}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\ad}{\widehat o}
+\newcommand{\Ddual}{\check{\mathsf D}}
+\begin{document}
+\titlepagehead{The difference hierarchy for equality\\[3pt]
+of ordinary and restricted additive orders}
+
+\begin{abstract}
+Let $o$ be the asymptotic order of an additive basis, and let $\ad$
+denote the order when positive summands must be distinct. On Cantor
+space the relation $o=\ad<\infty$ is complete for the $\omega$-th
+difference class over $F_\sigma$. With the promise that every input is
+a basis, its continuous pullbacks are exactly the sets belonging to this
+class together with their complements. At a finite budget $h\ge2$,
+the relation $o=\ad\le h$ is complete for the difference class
+of index $2h-3$. The ranks change again if $\ad\le h$ is a promise. We prove
+all these bounds with a single family of continuous encodings. Each
+output has at most $C\sqrt X$ terms through $X$, with an absolute
+constant, and both orders survive arbitrary finite changes.
+\end{abstract}
+
+\section{An order question with several domains}
+
+Write $H_i$ for the sets of nonnegative integers from which every
+sufficiently large integer is a sum of \emph{at most} $i$ terms.
+Write $R_i$ for the corresponding sets with all positive summands
+distinct. Zero can always be omitted. Define
+\[
+ o(A)=\min\{i:A\in H_i\},\qquad
+ \ad(A)=\min\{i:A\in R_i\}
+\]
+with $\min\varnothing=\infty$. A basis is a set with $o(A)<\infty$.
+The third question of \EG~\cite[p.~206]{EG} asks when these orders
+agree on a basis. For a fixed $h\ge2$, Iqbal~\cite{Iq} constructed
+a continuous reduction from the set of binary sequences with finite
+support to equality on the stratum $o=h$. We study the additional
+complexity carried by the order itself.
+
+The ambient space is $\cc=2^\N$ with the product topology, with
+$\N=\{0,1,\ldots\}$. An element of $\cc$ is identified with a set by
+its characteristic function. We write $\DD_\alpha$ for
+$\DD_\alpha(\Sig)$, where $\Sig$ is the class of countable unions of
+closed sets. Our convention is the increasing-chain convention
+of~\cite[\S22.E]{Kechris}. Given increasing $F_\sigma$ sets
+$(C_i)_{i<\alpha}$ for $1\le\alpha\le\omega$, set
+\[
+   \rho(x)=\min\{i<\alpha:x\in C_i\}.
+\]
+Select $x$ if $\rho(x)$ is finite and of parity opposite to $\alpha$,
+where $\omega$ is even. The sets so obtained constitute $\DD_\alpha$.
+In particular $\DD_1=\Sig$, $\DD_2$ consists of differences of two
+$F_\sigma$ sets, and $\DD_\omega$ selects odd first indices. Write
+$\Ddual_\alpha$ for the complements of the sets of $\DD_\alpha$.
+Completeness means membership and hardness under continuous reductions
+from $\cc$. Under a promise, reductions must take values in the promised
+domain, and membership is relative to that domain.
+
+\begin{theorem}\label{main}
+Let $\eqset=\{A:o(A)=\ad(A)<\infty\}$.
+\begin{enumerate}
+\item $\eqset$ is $\DD_\omega$-complete.
+\item A set $S\subseteq\cc$ has the form $f^{-1}(\eqset)$ for a continuous
+$f\colon\cc\to\cc$ taking values only in bases if and only if
+$S\in\DD_\omega\cap\Ddual_\omega$.
+\item For $h\ge2$, the set $\eqset\cap H_h$ is
+$\DD_{2h-3}$-complete. Its hardness reductions take values in
+$H_h\cap R_{h+1}$.
+\item Under the promise $R_h$, equality is
+$\Ddual_{2h-4}$-complete for $h\ge3$. At $h=2$ it always holds.
+\end{enumerate}
+All the hardness reductions and the converse in part~2 can be chosen
+with a common absolute constant $C$ such that every output $A$ satisfies
+\[
+          |A\cap[1,X]|\le C\sqrt X\qquad(X\ge1).
+\]
+Each output contains arbitrarily long intervals. Both orders are
+invariant under any finite change, including in the case of infinite
+order. When finite they differ by at most one.
+\end{theorem}
+
+For example, with $o\le3$ the equality question already realizes every
+third-level difference of $F_\sigma$ sets. With $\ad\le3$ it realizes
+the dual of the second level. The distinction between the first two
+parts of the theorem comes from what happens to a point missing an
+entire increasing chain. A reduction with only bases in its image must
+find a finite order everywhere.
+
+\paragraph{Scope.}
+The classification measures which tests can possibly characterize
+equality. In particular no fixed finite Boolean combination of
+$F_\sigma$ tests works for all bases, by the strictness of the difference
+hierarchy~\cite[\S22.E]{Kechris} and part~3. This remains true on the
+thin, finitely stable examples in the theorem. The classification
+alone does not supply an arithmetic test for a given infinite basis.
+
+\section{Upper bounds}
+
+Membership in $H_i$ or $R_i$ is $F_\sigma$. At each target $m$ the
+condition depends only on the prefix through $m$. Take a closed
+intersection over all $m\ge N$, then a union over $N$. Also
+$R_i\subseteq H_i$ and $H_1=R_1\subseteq R_2$.
+
+Consider the increasing chain
+\begin{equation}\label{upper}
+  R_2,\ H_2,\ H_2\cup R_3,\ H_3,\ H_3\cup R_4,\ H_4,\ldots .
+\end{equation}
+Even first indices give exactly $\eqset$. Indeed membership in $R_2$
+gives equality, and an entry at $H_{i-1}\cup R_i$ after missing
+$H_{i-1}$ gives $o=\ad=i$. An entry at $H_i$ after missing the preceding
+term gives $o=i<\ad$. Prepending $\varnothing$ makes the desired parity
+odd, proving the upper bound in part~1.
+
+For part~2 pull back this last chain by $f$. It covers the whole domain,
+since each $f(x)$ is a basis. Prepending one more empty set therefore
+selects the complement. This proves necessity.
+
+Take the first $2h-3$ terms of~\eqref{upper} to get
+$\eqset\cap H_h$, with a one-term chain at $h=2$. Under the promise
+$R_h$, for $h\ge3$ stop one step earlier at $H_{h-1}$. A point still
+outside the chain has $o=\ad=h$. The complementary answer is now given
+precisely by odd first indices in the even-length chain. This proves
+both finite upper bounds.
+
+\section{A single height sequence for all the tests}
+
+\begin{lemma}\label{height}
+Let $(C_i)_{i\ge0}$ be any increasing sequence of $F_\sigma$ subsets
+of $\cc$. There are continuous functions $b_s\colon\cc\to\{0,\ldots,s\}$
+for $s\ge1$ with
+\[
+         x\in C_i\quad\Longleftrightarrow\quad
+         b_s(x)\le i\ \text{for all sufficiently large }s .
+\]
+Thus $\limsup_s b_s(x)$ is the least membership index, or infinity if
+there is none.
+\end{lemma}
+
+\begin{proof}
+Write $C_j=\bigcup_{t\ge0}F_{jt}$ with $F_{jt}$ closed, and let
+$[x|s]$ be the cylinder determined by the first $s$ coordinates of $x$.
+Put
+\[
+ u_i(s)=\min\big(\{s\}\cup\{t:\exists j\le i,\
+                     F_{jt}\cap[x|s]\ne\varnothing\}\big).
+\]
+The cost is nondecreasing in $s$, nonincreasing in $i$, and is determined
+by a finite prefix. It diverges in $s$ exactly when $x\notin C_i$.
+Indeed a fixed bound on $t$ leaves only finitely many closed pieces,
+and a sufficiently small cylinder excludes each piece missing $x$.
+
+Set
+\[
+ b_s(x)=\max\big(\{0\}\cup
+   \{i+1:0\le i<s,\ u_i(s+1)>u_i(s),\ u_i(s+1)>i\}\big).
+\]
+If $x\notin C_i$, column $i$ contributes $i+1$ infinitely often.
+If $x\in F_{jt}$ with $j\le i$, then $u_l(s)\le t$ for \emph{all}
+$l\ge i$ and all $s$. Thus no column $l\ge\max(i,t)$ contributes.
+Each of the finitely many remaining columns $i\le l<t$ eventually
+stabilizes. This single witness controls late contributions even from
+columns never examined before.
+\end{proof}
+
+For a chain of finite length $l$, append the full space at every
+index $i\ge l$ and replace $b_s$ by $\min(b_s,l)$. A point missing the
+original chain has limiting upper height $l$. For the thinning in
+Section~\ref{thin}, replace each symbol $b$ by the block
+$b,b-1,\ldots,0$. The limsup is unchanged. Every output coordinate
+still depends on a finite prefix since each block contains at least one
+symbol. After reindexing from one, $b_j\le j$ and $b_{j+1}\ge b_j-1$.
+
+\section{Encoding a height by a gap}\label{encode}
+
+At height $b$ use the pair
+\[
+ c=2+\lfloor b/2\rfloor,\qquad d=c+(b\bmod 2).
+\]
+Thus the successive pairs are $(2,2),(2,3),(3,3),(3,4),\ldots$.
+For the word in Lemma~\ref{height} denote these pairs by $(c_j,d_j)$.
+The binary choices at fixed $c$ extend Iqbal's bridged and unbridged
+gaps~\cite{Iq}. We use all values of $c$ in a single construction.
+
+\begin{lemma}\label{realize}
+There is a continuous map from the height word to a set $A$ for which
+\[
+           o(A)=\limsup_j c_j,\qquad \ad(A)=\limsup_j d_j.
+\]
+Both identities survive any finite modification.
+\end{lemma}
+
+\begin{proof}
+Set $N_1=2^{32}$, $N_{j+1}=N_j^8$ and $U_0=0$.
+At stage $j$ write $G=N_j$, $c=c_j$, $d=d_j$ and define
+\[
+ L=U_{j-1}+1,\qquad U_j=cG,\qquad
+ B=\begin{cases}
+ G+\binom{c}{2} & d=c,\\
+ G & d=c+1 .
+ \end{cases}
+\]
+Keep the whole interval $[L,B]$ and leave $(B,U_j]$ empty. The scale
+conditions used below are
+\[
+ dL+\ttt d2<G,\qquad (c-1)B<cG,\qquad
+ \ttt{c+1}{2}<G,\qquad B+1<U_j .
+\]
+They follow from $2\le c\le d\le j+3$, the given $N_1$ and the eighth
+power growth. For example $L\le(j+1)N_{j-1}+1$ at $j\ge2$,
+and $N_j>(j+4)^4$ at every stage.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \y/\captext in {1.6/{Ordinary 3, distinct 3},0/{Ordinary 3, distinct 4}}{
+  \node[anchor=east,text=ink,font=\small\sffamily] at (-.3,\y+.13) {\captext};
+  \fill[cool] (0,\y) rectangle (9,\y+.26);
+  \fill[teal] (0,\y) rectangle (5,\y+.26);
+  \fill[teal] (9,\y) rectangle (9.52,\y+.26);
+  \draw[rust,thick] (8.95,\y-.08)--(8.95,\y+.35);
+  \node[anchor=north,text=ink] at (0,\y-.07) {$L$};
+  \node[anchor=north,text=ink] at (5,\y-.07) {$G$};
+  \node[anchor=north,text=ink] at (8.95,\y-.07) {$3G$};
+}
+\fill[ink] (5,1.6) rectangle (5.85,1.86);
+\draw[ink,thin] (5.86,1.9)--(6.28,2.24);
+\node[anchor=west,text=ink] at (6.28,2.24) {bridge of length 3};
+\end{tikzpicture}
+\caption{A single stage with $c=3$, drawn schematically. Without the
+bridge the largest sum of three distinct terms below the gap is $3G-3$.
+With the bridge one can reach $3G$ using $G-1,G,G+1$.}
+\label{fig:gap}
+\end{figure}
+
+No sum of $c-1$ or fewer terms reaches $U_j$ without overshooting,
+since every usable term is at most $B$. If $d=c+1$, even $c$ distinct
+terms reach at most $cG-\binom c2$. These obstructions occur at
+unbounded targets for every recurring requirement.
+
+In the opposite direction the interval $[L,B]$ has ordinary $c$-fold
+sums throughout $[cL,cB]$. Its $d$-fold distinct sums fill
+\[
+       [dL+\ttt d2,\ dB-\ttt d2].
+\]
+Indeed subtracting $0,1,\ldots,d-1$ from a strictly increasing list
+gives a nondecreasing list with entries in $[L,B-d+1]$.
+Both displayed ranges of sums contain $(B,U_j]$. All smaller targets
+of the stage are themselves present. Hence the local maxima of the
+minimum numbers of terms are precisely $c,d$. The witnesses of the
+upper bounds eventually avoid any fixed finite set. The lower bounds
+survive because all fixed additions are eventually below $B$.
+Each membership bit uses a finite number of stages, giving continuity.
+\end{proof}
+
+\paragraph{Reading the parity.}
+For a finite limiting upper height $l$, the heights are eventually
+at most $l$ and attain $l$ infinitely often. Both coordinates of the
+order pair are nondecreasing in the height. Thus equality holds exactly
+when $l$ is even. For infinite limiting upper height there is no basis.
+We now give all the reductions of Theorem~\ref{main}.
+
+\begin{enumerate}
+\item For $\DD_\omega$, prepend an empty term to the source chain.
+Lemma~\ref{height} converts odd first indices of the old chain into
+even limiting upper heights. The no-entry case stays outside $\eqset$.
+\item Suppose $S$ and its complement have increasing $F_\sigma$ chains
+$C$ and $D$ respectively, selecting by odd first index. Form a chain
+of cumulative unions of the pieces
+\[
+      C_{2j},\quad D_{2j},\quad D_{2j+1},\quad C_{2j+1}
+                    \qquad(j=0,1,\ldots)
+\]
+in this order. Every point enters, since it is selected by one of the
+original chains. If the first piece containing $x$ is $C_i$, then $i$
+is the first index in $C$ and the new index has the same parity as $i$.
+For $D_i$ the parity is reversed. Either way odd first entry selects
+$S$. Apply part~1. With no point outside the union, both orders are
+finite everywhere.
+\item For length $l=2h-3$ use the finite version of
+Lemma~\ref{height} directly. Even first indices are selected. The
+sentinel $l$ is odd and has order pair $(h,h+1)$.
+\item For the dual of the even length $l=2h-4$, the selected indices
+are the even ones, including the no-entry sentinel $l$. This time
+the final pair is $(h,h)$, so all images belong to $R_h$.
+\end{enumerate}
+
+\section{Uniform thinning}\label{thin}
+
+We now thin the intervals of Lemma~\ref{realize}. Lower bounds on
+the orders survive deletions. The upper bounds must survive even at
+the transition out of a gap whose length changes with the input word.
+This is the reason for the descents inserted after Lemma~\ref{height}.
+They give $c_{j+1}\ge c_j-1$. We retain the entire allowed part of
+stage~1, which costs an absolute constant in the final bound since
+$N_1$ is fixed.
+
+Let $P_0,P_1$ be the sets of nonnegative integers supported respectively
+on even and odd binary positions. This is the order-two
+Raikov--St\"ohr construction~\cite[\S3]{Nathanson}. Every $w\ge0$
+splits uniquely as $w=w_0+w_1$ with $w_i\in P_i$. When $w>0$ the two
+parts differ. In any interval of length $X\ge1$ each $P_i$ has at most
+$O(\sqrt X)$ elements. Cover the interval by at most two aligned binary
+blocks with length a power of two between $X$ and $2X$, and count the
+free low bits. The bound also holds for all translates and reflections.
+
+\subsection{Sums inside a stage}
+
+Keep the notation $L,G,B,c,d$ for stage $j\ge2$. Put $K=c+1$ and
+$D=B-K$. Retain the last $(c+3)^2$ integers up to $B$ and the four sets
+\[
+       [L,D]\cap (L+P_i),\quad [L,D]\cap (D-P_i)
+                        \qquad (i=0,1).
+\]
+Two distinct terms now cover $[2L+1,2D-1]$. For targets up to $L+D$
+split the distance above $2L$, and for larger ones split the distance
+below $2D$.
+
+Fix $2L+1\le n\le U_j$. Take the least $v\ge2$ with
+$n\le vB-\binom v2$. We have $v\le d$. When $v=2$, only $n\ge2D$
+needs a further argument. Then use $B,n-B$ at the retained top.
+
+When $v>2$, take the $r=v-2$ top terms $B,\ldots,B-r+1$.
+By minimality of $v$ and its defining bound the remainder $z$ satisfies
+\[
+                         B-r<z\le 2(B-r)-1 .
+\]
+If $z\le2D-1$, use the retained pair in $[L,D]$, since $B-r>2L+1$.
+Otherwise take $B-r,z-(B-r)$. These are distinct, avoid the $r$ top
+terms and are both retained since $z-(B-r)\ge B-2K$.
+Thus at most $d$ distinct terms suffice. If $v>c$ we are in the
+unbridged case and $0\le cB-n<\binom c2$. Then $c-1$ copies of $B$
+and one $B-(cB-n)$ suffice for the ordinary upper bound.
+
+\subsection{Sums across two stages}
+
+Switch notation temporarily to the preceding stage. Write
+$G=N_{j-1}$, $c=c_{j-1}$ and $U=U_{j-1}=cG$. What remains is
+$n=U+t$ for $1\le t\le U+2$. Both budgets at stage $j$ are at least
+$\max(2,c-1)$. We use only distinct terms. The inequalities
+\[
+ U_{j-2}<\sqrt U/8,\qquad c<G/64,\qquad 2U+2<N_j
+\]
+follow from the scales. Each prescription is an instruction to retain
+the terms in the displayed construction.
+
+\paragraph{First range.}
+For $1\le t\le \lceil\sqrt U\rceil$, keep $U+t$. These runs give the
+arbitrarily long intervals.
+
+\paragraph{Middle range.}
+For $\sqrt U<t<G/2$ take the largest power of two $r\le t/4$, and
+split $t-r-1=w_0+w_1$. Use
+\[
+                        r+w_0,\qquad U+1+w_1 .
+\]
+The old term lies above $U_{j-2}$ and below $G/2$ since
+$t/8<r\le r+w_0<t$. For fixed $r$ the old terms lie in
+$[r,8r)$ and cost $O(\sqrt r)$, by the local bound for $P_0$.
+Summing geometrically costs $O(\sqrt X)$ through $X$. All the new
+terms lie in one translate of $P_1$.
+
+\paragraph{Last range.}
+For $G/2\le t\le U+2$ put
+\[
+    q=G/64,\quad k=\max(c-3,0),\quad W=(k+1)q,\quad
+    S_i=iq+\ttt i2\quad(0\le i\le k).
+\]
+Keep the $k$ old terms $q,q+1,\ldots,q+k-1$. Divide
+\[
+          t-1-G/4=eW+b,\qquad 0\le b<W,
+\]
+and take the largest $i\le k$ with $S_i\le b$.
+Then $0\le b-S_i<2q$ since successive increments are $q+i$
+and $W-S_k\le q$. Split $b-S_i=w_0+w_1$. Use the first $i$ of the
+$k$ terms, together with
+\[
+                 G/4+w_0,\qquad U+1+eW+w_1 .
+\]
+The terms sum to $n$ and their number does not exceed
+$k+2\le\max(2,c-1)$. The two old ranges are disjoint, lie in the
+preceding allowed interval and have no overlap with the new term.
+There are at most 194 possibilities for $e$ since $c/(k+1)\le3$.
+The two variable parts together therefore cost $O(\sqrt G)$ with an
+absolute constant.
+
+\subsection{Counting and continuity}
+
+Each interval $(U_{j-1},U_j]$ receives the interior terms, the new
+terms specified when crossing $U_{j-1}$, and the old terms used when
+crossing $U_j$. Each contribution is $O(\sqrt X)$ through any cutoff
+$X$ in that interval. For the last range of the crossing this follows
+also for partial counts because all old terms there are at least
+$G/64$. The retained top interval has $(c+3)^2$ terms and begins
+above $G/2$. Its cost is absorbed by the same bound. Costs of completed
+stages sum geometrically.
+
+Every term used at a crossing tends uniformly to infinity with the
+stage. Thus the finite-change assertion of Lemma~\ref{realize} remains
+valid. The specified terms all lie in the original allowed intervals,
+and any one interval can be finalized from finitely many height
+coordinates. This proves continuity after thinning and finishes
+Theorem~\ref{main}. The exponent cannot be reduced uniformly. An
+order-two basis needs $\gg\sqrt X$ terms through $X$ by counting pairs.
+
+\section{Formal checks and provenance}
+
+The repository \github{} includes the proofs in Lean, the source of
+this article and a separate finite check of the thinning. The theorem
+\src{Difference.lean}{exact\_global\_rank} proves part~1 and
+\src{Ambiguous.lean}{exact\_promise\_rank} proves part~2.
+The files \src{FiniteRank.lean}{FiniteRank}, \src{Simulate.lean}{Simulate}
+and \src{Promise.lean}{Promise} contain both directions for parts~3
+and~4. These use the order definitions and the interval arithmetic
+of~\cite{Iq}. The formal construction uses full intervals, larger than
+needed for the local estimates. Its cap and index conventions are
+equivalent to the ones in this article. The uniform thinning, long runs,
+finite-change refinement and the standard strictness theorem for the
+difference hierarchy are outside the formal claim. The program
+\src{checks/difference-check.py}{difference-check.py} exercises the
+thinning with exact integer operations. No numerical experiment is
+used to prove an asymptotic statement.
+
+\paragraph{Contributions.}
+Javi Lopez directed the project. Claude proposed the increasing upper
+chain, the use of Iqbal's gaps at varying orders and the conjectured
+global rank. OpenAI Codex (GPT-6) developed the synchronized coding,
+the interlacing argument for the promise, the finite ranks and the
+uniform thinning, and wrote the article, programs and Lean proofs.
+Claude reviewed the mathematical arguments in a separate pass.
+
+\begin{thebibliography}{9}\small
+\bibitem{EG}
+P. Erd\H{o}s and R. L. Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arithmetica} \textbf{37} (1980), 201--207.
+
+\bibitem{Iq}
+R. Iqbal,
+\href{https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512}{Erd\H{o}s Problem 338. Restricted order existence, uniform order bounds,
+order-2 equality, and higher-order obstructions}. Version 2.0.0 (2026).
+See \texttt{Erdos338/EqOrderObstruction.lean}, especially sections 3--5
+and the fixed-order reduction.
+
+\bibitem{Kechris}
+A. S. Kechris,
+\emph{Classical Descriptive Set Theory},
+Graduate Texts in Mathematics \textbf{156}, Springer, 1995, \S22.E.
+
+\bibitem{Nathanson}
+M. B. Nathanson,
+\href{https://www.theoryofnumbers.com/melnathanson/pdfs/nath2010-138.pdf\#page=4}{Cassels bases},
+in \emph{Additive Number Theory}, Springer, 2010, \S3.
+\end{thebibliography}
+\end{document}

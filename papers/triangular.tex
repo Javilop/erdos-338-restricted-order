@@ -1,0 +1,651 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Prescribing exceptions to distinct sums of three triangular numbers},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 338(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Distinct triangular sums}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 25 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\github}{\href{https://github.com/Javilop/erdos-338-restricted-order}{\texttt{Javilop/erdos-338-restricted-order}}}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{\texttt{#2}}}
+\newcommand{\titlepagehead}[1]{%
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 25 December 2026}
+\end{center}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.022}
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\rep}{r_{\rm dist}}
+\newcommand{\hp}{\widehat h}
+\begin{document}
+\titlepagehead{Prescribing exceptions to distinct sums\\[2pt]
+of three triangular numbers}
+
+\begin{abstract}
+We construct a set of relative density one among the triangular numbers
+and a sequence of its elements that can be removed independently.
+Removing any subcollection of those terms creates exactly the corresponding exceptions
+to representation by at most three distinct terms, up to a common finite
+initial interval. Each exception still has its ordinary diagonal
+representation. The number of independently selectable targets up to
+$Y$ can grow like $Y^\theta$ for any $0<\theta<1/172$.
+For each target the element that repairs it comes with two explicit
+companions. The construction uses a rational reflection, a common
+sieve, and a bound of Waibel on representations by ternary forms.
+\end{abstract}
+
+\section{An equality test for a family of sparse bases}
+
+Put $F(t)=(t^2-1)/8$ for positive odd $t$ and
+$\T=\{F(3),F(5),\ldots\}$. These are the positive triangular numbers.
+The ordinary order $h(A)$ of a set of positive integers is the least
+$h$ such that every sufficiently large integer is a sum of at most
+$h$ elements of $A$, allowing repetitions. The restricted order
+$\hp(A)$ requires the summands to be distinct. In either definition
+we may pad with zeros. Write $\rep(A,n)$ for the number of unordered
+representations by exactly three distinct positive terms.
+
+\begin{theorem}\label{main}
+Fix $0<\theta<1/172$. There are a set $B\subset\T$ of relative
+density one and an infinite list of different odd integers $t\in\Lset$
+with associated numbers
+\[
+  n_t=3F(t),\qquad e_t\in\T\setminus B,\qquad f_t,g_t,F(t)\in B.
+\]
+The $e_t$ are pairwise distinct, and $e_t,f_t,g_t$ are three different
+numbers with sum $n_t$. Each of these four triangulars is comparable
+to $n_t$, and $\card{\{t:n_t\le Y\}}\asymp Y^\theta$.
+For \emph{every} $S\subseteq\Lset$, put
+\[
+                  B_S=B\cup\{e_t:t\in S\}.
+\]
+For all sufficiently large $n$ we have the following conclusions.
+\begin{enumerate}
+\item If $n=n_t$ and $t\notin S$, the only ordinary representation
+with at most three terms is $F(t)+F(t)+F(t)$.
+\item If $n=n_t$ and $t\in S$, the representation $e_t+f_t+g_t$
+is available.
+\item If $n$ is outside the list, then for every $\eps>0$,
+\[
+                  \rep(B,n)\gg_{\eps,\theta} n^{1/2-6\theta-\eps}.
+\]
+\end{enumerate}
+These statements hold after any fixed finite modification of the
+input, with the threshold uniform in $S$. In particular
+\[
+ h(B_S)=3,\qquad
+ \hp(B_S)=
+ \begin{cases}
+  3 &\text{if $\Lset\setminus S$ is finite},\\
+  4 &\text{otherwise}.
+ \end{cases}
+\]
+Finite modifications do not change these orders.
+\end{theorem}
+
+A finite modification means changing membership within a fixed finite set
+of positive integers. Additions need not be triangular. All density
+assertions for subsets of $\T$ are relative to $\T$.
+The finite threshold is ineffective.
+
+\paragraph{Context.}
+\EG{} ask when the two orders agree~\cite[p.~206, question 3(iii)]{EG}.
+For every member of this family the test is simply whether it contains
+all but finitely many of the fixed $e_t$. This includes every set
+between $B$ and $B_{\Lset}$ and all their finite modifications.
+Every residue class assumed by triangular numbers has infinitely many
+representatives in $B$, since the relevant roots contain an arithmetic
+progression. These modular data thus give both outcomes.
+
+The full set $\T$ behaves differently. One can erase
+$O(Y^{1/2-\sigma})$ triangulars through $Y$ for any fixed
+$\sigma>0$ and keep restricted order three. This follows from
+the three-square lower bound and the cost per deleted root
+in Sections~\ref{local} and~\ref{finish}.
+In $B_{\Lset}$ even an arbitrarily sparse infinite subcollection
+of the $e_t$ suffices to increase the restricted order.
+Finite stability for the ordinary, all-integers notion of a basis under
+additions is studied by Ferreira~\cite{Ferreira}. Here we work with
+asymptotic orders, keep track of the exceptional set, and allow deletions.
+The theorem gives a criterion on this family, leaving the full
+classification of arbitrary bases open.
+
+\section{The labels and the deletions}\label{labels}
+
+Write $\delta=2\theta$, so $0<\delta<1/86$. All logarithms are natural.
+Use scales $T=4^j$ with $j$ sufficiently large. At scale $T$ choose
+$\lfloor T^\delta\rfloor$ odd labels in
+\[
+                  [T,T+\sqrt T/2].
+\]
+The choices will be made below. Give the places consecutive primes $b$
+as serial numbers, in order of increasing scale, counting places also
+at the initial scales that will be left empty. By the prime number
+theorem, uniformly at scale $T$, $b=T^{\delta+o(1)}$.
+In particular $b>\log T$ for sufficiently large $T$.
+Let $\Lset$ be the resulting list. The count in Theorem~\ref{main}
+follows by geometric summation since $n_t\asymp T^2$.
+
+Put $M_t=3t^2=8n_t+3$. The triple equation becomes
+\[
+       F(x)+F(y)+F(z)=n\quad\Longleftrightarrow\quad
+                      x^2+y^2+z^2=8n+3
+\]
+for positive odd roots, including $1$ for padding.
+We shall take
+\begin{align*}
+ D_t=\{F(u):{}&u\text{ a positive odd integer},\ u\notin\Lset,\
+                     4t/5\le u\le\sqrt3\,t,\\
+             &M_t-u^2=x^2+y^2\text{ for some }x,y\in\Z\},\\
+ B={}&\T\setminus\bigcup_{t\in\Lset}D_t .
+\end{align*}
+At a listed target this deletes every term with a root of comparable
+size that can occur there, except when the root is itself a label.
+
+\subsection{Two sets of congruences}
+
+For each positive integer $a$ choose once and for all a different,
+increasing prime $\ell_a\equiv-1\pmod{12(1+8a)}$. Dirichlet's theorem
+gives these primes. Quadratic reciprocity gives
+\[
+         \left(\frac3{\ell_a}\right)
+       = \left(\frac{1+8a}{\ell_a}\right)=1.
+\]
+For the second equality use $1+8a\equiv1\bmod4$ and the Jacobi
+symbol. Fix a unit class modulo $\ell_a^2$ on which
+$\ell_a\parallel 3t^2-1-8a$ by avoiding the unique lift of a root.
+
+At all primes $p\le H_T=\sqrt{\log T}$ use these classes when
+$p=\ell_a$ and impose $t\equiv1\bmod p^2$ otherwise. Call these the
+small primes. For a second set, the coding primes, take
+\[
+         H_T<p\le(7/20)\log T,\qquad p\equiv11\bmod12 .
+\]
+For a label with serial number $b$ require
+\begin{equation}\label{code}
+         t\equiv1+pb\bmod p^2,\qquad
+         M_t\equiv3+6pb\bmod p^2.
+\end{equation}
+The second congruence follows from the first. Let $P$ be the product
+of the small and coding primes at this scale. The prime number theorem
+in arithmetic progressions gives $P=T^{7/80+o(1)}$.
+
+\subsection{An explicit element private to one deletion set}\label{marker}
+
+A reflection on the rational sphere supplies the three roots that
+will restore a chosen target. Construct a vector $a\in\Z^3$ modulo $P$
+by taking $(1,0,0)$ at the small primes and $(1-r,1,1)$ at each
+coding prime, where $r^2\equiv3\bmod p$. Such roots exist since
+$p\equiv11\bmod12$. Lift $a$ so that each coordinate is within
+$P$ of the corresponding coordinate of $1000P(-10,30,31)$. Put
+\[
+  d=a\cdot a,\qquad
+  (U,V,W)=d(1,1,1)-2(a_1+a_2+a_3)a .
+\]
+Then $U^2+V^2+W^2=3d^2$. The denominator $d$ is coprime to $P$.
+It is $1$ at the small primes and $2(3-r)$ at each coding prime,
+which is nonzero there. At every coding prime $V,W$ vanish modulo
+$p$. All four integers are odd. At the real place
+\begin{equation}\label{ratios}
+  1.50<U/d<1.55,\qquad
+  0.50<-V/d<0.58,\qquad
+  0.59<-W/d<0.65 .
+\end{equation}
+For instance divide $a$ by $1000P$ and substitute the three intervals
+of radius $1/1000$ in the displayed formulas. The central ratios
+are $2981/1961,1099/1961,1201/1961$, respectively, with signs
+as in~\eqref{ratios}.
+
+Require also $d\mid t$. Since $d=O(P^2)$ the combined period $dP^2$
+is at most $T^{7/20+o(1)}$. Thus each specified class has more than
+$\lfloor T^\delta\rfloor$ representatives in our interval for large
+$T$. Choose a distinct representative for each label, greedily if
+necessary. This finishes the construction.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6.9cm,y=1cm,font=\small\sffamily]
+\fill[cool] (0,.05) rectangle (1.84,.32);
+\fill[muted] (0.201,.05) rectangle (.433,.32);
+\fill[sea] (.800,.05) rectangle (1.732,.32);
+\draw[teal,line width=.6pt] (.800,.05) rectangle (1.732,.32);
+\foreach \x/\axislabel in {0/0,.433/{\sqrt{3}/4},.8/{4/5},1/1,1.732/{\sqrt{3}}}{
+ \draw[ink] (\x,.02)--(\x,-.06);
+ \node[anchor=north,text=ink] at (\x,-.07) {$\axislabel$};
+}
+\foreach \x in {.5604,.6124,1.000}{
+ \fill[teal] (\x,.185) circle (2.1pt);
+}
+\fill[rust] (1.52,.185) circle (2.5pt);
+\draw[teal] (.56,.32)--(.54,.65)--(.615,.65)--(.612,.32);
+\node[anchor=south,text=teal] at (.57,.65) {companions};
+\node[anchor=south,text=ink] at (1,.62) {label};
+\draw[ink] (1,.32)--(1,.60);
+\node[anchor=south,text=rust] at (1.52,.62) {restored root};
+\draw[rust] (1.52,.32)--(1.52,.60);
+\node[anchor=north,text=muted,font=\footnotesize\sffamily] at (.305,-.55) {previous band};
+\node[anchor=north,text=teal,font=\footnotesize\sffamily] at (1.29,-.55) {current deletion band};
+\end{tikzpicture}
+\caption{Root sizes divided by $t$, up to vanishing scale errors.
+The two companion roots are between the bands. The third lies in
+the current band and is private to the chosen label by congruences.}
+\end{figure}
+
+Define the three terms by
+\[
+             e_t=F(Ut/d),\qquad f_t=F(-Vt/d),\qquad g_t=F(-Wt/d).
+\]
+The two companions $f_t,g_t$ are in $B$. The upper endpoint of
+the preceding deletion band is at most $(\sqrt3/4+o(1))T$ in
+root coordinates, and the current band starts at or above $4T/5$.
+The reflection identity gives $e_t+f_t+g_t=n_t$, and $Ut/d$ is
+not itself a label. Thus $e_t\in D_t$.
+
+For a different label $s$ at this scale some coding prime distinguishes
+its serial number from that of $t$. Indeed their difference is smaller in
+absolute value than the product $T^{7/80+o(1)}$ of the coding primes.
+For this $p$, both $V,W$ vanish modulo $p$, so
+\[
+           (Ut/d)^2\equiv M_t\bmod p^2,\qquad
+                     p\parallel M_s-(Ut/d)^2
+\]
+by~\eqref{code}. Since $p\equiv3\bmod4$, this excludes $e_t$
+from $D_s$. At every other scale the root is outside the band.
+Thus $e_t$ belongs to exactly one $D_s$, proving in particular that
+the $e_t$ are different.
+
+\subsection{One sieve for every deletion at large scales}
+
+Fix a prime $p\equiv11\bmod12$. At all sufficiently large scales it is
+a small prime. All $M_t$ there have the same square unit residue modulo
+$p^2$. The roots of erased terms avoid the $2(p-1)$ classes with
+$p\parallel M_t-u^2$. For any finite collection of these primes, all
+but finitely many erased roots must simultaneously avoid the indicated
+classes. Among the odd integers their upper density is therefore at most
+\[
+                \prod_p\left(1-\frac{2(p-1)}{p^2}\right)
+\]
+over that finite collection, by the Chinese remainder theorem. The
+product tends to zero as the collection increases, since $\sum 1/p$
+diverges in this progression. This proves relative density one without
+summing errors over the labels.
+
+\subsection{At the listed targets}
+
+If $t\notin S$, then $B_S$ is disjoint from $D_t$ by the private
+membership property. In fact the following works for \emph{any}
+subset of $\T\setminus D_t$ containing $F(t)$. A surviving triple of
+odd absolute roots at squared norm $M_t$ has no coordinate larger than
+$T+\sqrt T/2$. Such a coordinate could only survive as another label,
+and the next scale starts beyond $\sqrt3\,t$. If any coordinate is
+below $4t/5$, the squared norm is at most
+$(16/25+2+o(1))t^2<3t^2$. All roots must therefore be labels in
+the same short interval. Writing them as $T+v_j$ and $t=T+v$ gives
+\[
+                  2T\big(\textstyle\sum v_j-3v\big)
+                       =3v^2-\textstyle\sum v_j^2 .
+\]
+The right hand side is at most $3T/4$ in absolute value. Both sides
+vanish, and $\sum_j(v_j-v)^2=0$. Only the diagonal is possible.
+
+This obstruction survives a finite modification. If one or more
+new positive terms of total $a$ occur, the two positions that remain
+after padding with zeros would give
+\[
+                    3t^2-1-8a=x^2+y^2 .
+\]
+For each of the finitely many possible $a$ this is precluded eventually
+by the prime $\ell_a$. Finite deletions affect neither the diagonal
+nor the specified triple for $t\in S$ once $t$ is sufficiently large.
+
+\section{Representations with moving lines}\label{local}
+
+The main issue is to impose congruences that change with the target.
+The following form of a ternary estimate gives the exponent used here.
+All norms in this section are Euclidean.
+
+\begin{lemma}\label{moving}
+Let $q\equiv3\bmod8$ be positive, $X=\sqrt q$, and fix $\rho<3/86$.
+Choose a prime $p_*$ of odd valuation in $q$, possible since $q$
+is odd and is not a square. Let $R=\prod p^{k_p}\le X^\rho$ be odd
+and coprime to $p_*$. Require also
+\[
+           \prod_{p\mid R,\ p\mid q} p^{k_p}\le(\log X)^{310}.
+\]
+For each $p\mid R$ prescribe a vector $w_p$ modulo $p^{k_p}$ with
+at least one unit coordinate and $\norm{w_p}^2\equiv q\bmod p^{k_p}$.
+For every $\eps>0$, uniformly for all large $X$, there are at least
+\[
+               \gg_{\eps,\rho} X^{1-\eps}R^{-2}
+\]
+vectors $x\in\Z^3$ of squared norm $q$ lying on the line generated by
+$w_p$ modulo $p^{k_p}$ at each such prime.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda$ be the sublattice defined by the lines. It has index
+$R^2$, since a primitive line modulo $p^{k_p}$ has $p^{k_p}$ elements.
+It contains $R\Z^3$. For a matrix $C$ whose columns are a basis,
+$RC^{-1}$ is integral. Write $c$ for the content of $\norm{Cx}^2$.
+We have $c\mid\gcd(R,q)$. Indeed at $p\mid R$ the local lattice contains
+a lift $v$ of $w_p$ and all $p^{k_p}$ times coordinate vectors. Pair
+$v$ with $p^{k_p}$ times a unit coordinate direction and use oddness
+of $p$ to see that $v_p(c)\le k_p$. Now use
+$\norm v^2\equiv q\bmod p^{k_p}$. Away from $R$ there is no content.
+
+The primitive form $\norm{Cx}^2/c$ with even Gram matrix $Q$ therefore
+has
+\begin{equation}\label{det}
+        Q=2C^\top C/c,\qquad
+        \det Q=8R^4/c^3,\qquad
+        N\mid4R^2,\qquad m=q/c,
+\end{equation}
+where $N$ is its level and $m$ the argument to be represented.
+Indeed $4R^2Q^{-1}$ is even integral. The content is at most a fixed
+power of $\log X$. Dividing the form and argument by $c$ preserves
+counts and gives a bijection on genus classes preserving their masses,
+since divisibility of the coefficients by $c$ is a local condition.
+
+\paragraph{Genus average.}
+Compute the average before division. By the Minkowski--Siegel formula
+it is $r_3(q)$ times the product of the fractions of local solutions
+on the prescribed lines. Here $r_3$ counts ordered signed triples.
+For clarity, the standard sum of three squares has a single genus
+class. The unimodular integral lattice in any such class has a vector
+of squared norm one by Minkowski's theorem applied to a ball of
+radius just below $\sqrt2$. Splitting off this vector and repeating
+in rank two proves the assertion.
+
+In the ratio of the two formulas the archimedean density contributes
+$R^{-2}$. The change to lattice coordinates in each restricted local
+integral contributes $p^{2k_p}$, exactly cancelling that factor in
+the product. The remaining ratio at this prime is the limiting
+fraction of ambient solutions on the line. Already $w_p$ alone has
+$p^{2(j-k_p)}$ lifts to solutions modulo $p^j$ for $j\ge k_p$, by
+smoothness. The ambient count modulo $p^j$ is at most $3p^{2j}$.
+Indeed primitive solutions contribute at most $2p^{2j}$ by counting
+at the first power and lifting. For $j\ge2$ imprimitive solutions
+contribute at most $p^3$ times the count at $j-2$ with argument
+divided by $p^2$, or none if division is impossible. Induction gives
+the bound, including $j=0,1$. The ratio is thus at least
+$p^{-2k_p}/3$.
+
+Finally $r_3(q)\gg_\zeta X^{1-\zeta}$ for every $\zeta>0$. This
+follows from Gauss's primitive class number formula for the order of
+discriminant $-q$~\cite[Theorem 30.1.3]{Voight}, Siegel's lower bound
+for the fundamental discriminant, and the order class number formula.
+For conductor $f$ the additional factor is at least a constant times
+$f\prod_{p\mid f}(1-1/p)\gg_\zeta f^{1-\zeta}$. This includes the case
+of a fixed fundamental discriminant. Since $3^{\omega(R)}=X^{o(1)}$,
+the genus average is $\gg_\zeta X^{1-\zeta}R^{-2}$.
+
+\paragraph{Spinor genus and error.}
+The spinor-genus correction is zero at $m$. In fact $p_*$ divides
+$m$ to odd order and is outside $2N$. Theorem 5.6 and its proof
+in Kane--Kim~\cite{KK}, for a lattice of conductor one, give support
+only on square classes with squarefree part supported in $2N$.
+The proper and full averages here agree by the negation isometry
+in odd rank.
+
+Apply Waibel~\cite[Lemma 14]{Waibel} to the positive integral ternary
+form with Gram matrix $Q$. We give the exponents to make the level
+dependence explicit. His bound for the difference between the count
+and the spinor-genus average is
+\[
+ \ll_\zeta (mN)^\zeta
+ \frac{\sqrt N}{(\det Q)^{1/6}}
+ \left(
+ \frac{m^{13/28}}{N^{1/7}}+\frac{m^{7/16}}{N^{1/16}}
+ +\frac{m^{1/4}\gcd(\widetilde m,N^\infty)^{1/2}
+         v^{1/4}\gcd(m,N)^{1/2}}{\sqrt N}\right).
+\]
+Here $v$ divides $N$ and the first gcd is the product of common
+prime divisors without multiplicity. Both gcd factors are bounded
+by fixed powers of $\log X$ by hypothesis and~\eqref{det}. Using
+$v\le N$ and renaming $\zeta$, we get
+\begin{equation}\label{error}
+ \ll_\zeta X^\zeta\left(
+       X^{13/14}R^{1/21}
+      +X^{7/8}R^{5/24}
+      +X^{1/2}R^{-1/6}\right).
+\end{equation}
+For example $N^{1/2-1/7}R^{-2/3}\ll R^{1/21}$.
+After division by the main term the first exponent requires
+$\rho<(1/14)/(2+1/21)=3/86$.
+The other two allow $\rho<3/53$ and $\rho<3/11$, respectively.
+Take $\zeta$ sufficiently small depending on $\rho$ and $\eps$.
+\end{proof}
+
+\begin{remark}
+Blomer's earlier bound~\cite[Theorem 1, (1.5)]{Blomer} gives the same
+lemma with $\rho<1/73$. Indeed $m$ is odd, $N\le\sqrt m$ eventually,
+and the error is $O_\zeta(R^{90/28}X^{26/28+\zeta})$. This suffices
+for Theorem~\ref{main} with $\theta<1/438$.
+\end{remark}
+
+\section{Protecting every other integer}\label{finish}
+
+Take $q=8n+3$, $X=\sqrt q$ with $q\ne M_t$ for each $t\in\Lset$.
+We first protect all three coordinates of a representation against
+every deletion with
+\[
+                        X^{9/10}\le t\le 5X/4.
+\]
+We call these labels current. Larger labels do not touch any root
+at most $X$. All current labels obey~\eqref{code} at every prime in
+the common pool
+\[
+       2\sqrt{\log X}<p\le0.30\log X,\qquad p\equiv11\bmod12 .
+\]
+Indeed $\log T\ge0.9\log X-O(1)$ and $0.30<0.35\cdot0.9$.
+The sum of logarithms in the pool is $(0.075+o(1))\log X$.
+Omit $p_*$ as in Lemma~\ref{moving} and primes with $v_p(q)>100$.
+This costs at most $(2/101+o(1))\log X$, leaving more than
+$0.05\log X$.
+
+Fix $\delta<\eta<1/86$ as close as desired to $\delta$. Form three
+disjoint groups of the remaining primes, one per coordinate $i$.
+Multiply primes into each group until the product first exceeds
+$X^\eta$. Their individual products are $X^{\eta+o(1)}$, and
+$3\eta<3/86<0.05$ ensures that there are enough primes.
+Our aim for every current $t$ and every coordinate $i$ is to force
+\[
+              p\parallel M_t-x_i^2
+             \quad\text{for some }p\equiv3\bmod4.
+\]
+Then $M_t-x_i^2$ cannot be a sum of two squares.
+
+\paragraph{First case.}
+Some prime $p$ of group $i$ has $q\not\equiv3\bmod p$. Use only
+this prime in the group, with $k_p=v_p(q)+2\le102$. Choose
+$w_{p,i}^2\equiv3\bmod p^{k_p}$. Make the other two squares sum to
+$q-3$ modulo the same modulus. This is possible for any unit by
+surjectivity of the norm from $\mathbb F_{p^2}$ and smooth lifting,
+since $-1$ is a nonsquare. The vector is primitive.
+On the prescribed line every solution $x\equiv a w_p$ has
+$(a^2-1)q\equiv0\bmod p^{k_p}$, so $a^2\equiv1\bmod p^2$ even
+when $p\mid q$. Thus $x_i^2\equiv3\bmod p^2$. This works for
+every current label at once, since $p\nmid6b$ in~\eqref{code}.
+
+\paragraph{Second case.}
+Every prime $p$ of group $i$ has $q\equiv3\bmod p$.
+At each impose just the $i$-th coordinate line modulo $p$, taking
+$w_{p,i}$ a square root of $3$ and the other entries zero.
+The other two coordinates are multiples of $p$, so
+\[
+                  x_i^2\equiv q\bmod p^2
+\]
+follows from the integer equation. A label remains unprotected only if
+\[
+                    q\equiv3+6pb\bmod p^2
+                \quad\text{at every prime of group }i.
+\]
+These conditions determine $b$ modulo the entire product. Since
+$b\le X^{\delta+o(1)}$, at most one label remains.
+
+For this possible label take a fresh prime $p\equiv11\bmod12$ in
+$[10\log X,100\log X]$, different from $p_*$ and avoiding
+$tq(q-M_t)$. This nonzero integer has size $O(X^5)$, whereas the
+prime logarithms in the progression in this interval sum to
+$(22.5+o(1))\log X$. Use exponent two. Choose
+$w_{p,i}^2\equiv M_t+p\bmod p^2$ by lifting, since $p\nmid3t$.
+The other two squares must represent the unit $q-M_t-p$.
+As in the first case this protects coordinate $i$ for that last label.
+
+\paragraph{Combining the three groups.}
+The resulting modulus $R$ is at most $X^{3\eta+o(1)}$.
+Each first case and each fresh prime costs only a bounded power
+of $\log X$. Only the at most three primes used in the first case
+can divide $q$, and the product of their prime powers is at most
+$(\log X)^{306}$. Apply Lemma~\ref{moving} with $3\eta<\rho<3/86$.
+Every solution counted there survives the current deletions.
+
+Older deletions affect only roots at most $\sqrt3 X^{9/10}$.
+For a fixed absolute coordinate the number of triples lost is
+$O_\zeta(X^\zeta)$ by the two-square divisor bound, since $q$ is
+not square. Discard also absolute coordinate $1$, any prescribed
+finite list and equal absolute coordinates. The last cost is
+$O_\zeta(X^\zeta)$ by the divisor bound for $u^2+2v^2=q$, for
+instance by unique factorization in $\Z[\sqrt{-2}]$.
+All three coordinates must be odd by reduction modulo eight.
+Signs and permutations cost at most a factor of $48$.
+
+Since $1-6\eta>9/10$, this gives $\gg X^{1-6\eta-\zeta}$ distinct
+representations for arbitrarily small $\zeta>0$. We may take
+$\eta$ arbitrarily close to $\delta$ independently of the already
+fixed list. Recalling $X=\sqrt{8n+3}$ and $\delta=2\theta$
+proves the asserted lower bound.
+
+\paragraph{The orders.}
+Two triangulars do not suffice on $n\equiv5\bmod9$, since $8n+2$
+is divisible by $3$ but not by $9$. Two-term sums using a fixed
+finite set of extra terms contribute only $O(\sqrt Y)$ integers
+through $Y$. This proves ordinary order three.
+At an exceptional $n_t$, subtract one fixed retained triangular $b_0$.
+The result is off the list eventually because the gaps between
+consecutive values of $3F(t)$ tend to infinity. Avoid $b_0$ in
+the resulting triple to get four distinct terms.
+This completes the proof of Theorem~\ref{main}.
+
+\section{Consequences and checks}
+
+\begin{corollary}
+For every $S\subseteq\Lset$ all the conclusions of
+Theorem~\ref{main} about $B_S$ hold throughout the interval
+\[
+            B_S\ \subseteq\ A\ \subseteq\
+                  \T\setminus\bigcup_{t\in\Lset\setminus S}D_t
+\]
+and after arbitrary finite modifications of such $A$.
+\end{corollary}
+\begin{proof}
+The upper endpoint is disjoint from $D_t$ for each unfilled
+target. The lower endpoint already contains all the positive
+witnesses. The arguments for finite changes were uniform.
+\end{proof}
+
+There is also a topological consequence. In the product topology on
+sets of integers the map $S\mapsto B_S$ is continuous, since each
+membership bit reads at most one bit of $S$. On this compact family
+equality of orders is $F_\sigma$-complete under continuous reductions.
+Indeed it corresponds exactly to the cofinite subsets of $\Lset$.
+To see completeness directly, for an increasing union of closed
+sets $C_j$ in Cantor space, inspect at step $s$ the least $j\le s$
+whose $C_j$ meets the length-$s$ input cylinder, using $s+1$ if
+none does. This nondecreasing sequence is eventually constant
+exactly on the union. Retain the $s$-th marker when the least
+index has not changed. Each output set has ordinary order three
+and infinitely many terms in every residue class taken by triangular
+numbers, for each fixed modulus.
+
+\paragraph{Checks and scope.}
+The \src{checks/triangular-check.py}{finite checks} at
+\github{} include 10,440 private membership comparisons,
+44,760 local divisibility tests, the reflection intervals,
+the exponent inequalities and four deliberately broken variants. They do not test the ineffective
+threshold or supply an input to the proof. This article uses
+published analytic results. There is no claim of a Lean
+formalization of the analytic argument.
+
+\paragraph{Contributions.}
+Javi Lopez directed the project. OpenAI Codex (GPT-6) developed
+the argument, wrote the article and prepared the checks. Claude
+reviewed the arguments including the exponent computation, the
+reflection and the single-element construction, and suggested
+clarifications on local densities and the role of the asymptotic
+threshold. These checks are by AI systems.
+
+\begin{thebibliography}{9}
+\bibitem{EG}
+P. Erd\H{o}s and R. L. Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}
+{On bases with an exact order},
+\emph{Acta Arithmetica} 37 (1980), 201--207.
+
+\bibitem{Ferreira}
+L. A. Ferreira,
+\href{https://arxiv.org/abs/2311.00002}
+{The triangular numbers are finitely stable}, 2023.
+
+\bibitem{Voight}
+J. Voight,
+\href{https://jvoight.github.io/quat-book.pdf\#page=550}
+{Quaternion Algebras}, Chapter 30, Springer, 2021.
+
+\bibitem{KK}
+B. Kane and D. Kim,
+\href{https://arxiv.org/pdf/2211.03987\#page=22}
+{Theta series of ternary quadratic lattice cosets},
+Theorem 5.6, version 2, 2024.
+
+\bibitem{Waibel}
+F. Waibel,
+\href{https://doi.org/10.1017/S0305004122000081}
+{Uniform bounds for norms of theta series and arithmetic applications},
+\emph{Math. Proc. Cambridge Philos. Soc.} 173 (2022), 669--691.
+\href{https://arxiv.org/pdf/2012.04311\#page=16}
+{Preprint, Lemma 14}.
+
+\bibitem{Blomer}
+V. Blomer,
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/83021\#page=2}
+{Uniform bounds for Fourier coefficients of theta-series with arithmetic
+applications},
+\emph{Acta Arithmetica} 114 (2004), 1--21.
+\end{thebibliography}
+\end{document}

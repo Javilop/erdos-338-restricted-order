@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "Recognizing equality of additive orders from a fixed pattern of sums"
+type: software
+message: "Please cite the relevant paper and the exact code revision, including the upstream results it uses."
+authors:
+  - family-names: Lopez
+    given-names: Javi
+repository-code: "https://github.com/Javilop/erdos-338-restricted-order"
+license: Apache-2.0
+date-released: "2026-12-25"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Lopez
+      given-names: Javi
+  title: "Recognizing equality of additive orders from a fixed pattern of sums"
+  year: 2026
+  url: "https://github.com/Javilop/erdos-338-restricted-order/blob/main/paper.pdf"
+references:
+  - type: software
+    authors:
+      - family-names: Iqbal
+        given-names: Rahim
+    title: "Erdős Problem #338: Restricted Order Existence, Uniform Order Bounds, Order-2 Equality, and Higher-Order Obstructions"
+    repository-code: "https://github.com/abdulrahimiqbal/erdos338-complete"
+    commit: "07b506a8eb99095f154b56002b11b180aa406512"
+    version: "2.0.0"
+  - type: software
+    authors:
+      - name: "Formal Conjectures Authors"
+    title: "Formal Conjectures"
+    repository-code: "https://github.com/google-deepmind/formal-conjectures"
+    commit: "1076d77b36b87e3b467fa87052a97951773191e9"

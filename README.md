@@ -1,0 +1,69 @@
+# Erdős 338 · When can repetitions be removed?
+
+[Main paper](paper.pdf) · [Lean statement](Decision.lean#L122-L131) · [Verification guide](CHECKING.md) · [Public runs](https://github.com/Javilop/erdos-338-restricted-order/actions/workflows/verify.yml) · [Bibliography and credit](#earlier-work-and-credit)
+
+**Javi Lopez · 25 December 2026 · Research manuscripts for review**
+
+Let $h$ be the least number of terms needed to express every sufficiently large integer using a set $A$ of nonnegative integers. Repeated terms and shorter sums are allowed. Can we impose distinctness without increasing $h$? This is [Erdős and Graham, Remark 3(iii), p. 206](https://www.renyi.hu/~p_erdos/1980-22.pdf#page=6).
+
+The general result below is a proposed necessary and sufficient condition on the additive relations of $A$. It is infinitary. On several concrete families we also obtain explicit classifications. Whether a general equivalence gives the type of characterization intended in the question is open to mathematical review. No independent acceptance is claimed here.
+
+## A criterion on groups of rows
+
+For given $h$ choose any $k>h$. Build a hypergraph on the positive members of $A$.
+
+1. Choose $q=(2h+1)(2k+1)+1$ rows. Each row is a multiset of at most $h$ entries of $A$. It consists of a common root and a nonempty private part, or petal. The petal supports are disjoint from one another and the root. Require the activity and spacing conditions in §§2–3 of the [paper](paper.pdf#page=2). Activity rules out a repair of the root alone, using comparisons of order at most $h-1$.
+2. On $2k+1$ new positions try to match the totals for a fixed family of at most $5k$ groups of $k$ positions to those for different $k$-sets of input rows. One marked output row must have distinct entries. For each match, at least $k$ different input symbols must remain in excess after cancellation. None of the group comparisons is a one-row equality. The output entries are bounded for a given input.
+3. When this fails, make the union of the petal supports an edge. A vertex of the common root does not block the edge.
+
+**Theorem 4.** The two orders agree exactly when some finite set of vertices meets all edges. One can drop the spacing condition. The criterion also works with the same cover for every choice of at most $5k$ groups. See [the single-family theorem](Transversal.lean) and [the uniform version](FixedLaw.lean).
+
+The key step is a finite inverse theorem. For sufficiently separated input weights an unlabelled match forces the marked position to have the weight of an input row. An infinite family of failures yields a separated subfamily. In the converse direction a greedy selection gives private symbols across the matched groups.
+
+### What changes in a finite instance?
+
+- All input rows can individually fail while every group comparison passes. In [Example 9](paper.pdf#page=6) all individual weights are six modulo eight in the smallest case. Four output weights $808,824,840,856$ match a group of inputs with total $3328$.
+- With no spacing, cover size bounds the number of failed words by a primitive recursive function. With spacing, even an empty cover is compatible with arbitrarily many exceptions. [Section 5](paper.pdf#page=9) gives uniformly computable ultimately periodic examples for which no algorithm bounds that number from a membership program. A period start is not part of the input.
+
+### The two examples in the question
+
+| Basis | Orders | Witness |
+| --- | --- | --- |
+| Positive squares | 4 and 5 | A tower of powers of four violates the group criterion at budget four. The [formal obstruction](DisplayExamples.lean) also applies to a class of shifted alphabets. |
+| Positive triangular numbers | 3 and 3 | Take $h=3$, $k=4$, $q=64$. The values below 79 meet all spaced edges. [The proof](TriangleDisplay.lean) tolerates one exceptional row without locating it. It has the explicit [Halter-Koch input](TrianglePair.lean). |
+
+These classical order values are prior results. Section 7 also gives a finite residue and population table for unions of translated triangular sequences, allowing power-saving deletions of indices and suitably sparse extra terms. A simple example starts from five times the triangular numbers and adds $1,2,6,11,16$. The orders are then 5 and 6. Adding 7 makes them 5 and 5.
+
+## Reading paths
+
+| Question | Results and sources |
+| --- | --- |
+| What does the characterization test? | [Fixed pattern of sums](paper.pdf) · [TeX](paper.tex) · [Finite checks](checks/finite-check.py) |
+| How many groups are needed to recover an individual weight? | [Sparse tests at minimum width](papers/width.pdf) · [TeX](papers/width.tex) · [Guide](papers/WIDTH.md). The width $2k+1$ is minimal. With stronger separation the group count at this width is $k+(2+o(1))\log k/\log\log k$, sharp through the second term for families containing a full star. |
+| What if only some of the groups match? | [Overlap of unlabelled sums](papers/overlap.pdf) · [TeX](papers/overlap.tex) · [Guide](papers/OVERLAP.md). Sharp overlap, stability, column costs, and an extension criterion from a thin set of squares. |
+| Can the answer be read off the coefficients of a quadratic? | [Ordinary and restricted orders of quadratic sequences](papers/quadratics.pdf) · [TeX](papers/quadratics.tex) · [Guide](papers/QUADRATICS.md). Finite deletions, a criterion for four terms, and quantitative estimates with sparse losses. Some analytic thresholds are ineffective. |
+| How complicated can the set of positive answers be? | [The difference hierarchy](papers/rank.pdf) · [TeX](papers/rank.tex) · [Finite checks](checks/difference-check.py). Exact ranks on several domains. The [global theorem](Difference.lean) and the [promise theorem](Ambiguous.lean) are formalized. |
+| Can a single deleted element encode a prescribed exception? | [Triangular numbers](papers/triangular.pdf) · [TeX](papers/triangular.tex) · [Finite checks](checks/triangular-check.py). A family inside the triangular numbers with relative density one and independently removable markers. |
+
+The papers treat the same underlying problem from different directions. The elementary proof of the main equivalence is self-contained. It uses none of the analytic results in the applications.
+
+## Reproduction
+
+A clean checkout with Lean 4.36.0, Git, Python 3.10+ and network access is sufficient for the two verification commands. The Lean job downloads pinned sources, the Mathlib revision and matching cache files. Allow space for a Mathlib build.
+
+~~~sh
+python3 -u verify.py
+bash checks/check.sh
+~~~
+
+[CHECKING.md](CHECKING.md) explains the independent stages, their limits, how to run just the text comparisons, and how to rebuild the papers. Only the Lean statements carry formal proofs. The papers also contain arguments outside that scope.
+
+## Earlier work and credit
+
+- [Erdős and Graham](https://www.renyi.hu/~p_erdos/1980-22.pdf#page=6) asked the question. [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean) supplies the comparison statements.
+- [Shi-Qiang Chen, Quan-Hui Yang and Lilu Zhao](https://arxiv.org/abs/2611.33191v2) give the existence criterion. [Rahim Iqbal](https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512) gives formal proofs for the first two questions and finite-deletion variants, an order-two criterion and a topological obstruction. The verification script fetches his original files unchanged, including the four order definitions. His proof for the uniform bound is [registered at Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000018&version=1).
+- [Leo Gao and collaborators](https://github.com/Leo66Gao/solved-conjectures/tree/97eb6c82709c928553559851cf8a5d99a5afb332/erdos-338) studied the order-two case, completions at one weight, and constructions with prescribed failures. See the [earlier submissions](https://erdosproblemaday.com/submission/npeqxy) and [completion-core review](https://erdosproblemaday.com/submission/u3e8a2). The manuscripts cite more specific contributions where used.
+- [Halter-Koch, Corollary 1(c) and footnote 2](https://matwbn.icm.edu.pl/ksiazki/aa/aa42/aa4212.pdf#page=2) supply the outside three-square result. The application allows one further unlocated exception. The original paper is authoritative for the hypotheses.
+- Javi Lopez coordinated this project. OpenAI Codex (GPT-6) developed proofs, drafted the manuscripts and wrote the Lean and computational checks. Claude contributed ideas, adversarial readings and independent tests. Further acknowledgment appears in the individual papers.
+
+Original code is distributed under [Apache-2.0](LICENSE). Original papers, explanatory text and data are covered by [CC BY 4.0](LICENSE-DATA). Upstream sources retain their authorship and licenses. Please cite the version used and the applicable upstream results.

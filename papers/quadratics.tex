@@ -1,0 +1,1890 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Ordinary and restricted orders of quadratic sequences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 338(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Orders of quadratic sequences}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 25 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\github}{\href{https://github.com/Javilop/erdos-338-restricted-order}{\texttt{Javilop/erdos-338-restricted-order}}}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{\texttt{#2}}}
+\newcommand{\titlepagehead}[1]{%
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 25 December 2026}
+\end{center}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.022}
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\rep}{r_{\rm dist}}
+\newcommand{\hp}{\widehat h}
+\begin{document}
+\newcommand{\Sq}{\mathcal S_2}
+\newcommand{\ZZ}{\mathbb Z_{\ge0}}
+\newcommand{\PP}{\mathbb Z_{>0}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\rs}{\sigma_{-1}}
+\newcommand{\prim}{\mathrm{prim}}
+\titlepagehead{Ordinary and restricted orders\\[2pt]of quadratic sequences}
+\begin{abstract}
+We determine the two asymptotic orders of the positive values of any
+integer-valued quadratic with positive leading coefficient, on either
+the nonnegative integers or all integers, after arbitrary finite deletions.
+The tests involve the coefficients, the domain and at most one membership
+query. For one class of quadratics, even with arbitrary additions, a
+single element outside a specified $2$-adic set characterizes restricted
+order at most four. The restricted classification survives every
+power saving in the number of omitted indices. In the exceptional cases
+the ordinary order can increase by one after logarithmically few deletions.
+We bound the number of failures after larger deletions and give examples
+of the sharp size. An ingredient is a supply of order $\sqrt M$
+pairwise disjoint four-square representations on fixed congruence
+classes and in fixed angular regions.
+\end{abstract}
+
+\section{The classification}
+
+For a set $A$ of positive integers, let $h(A)$ be the least $h$ such that
+every sufficiently large integer is a sum of \emph{at most} $h$ terms of
+$A$, allowing repetitions. Let $\hp(A)$ denote the same order with
+pairwise distinct terms. Missing orders are infinite. Distinctness
+concerns values, even when two different indices give the same value.
+Zero may be discarded, since it is unnecessary in a sum of bounded
+length. In Remark~3(iii) of \cite[p.~206]{EG}, \EG{} ask for conditions
+for $h(A)=\hp(A)$. Their examples are the squares, with orders $4,5$,
+and the triangular numbers, with orders $3,3$. We give a coefficient
+test for a family containing both examples.
+
+Every integer-valued quadratic of positive leading coefficient has a
+unique expression
+\begin{equation}\label{normal}
+ f(x)=gF(x)+c,\qquad F(x)=a\binom{x}{2}+bx,\qquad
+ g,a\in\PP,\quad b,c\in\Z,\quad \gcd(a,b)=1 .
+\end{equation}
+Indeed, use the first and second differences at zero and take out
+their positive gcd. Let $\mathcal X=\ZZ$ or $\Z$, and put
+\[
+ A_f=f(\mathcal X)\cap\PP,\qquad A\subseteq A_f,\qquad
+ D(Y)=\#\{x\in\mathcal X: |x|\le Y,\ f(x)>0,\ f(x)\notin A\}.
+\]
+Thus omitting a value counts all its indices in range. If
+$\gcd(g,c)>1$, both orders are infinite. In all statements about
+$A\subseteq A_f$ below assume $\gcd(g,c)=1$.
+
+When $a\equiv2\pmod4$, use the parameters
+\begin{equation}\label{params}
+ d=a/2,\qquad \beta=(b-d)/2,\qquad B=dc-g\beta^2,\qquad
+ d f(x)=g(dx+\beta)^2+B .
+\end{equation}
+Here $d$ is odd, $\beta$ integral and $\gcd(d,\beta)=1$. Set
+\[
+ \Sq=\{0\}\cup\{4^j u:j\in\ZZ,\ u\in\Z,\ u\equiv1\pmod8\}.
+\]
+These are the rational integers, of either sign, which are squares in
+$\Z_2$. We use the following two conditions only in case~\eqref{params}.
+\begin{align}
+ &g=1\quad\text{and}\quad -B\notin\Sq, \tag{T}\label{T}\\
+ &\bigl[d=1\ \text{and}\ (B=0\ \text{or}\ B\in A)\bigr]
+       \quad\text{or}\quad [d=3\ \text{and}\ \mathcal X=\Z].
+       \tag{V}\label{V}
+\end{align}
+For $d=1$ the vertex index is $-\beta$ and its value is $B$.
+The query $B\in A$ is made \emph{after} the omissions. The separate
+allowance $B=0$ in this clause forces $g=1$ and uses shorter sums.
+
+\begin{theorem}[Finite deletions]\label{main}
+If $A_f\setminus A$ is finite, the orders are as follows.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Condition&$h(A)$&$\hp(A)$\\
+\midrule
+$a$ odd, or $4\mid a$ and $3\nmid a$ &$g+2$&$g+2$\\
+$12\mid a$ &$g+3$&$g+3$\\
+$a=2d$ with $d$ odd, \eqref{T} holds &$4$&$4$\\
+$a=2d$ with $d$ odd, \eqref{T} fails, \eqref{V} holds &$g+3$&$g+4$\\
+$a=2d$ with $d$ odd, both \eqref{T} and \eqref{V} fail &$g+4$&$g+4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The test for the orders is explicit. Thresholds for representation
+obtained here from the ternary estimates are ineffective.
+\end{theorem}
+
+\begin{theorem}[Stability]\label{stability}
+If $D(Y)=O(Y^{1-\delta})$ for some $\delta>0$, the same table holds
+with just one possible change. In the fourth row the ordinary order
+can be either $g+3$ or $g+4$. In every instance of that row one can
+force $g+4$ by further deleting values at $O(\log(2+Y))$ indices
+through $Y$, without changing the vertex query.
+
+Under the weaker hypothesis $D(Y)=o(Y)$ the second, fourth and fifth
+rows still satisfy these conclusions. The first and third rows
+satisfy
+\[
+ g+2\le h(A)\le\hp(A)\le g+3,\qquad
+ 4\le h(A)\le\hp(A)\le5,
+\]
+respectively. For each polynomial and domain in either of those two
+rows, there are deletions with $D(Y)\ll Y/\sqrt{\log(2+Y)}$ for
+which both orders attain the larger bound.
+\end{theorem}
+
+For $g=1$ in~\eqref{params}, one can allow arbitrary additional positive
+integers. In this next result use $D(Y)$ on nonnegative indices
+only, dropping the assumption $A\subseteq A_f$.
+\begin{theorem}[One-element test]\label{one}
+Suppose $f(x)=dx^2+2\beta x+c$, with $d$ odd and positive,
+$\gcd(d,\beta)=1$, and $D(Y)=O(Y^{1-\delta})$ for some $\delta>0$.
+Then $\hp(A)\le5$ and
+\begin{equation}\label{test}
+ \boxed{\quad \hp(A)\le4\quad\Longleftrightarrow\quad
+ \exists e\in A\cup\{0\}\quad de-B\notin\Sq .\quad}
+\end{equation}
+If at most $o(\sqrt{\log N})$ members through $N$ are outside
+$f(\Z)$, then $h(A)\ge4$. For arbitrary additions the test decides
+equality whenever the ordinary order is known to be at least four.
+\end{theorem}
+
+For example, adjoining any one positive integer outside $\Sq$ to the
+positive squares makes the orders equal to four. In the absence of additions,
+only $e=0$ can pass~\eqref{test}. The test then reduces to~\eqref{T}.
+It is sensitive to the constant term even though the completion in
+\eqref{params} always has the same root progression.
+
+We also measure how often the length just below the five-root bound
+can fail. Define
+\[
+ E_A(N)=\#\{1\le n\le N:n\text{ has no sum of at most } g+3
+                 \text{ distinct terms of } A\}.
+\]
+Write $E_A^{\rm ord}(N)$ for the same count allowing repetitions.
+
+\begin{theorem}[Number of failures]\label{cost}
+Suppose $a=2d$ with $d$ odd, $A\subseteq A_f$ and $D(Y)=o(Y)$.
+For a constant $C=C(f)$,
+\begin{equation}\label{boundcost}
+ E_A^{\rm ord}(N)\le E_A(N)\ll_{f,A}
+        \log(2+N)+D(C\sqrt N)^2 .
+\end{equation}
+For finite deletions and failure of~\eqref{T}, $E_A(N)\asymp\log N$.
+The same is true of $E_A^{\rm ord}(N)$ if also~\eqref{V} fails.
+
+For every $0<\delta<1$ and failure of~\eqref{T}, one can have
+$D(Y)\ll Y^{1-\delta}$ and $E_A^{\rm ord}(N)\gg N^{1-\delta}$
+for all large $N$. This holds even with the vertex retained whenever
+available and with the following additional property. For every fixed
+nonzero integer $u$, all sufficiently large $k$ retain the value
+associated to the root $dx+\beta=2^k u$ whenever $x\in\mathcal X$.
+\end{theorem}
+
+Thus even eventual agreement with the complete sequence along each fixed
+dyadic progression of roots does not guarantee its ordinary order
+in the fourth row. Section~\ref{periodic} also characterizes bounded counts of exactly
+four terms on increasing sequences of targets. The count
+in~\eqref{boundcost} uses disjoint
+representations with controlled valuations in \emph{each} coordinate.
+This control keeps the same deletions from being charged at too many
+different scales.
+
+\subsection{Examples and earlier work}\label{background}
+
+With finitely many omissions and $q\ge2$, $\gcd(q,c)=1$, the polynomial
+$q x^2+c$ has orders $q+3,q+4$ exactly when $c$ is positive and
+retained. Otherwise both orders are $q+4$. In particular $2x^2-1$
+has orders $6,6$. For $2(x+1)^2+1$ without omissions the orders are
+$6,6$ on $\ZZ$ and $5,6$ on $\Z$. For $x^2+7$ they are $4,5$ on
+$\ZZ$, rising to $5,5$ on deleting $7$.
+
+The $m$-gonal polynomial $x+(m-2)\binom x2$, $m\ge3$, illustrates
+the domain distinction. With any finite deletions we obtain
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+$m$ & $\mathcal X=\ZZ$ & $\mathcal X=\Z$\\
+\midrule
+$4$ & $(4,5)$ & $(4,5)$\\
+$8$ & $(5,5)$ & $(4,5)$\\
+$0\bmod4$, $m\ge12$ & $(5,5)$ & $(5,5)$\\
+$2\bmod12$ & $(4,4)$ & $(4,4)$\\
+all remaining $m$ & $(3,3)$ & $(3,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, when $4\mid m$ we have $-B=\beta^2$ and $d=(m-2)/2$.
+The four- and five-term background includes Cauchy and Legendre
+as presented by Nathanson~\cite{Nath}, and early work of Pall and
+Dickson on quadratic polynomials~\cite{Pall2,Pall5,Dickson}.
+Sun~\cite[Theorem~1.1]{Sun} proves universality by four generalized
+octagonal numbers. For representations of ordinary and generalized
+polygonal numbers see also Meng and Sun~\cite{MS}, Bringmann, Jang,
+Kane and Tse~\cite{BJKT} and Bruda~\cite{Bruda}. In particular
+Bruda studies $2$-adic convergence when four-term counts stay small.
+Haensch and Kane~\cite{HK} and Banerjee, Kane and Kim~\cite{BKK}
+treat ternary sums on signed indices. We use the prime obstruction
+of~\cite[Theorem~5.2]{HK} and give an elementary proof of it below.
+
+For the complete signed family $(mx+r)^2$, $\gcd(m,r)=1$ and $m>0$,
+Kim~\cite[Theorem~1.1]{Kim} gives the ordinary orders for $m>1$.
+The content $g=m\gcd(2m,m+2r)$ is $m,4m,2m$ according as $m$ is odd,
+$2\bmod4$, or $0\bmod4$. Substitution recovers his table. The
+restricted order exceeds it just at $m=3$ for $m>1$. The ordinary
+order for the complete signed family is prior work.
+
+The passage to positive indices in a ternary equation follows a method
+used by Nistal~\cite[\S3]{Nistal} for three \emph{different} polygonal
+orders. We give the fixed-level coefficient argument, the local checks
+and the angular approximation in full. Our comparison of the two orders
+combines that method with the arithmetic of possible shorter lengths,
+including a congruence argument for eliminating binary sums. To treat
+larger deletions we give a separate four-variable argument. It uses
+a uniform bound for a second moment of the three-square function over
+the values $M-z^2$. The disjoint-representation approach for squares
+goes back at least to Erd\H{o}s and Nathanson~\cite[Lemma~2]{EN},
+who obtain $\gg_\eps M^{1/2-\eps}$ disjoint representations for
+$4\nmid M$. See also~\cite[Theorem~7]{EN2}. Proposition~\ref{four}
+removes the exponent loss in this comparison. For moments of the
+three-square function over a full interval compare
+Kurlberg~\cite[Proposition~5]{Kurl}.
+
+These statements concern specified families in the question of
+\EG{}. We make no claim of an accepted resolution of their general
+question or of priority for the ordinary special cases.
+
+\section{Reduction to root progressions}\label{reduce}
+
+For a fixed $j>0$, representations of length exactly $j$ require
+$n\equiv jc\pmod g$. We call such a target admissible for $j$.
+The following observation explains the appearance of $g$ in the
+orders.
+\begin{lemma}\label{propagate}
+Suppose every sufficiently large admissible target has a sum of
+exactly $j$ distinct terms avoiding any prescribed finite list
+of values, with the threshold allowed to depend on the list.
+The same is true at every fixed larger length and
+$\hp(A)\le j+g-1$.
+\end{lemma}
+\begin{proof}
+Reserve one fixed positive term outside the list and apply the result
+at length $j$ to the difference, enlarging the list by the reserved
+term. Iterate. The lengths $j,\ldots,j+g-1$ meet every residue class
+because $\gcd(g,c)=1$.
+\end{proof}
+
+When $a\not\equiv2\pmod4$, use
+\begin{equation}\label{other}
+ (m,r,K)=
+ \begin{cases}
+ (2a,2b-a,8a),&a\text{ odd},\\
+ (a,b-a/2,2a),&4\mid a.
+ \end{cases}
+ \qquad (mx+r)^2=KF(x)+r^2.
+\end{equation}
+In both cases $r$ is odd and coprime to $m$. For admissible $n$ put
+\[
+ M_j(n)=K(n-jc)/g+jr^2 .
+\]
+Then the equation for $j$ terms becomes
+$\sum_{i=1}^j z_i^2=M_j(n)$ with $z_i=mx_i+r$.
+In case~\eqref{params}, instead use
+\begin{equation}\label{Tj}
+ T_j(n)=d(n-jc)/g+j\beta^2=(dn-jB)/g,\qquad z_i=dx_i+\beta .
+\end{equation}
+The corresponding equation is $\sum_i z_i^2=T_j(n)$.
+In either case we must require $x_i\in\mathcal X$ and $f(x_i)\in A$.
+Distinct values are equivalent to distinct absolute roots. Roots
+positive and comparable to the square root of the target give positive
+indices and positive values for all large targets.
+
+Write $r_j(M)$ for the number of ordered signed representations as $j$
+integer squares, with $r_j(0)=1$ and $r_j(M)=0$ for $M<0$. The divisor
+bound gives $r_2(M)\ll_\eps(1+M)^\eps$ for $M\ge0$. The
+Landau--Ramanujan theorem gives $O(N/\sqrt{\log N})$ possible positive
+sums of two squares through $N$. An elementary sieve estimate sufficient
+here is given in Lemma~\ref{sieve}. Consequently, through $N$ only
+$O_f(N/\sqrt{\log N})$ targets have sums of two polynomial values,
+and $O_f(\sqrt N)$ have a single value. In the class $2c\bmod g$,
+lengths up to $g+1$ allow only two terms, and also one if $g=1$.
+Thus always
+\begin{equation}\label{bottom}
+ h(A)\ge g+2 .
+\end{equation}
+
+Our analytic inputs concern fixed progressions of roots. We state them
+together for orientation. A patch is a nonempty open subset of the
+relevant unit sphere, and the direction of a tuple $z$ is
+$z/\sqrt M$ when $|z|^2=M$. Throughout, the integer parameters of
+the progression are fixed, while $M$ tends to infinity.
+\begin{proposition}[Three roots]\label{tern}
+Let $m\ge1$, $\gcd(m,r)=1$ and $M\equiv3r^2\pmod m$.
+Suppose one of the following holds.
+\begin{enumerate}
+\item $m$ is odd and $M=4^j W$, with $j$ bounded and
+$W\equiv1,2,3,5,6\pmod8$.
+\item $m\equiv2\pmod4$ and $M\equiv3\pmod8$.
+\item $4\mid m$, $3\nmid m$ and $M\equiv3r^2\pmod{2m}$.
+\end{enumerate}
+For any fixed patch of the two-sphere, the number of ordered
+representations by three roots congruent to $r\bmod m$ with direction
+in that patch is $\gg_\eps M^{1/2-\eps}$. The constant may also
+depend on the bound for $j$, the progression and the patch.
+\end{proposition}
+
+\begin{proposition}[Four roots]\label{four}
+Let $m\ge1$, $\gcd(m,r)=1$ and $M\equiv4r^2\pmod m$.
+Suppose one of the following holds.
+\begin{enumerate}
+\item $m$ is odd and $4\nmid M$.
+\item $m$ is even, $M\equiv4\pmod8$ and $M\equiv4r^2\pmod{2m}$.
+\end{enumerate}
+In any fixed patch of the three-sphere there are $\gg\sqrt M$
+representations by four roots congruent to $r\bmod m$ such that all
+absolute roots in the whole collection are different. In the first
+case we can require every root to have $2$-adic valuation at most two.
+The constants can depend on the progression and the patch.
+\end{proposition}
+
+The order of magnitude in Proposition~\ref{four} is best possible since there are
+only $O(\sqrt M)$ possible absolute roots. Below we normally take
+a patch whose closure satisfies $0<x_1<\cdots<x_j$. If the number
+of deleted indices through $Y$ is $o(Y)$, the four-root conclusion
+still leaves a positive multiple of $\sqrt M$ disjoint tuples,
+for such a patch. For three roots, specifying one forbidden absolute
+root costs $O_\eps(M^\eps)$ tuples by the binary divisor bound.
+With $D(Y)=O(Y^{1-\delta})$, $0<\delta\le1$, the resulting loss
+is $O_\eps(M^{(1-\delta)/2+\eps})$. Taking $\eps<\delta/4$ in
+Proposition~\ref{tern} leaves a positive lower bound of the same
+order as in that proposition. Both observations permit avoidance
+of any fixed finite list of values. We now prove the propositions.
+
+\section{Theta series and directions}\label{theta}
+
+We use standard theorems on modular forms as specified below. In
+particular, the passage from bounded square parts to all indices is
+included to make clear where uniformity in the primes of the level
+enters. We use $q=\exp(2\pi i\tau)$, $\ee(t)=\exp(2\pi i t)$ and
+$a_G(n)=[q^n]G$.
+
+\subsection{Modularity and comparison of residue classes}
+
+Let $s=3$ or $4$, $Q(x)=|x|^2$, $L=\Z^s$. For $u\in L$, $m\ge1$
+and a homogeneous harmonic polynomial $P$ of degree $\ell$ on $\R^s$
+consider
+\[
+ \Theta_{u,P}(\tau)=\sum_{x\in mL+u} P(x)q^{Q(x)} .
+\]
+Write $\Theta_u$ for $P=1$. These are holomorphic modular forms
+of weight $s/2+\ell$ on $\Gamma_1(4m^2)$. Here is the normalization.
+In Shimura's elementary theta transformation~\cite[Proposition~2.1]{Shi},
+as stated in~\cite[\S2.3, Proposition~2.2]{KK}, take $A=m I_s$,
+$N=m$, $h=u$ and evaluate at $2m\tau$. The integrality hypotheses
+$A,NA^{-1}$ integral and $Ah\in N\Z^s$ hold. Harmonicity for a
+scalar matrix is Euclidean harmonicity. For
+$\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+\in\Gamma_1(4m^2)$ the transformed matrix has entries $a,2mb,c/(2m),d$.
+Thus the phase is $\ee(ab|u|^2)=1$, $au\equiv u\bmod m$, and the
+multiplier apart from $(c\tau+d)^{s/2+\ell}$ is $(\frac cd)^s$.
+In particular for $s=4$ the multiplier is trivial.
+For $s=3$ this is the restriction of the usual half-integral
+weight convention of~\cite[\S2.2]{KK}, with slash factor
+$(\frac cd)\varepsilon_d^{2\kappa}(c\tau+d)^{-\kappa}$ at
+weight $\kappa$ and $\varepsilon_d=1,i$ for $d\equiv1,3\bmod4$,
+respectively. This is the convention used for the lift below.
+
+Two consequences of the transformation will be useful.
+\begin{lemma}\label{cusp}
+If $\ell>0$, then $\Theta_{u,P}$ is cuspidal.
+If at each prime $p$ there is an integral $p$-adic isometry of $Q$
+carrying $u+m\Z_p^s$ to $v+m\Z_p^s$, then $\Theta_u-\Theta_v$ is
+cuspidal.
+\end{lemma}
+\begin{proof}
+At a finite cusp $a/c$ in lowest terms, $c>0$, split the sum at
+$\tau=a/c+i y$ into classes modulo $mc$. As $y\downarrow0$, Riemann
+summation gives
+\[
+ \lim_{y\downarrow0} y^{(s+\ell)/2}\Theta_{u,P}(a/c+i y)
+  =\frac{\displaystyle\sum_{\substack{w\bmod mc\\w\equiv u\bmod m}}
+            \ee(aQ(w)/c)}{(mc)^s}
+       \int_{\R^s}P(t)e^{-2\pi |t|^2}\,dt .
+\]
+The integrand is rapidly decreasing. The integral vanishes for
+positive harmonic degree by the spherical mean property. In degree
+zero the finite sums agree for locally equivalent classes, by reducing
+the isometries modulo each prime power in $mc$ and using the Chinese
+remainder theorem. For clarity, after slashing by a matrix taking
+$\infty$ to $a/c$, the constant term is detected up to a nonzero
+factor by the limit with scaling $y^{s/2+\ell}$. Indeed take the
+variable before transformation to be $-d/c+iY$ so that
+$y=1/(c^2Y)$. Absolute Gaussian bounds give at most polynomial
+growth after transformation, uniformly on bounded horizontal
+intervals, excluding negative Fourier powers. Thus the limits just
+computed imply vanishing. At infinity this is immediate in positive
+degree, and in degree zero each coset contains zero if and only if
+the other does.
+\end{proof}
+
+\subsection{All-index coefficient estimates}\label{lift}
+
+For a fixed holomorphic cusp form of integral weight $k\ge2$ on
+$\Gamma_1(N)$ we use the Ramanujan--Petersson bound
+\begin{equation}\label{deligne}
+ |a_G(n)|\ll_{G,\eps} n^{(k-1)/2+\eps}.
+\end{equation}
+This standard form of Deligne's theorem includes the primes of
+the level. More explicitly, decompose into character spaces and
+use a basis of dilates of normalized newforms. At good primes the
+two inverse roots of the Hecke polynomial in the Euler factor
+have absolute value $p^{(k-1)/2}$ by Deligne~\cite{Deligne}.
+At primes of the new level the local factor has degree at most one,
+with $|a(p)|\le p^{(k-1)/2}$ by newform theory~\cite[Theorem~3]{Li}.
+Multiplicativity and the divisor bound give~\eqref{deligne}, and
+fixed dilations preserve it.
+
+\begin{lemma}[Fixed-level lifting]\label{allindex}
+Suppose $4\mid N$ and $G$ is a fixed holomorphic cusp form on
+$\Gamma_1(N)$ of weight $\ell+3/2$, $\ell\ge0$. If $\ell=0$ assume
+orthogonality to unary theta series in each character component.
+Then for all $n\ge1$,
+\begin{equation}\label{cuspest}
+ |a_G(n)|\ll_{G,\eps}n^{\ell/2+1/2-1/28+\eps}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We follow the fixed-level argument of Nistal~\cite[\S3, (5)]{Nistal}.
+By the decomposition in~\cite[Proposition~2.4]{KK}, take a single
+even character $\chi\bmod N$ on $\Gamma_0(N)$. Set $k=2\ell+3$,
+$\lambda=\ell+1$. For any positive squarefree $t$, use the
+Shimura--Niwa theorem in~\cite[\S3, Theorem~2(i)--(iii)]{Purk}.
+The lift belongs to the \emph{fixed} space
+$S_{2\ell+2}(\Gamma_0(N/2),\chi^2)$, including for $\ell=0$ by
+the stated orthogonality. Its coefficients are
+\[
+ A_t(v)=\sum_{b\mid v}\psi_t(b)b^\ell a_G\bigl(t(v/b)^2\bigr),
+ \qquad
+ \psi_t(b)=\chi(b)\Bigl(\frac{-1}{b}\Bigr)^\lambda
+                    \Bigl(\frac{t}{b}\Bigr).
+\]
+There is no requirement that $t$ be prime to $N$.
+
+Choose $V$ such that the first $V$ Fourier coefficients determine
+a form in the lift space. Such a $V$ exists by finite dimension
+and uniqueness of the Fourier expansion. Put
+$\alpha=\ell/2+1/2-1/28$. For $v\le V$,
+Duke and Schulze-Pillot~\cite[Lemma~2]{DSP} give
+\[
+ |A_t(v)|\ll_{G,V,\eps} t^{\alpha+\eps}.
+\]
+Indeed their allowed indices are $t n_1^2 n_0^2$ with $t$ squarefree,
+$n_1$ in a fixed finite set and $(n_0,N)=1$. Take $n_0=1$ and
+$1\le n_1\le V$ throughout. This is the only use of their
+coefficient estimate. In particular we do not insert an unbounded
+power of a prime of the level into its finite set.
+
+In any fixed basis the coordinates of the lift are fixed linear
+combinations of the first $V$ coefficients. Applying~\eqref{deligne}
+to this basis gives
+\[
+ |A_t(v)|\ll_{G,\eps}t^{\alpha+\eps}v^{\ell+1/2+\eps}
+ \qquad (v\ge1).
+\]
+The divisor convolution has inverse $\mu(b)\psi_t(b)b^\ell$, since
+$\psi_t(b)b^\ell$ is completely multiplicative, including its zeros.
+Writing $n=tu^2$ gives
+\[
+ |a_G(tu^2)|\le\sum_{b\mid u}b^\ell |A_t(u/b)|
+ \ll_{G,\eps} t^{\alpha+\eps} u^{\ell+1/2+2\eps}
+ \ll_{G,\eps}(tu^2)^{\alpha+\eps}.
+\]
+Here $\ell+1/2\le2\alpha$. This also covers arbitrary square factors
+supported on the level.
+\end{proof}
+
+\subsection{A fixed patch}
+
+Let $R(M)=a_{\Theta_u}(M)$. For $s=3$, suppose
+$R(M)\gg_\eta M^{1/2-\eta}$ for every $\eta>0$. For $s=4$ suppose
+$R(M)\gg M$. We consider only the integers $M$ in the asserted
+ranges. For every fixed homogeneous harmonic polynomial of degree
+$\ell>0$ the average of $P(x/\sqrt M)$ over the representations is
+\[
+ \frac{a_{\Theta_{u,P}}(M)}{M^{\ell/2}R(M)}=o(1).
+\]
+Indeed Lemmas~\ref{cusp} and~\ref{allindex} give this in dimension
+three with $\eps+\eta<1/28$, and Lemma~\ref{cusp}
+and~\eqref{deligne} give it in dimension four with $\eps<1/2$.
+Restrictions to the sphere of polynomials are finite sums of
+spherical harmonics and are uniformly dense in the continuous
+functions by Stone--Weierstrass. Thus the averages of every fixed
+continuous function converge to its normalized spherical integral.
+A continuous function between zero and one supported inside the
+patch and with positive integral gives the desired positive fraction
+of $R(M)$. Only finitely many harmonics are required for an
+approximation to any fixed precision. We use no uniformity in
+their degrees or in shrinking patches.
+
+\section{The ternary progression}\label{ternary}
+
+We first compare a proper genus with the full sphere. This avoids
+a uniformity issue in applying a product of local densities when
+the target may be divisible by a high power of a prime of the modulus.
+
+\subsection{Local comparison}
+At an odd prime $p$, two primitive vectors of the same norm in
+$\Z_p^s$, $s=3,4$, are carried to each other by an integral isometry
+whenever the common norm is a unit. The same holds for any common norm
+in dimension three. To see the first assertion, write the vectors as
+$x,y$. At least one of $Q(x-y),Q(x+y)$ is a unit, since their sum is
+$4Q(x)$. Reflecting in the corresponding vector sends $x$ to $y$
+or $-y$, and negation is available. The reflection in $w$ is
+\[
+ R_w(v)=v-2(v\cdot w)w/Q(w).
+\]
+In dimension three, if both norms vanish modulo $p$ and so does
+$x\cdot y$, the reductions span a totally isotropic subspace. Its
+dimension is at most one by nondegeneracy. Thus the two nonzero
+reductions are proportional. In $\mathbb F_p^3$ choose $e$ with
+$x\cdot e=1$. The vector $e-Q(e)x/2$ is isotropic with nonzero
+pairing with each reduction. Lift it by Hensel's lemma to a vector
+of norm $Q(x)$, since a coordinate is a unit. Using this vector
+as an intermediate vector permits both reflections with unit
+denominators. This proves the assertions.
+
+Over $\Z_2$ two vectors of equal norm with the same positive number
+of odd coordinates are integrally isometric. First permute coordinates
+to match parities, then change signs of the second vector so that
+$w=(x-y')/2$ has odd norm. This is possible since changing one sign
+at an odd coordinate toggles that parity. Now $R_w$ is integral
+and sends $x$ to $y'$. Undo the sign changes and permutation.
+When the target is the diagonal residue class $(r,\dots,r)\bmod m$,
+any of these maps can be made proper by postcomposing with a swap
+of two coordinates, which preserves the target class.
+
+\subsection{The genus lower bound}
+
+Write $r_3^{\prim}(W)$ for the number of ordered signed triples
+with gcd one and sum of squares $W$. We use Gauss's formula
+\cite[Theorem~30.1.3]{Voight}, with $h_{\rm cl}$ the class number
+of an imaginary quadratic order. For $W>3$,
+\begin{equation}\label{gauss}
+ r_3^{\prim}(W)=
+ \begin{cases}
+  12h_{\rm cl}(-4W),&W\equiv1,2,5,6\pmod8,\\
+  24h_{\rm cl}(-W),&W\equiv3\pmod8,\\
+  0,&W\equiv0,4,7\pmod8.
+ \end{cases}
+\end{equation}
+For $W=1,2,3$ the counts are $6,12,8$. For a negative discriminant
+$\Delta$ write $\chi_\Delta=(\frac{\Delta}{\cdot})$.
+Dirichlet's class number formula is
+$h_{\rm cl}(\Delta)=w_\Delta\sqrt{|\Delta|}L(1,\chi_\Delta)/(2\pi)$,
+where $w_\Delta$ counts the units of the order. For
+$\Delta=\Delta_0 b^2$ with $\Delta_0$ fundamental, the imprimitive
+$L$-value differs by the factor
+$\prod_{p\mid b}(1-\chi_{\Delta_0}(p)/p)\gg_\eps b^{-\eps}$
+from the primitive one. Siegel's theorem gives the ineffective lower
+bound $\gg_\eps|\Delta_0|^{-\eps}$ for the latter.
+Consequently
+\begin{equation}\label{primitive}
+ r_3^{\prim}(W)\gg_\eps W^{1/2-\eps}\qquad
+ (W\equiv1,2,3,5,6\bmod8).
+\end{equation}
+For this classical deduction see also~\cite[\S5]{Sums}.
+
+Set $L=\Z^3$, $\nu=(r,r,r)$, $C=mL+\nu$. In the notation of
+Kane and Kim~\cite[\S2.1]{KK}, $Q(x)=B_L(x,x)$ for the dot product,
+the discriminant and level of $L$ are both one, and the conductor
+is $m$ by coprimality. Their Theorems~1.2, 5.6 and 6.2 give
+\begin{equation}\label{split}
+ \Theta_\nu=E+U+G,\qquad
+ E=\Theta_{\mathrm{gen}^+(C)},\qquad
+ U=\Theta_{\mathrm{spn}^+(C)}-E .
+\end{equation}
+Here $E$ is the proper genus average, $U$ is unary theta, and $G$
+is a cusp form orthogonal to unary theta. These statements use the
+group $\Gamma_0(4m^2)\cap\Gamma_1(m)$ and character $\chi_{4}$,
+trivial on odd units. In the splitting into characters of
+$\Gamma_0(4m^2)$, the orthogonality is to the unary subspaces in
+the respective components, as in~\cite[\S\S2.2, 6.1]{KK}. Thus
+Lemma~\ref{allindex} applies to $G$.
+
+Consider the indices of Proposition~\ref{tern}, writing $j=0$ and
+$W=M$ in the even-modulus cases. In each of the $r_3^{\prim}(W)$
+triples multiply the coordinates by $2^j$. At any odd $p\mid m$
+the resulting vector is primitive over $\Z_p$. There exists a vector
+of norm $M$ in $\nu+m\Z_p^3$, since fixing the last two coordinates
+at $r$ leaves the first square congruent to $r^2\bmod p^{v_p(m)}$
+with derivative $2r$ a unit. The local comparison above gives a
+proper integral isometry into that class. At two, if $m$ is even,
+$M\equiv3\pmod8$ implies that all three coordinates are odd. If
+$s_0=v_2(m)\ge2$, the congruence $M\equiv3r^2\bmod 2m$ ensures
+existence in the specified class, since
+\begin{equation}\label{hensel2}
+ u\longmapsto\frac{(r+2^{s_0}u)^2-r^2}{2^{s_0+1}}
+       =ru+2^{s_0-1}u^2
+\end{equation}
+is bijective on $\Z_2$ by its bijective reduction and odd derivative.
+For $s_0=1$ the class already consists of all odd triples. The
+$2$-adic comparison therefore applies. Away from the modulus the
+cosets coincide locally.
+
+It follows that each scaled triple $z$ belongs to a coset
+$mL+z$ in the proper genus of $C$. Here the local isometries
+just constructed, with identity elsewhere, give the defining
+adelic rotation. At least one of the at most $m^3$ residue classes
+contains $\ge r_3^{\prim}(W)/m^3$ of these triples. The proper
+genus theta series is a finite weighted average over proper
+classes with strictly positive, fixed weights proportional to
+inverse automorphism orders~\cite[\S2.4]{KK}. Hence
+\begin{equation}\label{genbound}
+ a_E(M)\gg_{m,r}r_3^{\prim}(W)\gg_\eps M^{1/2-\eps}.
+\end{equation}
+In the last inequality we used the bound on $j$. No restriction
+on $v_3(M)$ was used.
+
+\subsection{The unary contribution}
+
+Let $t$ be the positive squarefree part of $M$. By
+\cite[Theorem~5.6]{KK}, $a_U(M)\ne0$ requires the spinor norms
+of the proper stabilizer of $C$ at every prime $p$ to lie in the
+local norm group from $\Q(\sqrt{-t})$. We use the usual norm
+modulo squares, so the spinor norm of a product of two reflections
+is the product of their reflecting norms modulo squares.
+
+At odd $p\nmid m$ the stabilizer contains rotations of every unit
+spinor norm. Indeed each nonzero residue is the sum of two squares
+modulo $p$, by intersecting the set of squares with a translate
+of its negative. Lifting gives a vector of any prescribed unit
+norm. Compose its integral reflection with a coordinate reflection.
+If $p\mid t$, the quadratic extension is ramified and the unit
+norms reduce to squares modulo $p$, which is impossible here.
+At odd $p\mid m$ the target congruence already excludes $p\mid t$
+unless $p=3$. Thus only $t=1,2,3,6$ need be considered.
+
+For $m$ odd, the full lattice at two admits integral reflections
+in $(1,0,0)$, $(1,1,0)$, $(1,1,1)$ and $(1,2,0)$, by the
+reflection formula. Composing with the first gives rotations
+of spinor norms $2,3,5$, generating the full group of square
+classes of $\Q_2^\times$. Each of $-1,-2,-3,-6$ is a nonsquare
+in $\Q_2$. The local norm subgroup for a quadratic field extension
+has index two, a contradiction.
+
+For even $m$ we have $M\equiv3\pmod8$, so only $t=3$ remains.
+When $4\mid m$ this has already been excluded at the prime three
+by $3\nmid m$. When $m\equiv2\pmod4$, the rotation of norm two
+above preserves the class of all odd triples. Indeed the reflection
+in $(1,1,0)$ interchanges and negates the first two coordinates.
+The extension $\Q_2(\sqrt{-3})$ is unramified, as witnessed by
+$X^2+X+1$, so norms have even valuation. This excludes $t=3$
+even if $3\mid m$.
+
+We have proved $a_U(M)=0$ throughout. Combining~\eqref{split},
+\eqref{genbound} and~\eqref{cuspest} with $\ell=0$ and sufficiently
+small $\eps$ gives $a_{\Theta_\nu}(M)\gg_\eps M^{1/2-\eps}$.
+The fixed-patch argument of Section~\ref{theta} finishes
+Proposition~\ref{tern}.
+
+\begin{remark}
+Compare Kim~\cite[Theorems~3.3--3.4]{Kim} and Banerjee, Kane
+and Kim~\cite[Theorem~4.3]{BKK}. We spell out two distinctions
+when using the preprint statements. In~\cite[Theorem~3.4, v2]{Kim},
+the congruence modulo $m$ alone cannot suffice as printed.
+For $m=2$, $r=1$, the class $5\bmod8$ meets it but is impossible
+for three odd squares. Further, if $3\parallel m$, the allowed
+targets can have arbitrarily large $3$-adic valuation. Indeed
+one can impose divisibility by any power of three and the remaining
+congruences by the Chinese remainder theorem. The proper genus
+comparison and fixed-level lifting above cover this case, which
+also occurs in the odd polygonal problem of~\cite{BKK}. We
+do not assume that divisibility of the target at the level is bounded.
+\end{remark}
+
+\section{Four roots and the cost of deleting one coordinate}\label{fourproof}
+
+Put $\rs(M)=\sum_{b\mid M}1/b$. We will first obtain
+$\gg M\rs(M)$ representations, then show that they cannot concentrate
+on $o(\sqrt M)$ coordinates. The arithmetic factor in the second
+step must match the one in the first.
+
+\subsection{Counting in a patch}
+
+Suppose first that $m$ is odd and $4\nmid M$. At odd primes of
+$m$, $M$ is a unit. The class $(r,r,r,r)\bmod m$ has a local
+solution by the unit derivative argument. At two we impose the
+following additional residues modulo eight, in the order shown.
+\begin{center}
+\begin{tabular}{@{}c*{6}{c}@{}}
+\toprule
+$M\bmod8$ &1&2&3&5&6&7\\
+\midrule
+residues &$(1,2,2,4)$&$(1,1,2,2)$&$(1,1,1,4)$&
+$(1,2,2,2)$&$(1,1,2,4)$&$(1,1,1,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In this table the first odd residue is provisional and depends
+on $M\bmod16$. Fix the last three coordinates as shown. The first
+square must be $1\bmod8$, so it has a root in $\Z_2$ with residue
+$1$ or $3\bmod8$ after a possible sign change. Use that residue
+in the first column of the tuple in place of $1$. Thus the resulting
+class modulo $8m$ is locally soluble and every coordinate has
+$2$-adic valuation at most two.
+
+Every representation of $M$ by four squares has the same number
+of odd coordinates, since the number of odd squares is $M\bmod4$
+and lies between one and three. By the local comparisons of
+Section~\ref{ternary}, the residue class modulo $8m$ of every such
+representation is locally isometric to the chosen class. Jacobi's
+four-square formula~\cite{Ewell} gives
+\[
+ r_4(M)=8\sum_{\substack{b\mid M\\4\nmid b}} b=8M\rs(M)
+ \qquad(4\nmid M).
+\]
+At least one class has $\ge r_4(M)/(8m)^4$ representations.
+By Lemma~\ref{cusp} its theta series differs from that of the
+chosen class by a weight-two cusp form. By~\eqref{deligne} the
+coefficient difference is $O_{\eps,m}(M^{1/2+\eps})$. Uniformity
+follows since there are only finitely many pairs of classes.
+This proves the asserted lower bound.
+
+For even $m$ use the original class modulo $m$. Now $M=4W$ with
+$W$ odd. The number of all-odd representations is
+$r_4(4W)-r_4(W)=16W\rs(W)\gg M\rs(M)$, since all remaining
+tuples are even. At two the specified class of odd roots has a
+solution by~\eqref{hensel2} if $4\mid m$, and otherwise by
+$M\equiv4\pmod8$ (take three roots equal to one). At the odd
+primes of $m$ the norm is again a unit. All residue classes of
+the all-odd tuples are therefore locally isometric to the specified
+one. The same cusp comparison applies. In both cases the angular
+argument of Section~\ref{theta} gives $\gg M\rs(M)$ tuples in any
+fixed patch, uniformly over the finitely many residue choices.
+
+\subsection{Short character sums for most discriminants}
+
+Here and below constants may depend on fixed exponents. We include
+a short proof by the classical large sieve so that the exceptional
+set of discriminants can be used along a quadratic sequence.
+
+\begin{lemma}\label{short}
+Let $X$ be large. Apart from $O_\eta(X^\eta)$ negative fundamental
+discriminants $\Delta_0$ with $|\Delta_0|\le4X$, for every
+$\Delta=\Delta_0 b^2$ with $|\Delta|\le4X$ one has
+\begin{equation}\label{shortsum}
+ L(1,\chi_\Delta)
+  =\sum_{j\le X^{1/16}}\frac{\chi_\Delta(j)}j+O(1).
+\end{equation}
+This holds for every fixed $\eta>0$. The error in~\eqref{shortsum}
+is absolute.
+\end{lemma}
+\begin{proof}
+For these fundamental discriminants the primitive character large
+sieve, in the weak form needed here, says
+\begin{equation}\label{ls}
+ \sum_{\Delta_0}\left|\sum_{j\le H}a_j\chi_{\Delta_0}(j)\right|^2
+  \ll (X^2+H)\sum_{j\le H}|a_j|^2.
+\end{equation}
+Indeed, for $S(t)=\sum_{j\le H}a_j\ee(jt)$ and $q=|\Delta_0|$,
+the primitive Gauss sum identity and Cauchy--Schwarz bound the
+summand by $\sum_{u\bmod q}^* |S(u/q)|^2$, over reduced fractions.
+There is just one negative fundamental discriminant per such $q$.
+The fractions are separated on the circle by at least $(4X)^{-2}$.
+On disjoint intervals of this length centered at the fractions, the
+value of $|S|^2$ at the center is bounded by its average plus the
+integral of $2|S S'|$. Sum and apply Parseval, using
+$\|S'\|_2\le2\pi H\|S\|_2$, to obtain~\eqref{ls}.
+
+For any interval $I\subset (U,2U]$ with $X^{1/32}\le U\le X^2$,
+raise $\sum_{j\in I}\chi_{\Delta_0}(j)/j$ to the $64$th power.
+The resulting coefficients are supported in
+$(U^{64},(2U)^{64}]$, have bounded sum of absolute values, and
+are $O_\eps(U^{-64+\eps})$ individually by the fixed-order divisor
+bound. Hence~\eqref{ls} gives
+\[
+ \sum_{\Delta_0}\left|\sum_{j\in I}
+            \frac{\chi_{\Delta_0}(j)}j\right|^{128}\ll_\eps X^\eps,
+\]
+after adjusting $\eps$, since $U^{64}\ge X^2$.
+Partition $(X^{1/32},X^2]$ into $O((\log X)^5)$ intervals with
+endpoint ratio at most $1+(\log X)^{-4}$ by taking that ratio
+until the last interval. Except for $O_\eta(X^\eta)$ discriminants,
+all these sums have size at most $(\log X)^{-8}$ by the preceding
+moment estimate. A partial interval contributes
+$O((\log X)^{-4}+X^{-1/32})$ by absolute values. Beyond $X^2$,
+periodicity and partial summation give $O(X^{-1})$. Thus all
+tails starting at a real cutoff $Z\ge X^{1/32}$ are
+$O((\log X)^{-3})$ for these characters.
+
+To pass to $\Delta$, use
+$\chi_\Delta(j)=\chi_{\Delta_0}(j)\sum_{e\mid (j,b)}\mu(e)$.
+For $e\le X^{1/32}$, the primitive tail has cutoff $X^{1/16}/e$
+and is multiplied by a factor of size at most $1/e$. Summing these
+costs $O((\log X)^{-2})$. For larger $e\mid b$ use the trivial
+$O(\log X)$ bound for any primitive tail, by periodicity. The cost is
+$O(\tau(b)X^{-1/32}\log X)=o(1)$, where $\tau$ is the divisor function.
+This proves~\eqref{shortsum}.
+\end{proof}
+
+\subsection{A second moment on a quadratic sequence}
+
+\begin{lemma}\label{second}
+Uniformly for positive integers $M$,
+\begin{equation}\label{r3moment}
+ \sum_{|z|\le\sqrt M} r_3(M-z^2)^2\ll M^{3/2}\rs(M)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The terms with $M=z^2$ are harmless. Write $n=M-z^2>0$. Using
+$r_3(n)=\sum_{u^2\mid n}r_3^{\prim}(n/u^2)$,
+\eqref{gauss} and the class number formula gives
+\begin{equation}\label{r3upper}
+ r_3(n)\ll \sqrt n\, L(1,\chi_{-4n})\, H(n),
+ \qquad H(n)=\prod_{p^2\mid n}(1+4/p).
+\end{equation}
+Indeed changing a discriminant from $-w$ to $-4w$ costs a bounded
+factor at two. Passing from $\chi_{-4n}$ to $\chi_{-4n/u^2}$
+increases the $L$-value by at most
+$\prod_{p\mid u}(1-1/p)^{-1}$. On summing with weight $1/u$ the
+local factor is at most $1+p/(p-1)^2\le1+4/p$.
+
+We bound the fourth moments of both factors in~\eqref{r3upper}.
+First,
+\begin{equation}\label{H4}
+ \sum_{|z|<\sqrt M} H(M-z^2)^4\ll\sqrt M .
+\end{equation}
+On expanding the product the coefficient of $\mathbf1_{e^2\mid n}$
+for squarefree $e$ is at most $C^{\omega(e)}/e$, where $\omega(e)$
+counts different prime divisors and $C$ is absolute. For $e>M^{1/4}$
+the sum for each $n$ is $O_\eps(M^{-1/4+\eps})$ by the divisor
+bound for $\sum_{e\mid n} C^{\omega(e)}$. For smaller $e$ there
+are at most $e$ roots of $z^2\equiv M\bmod e^2$, since modulo
+$p^2$ there are at most $p$, including at two. This yields
+$O(\sqrt M/e)$ choices of $z$ for each such $e$. The convergence
+of $\sum C^{\omega(e)}/e^2$ gives~\eqref{H4}.
+
+Next,
+\begin{equation}\label{L4}
+ \sum_{|z|<\sqrt M} L(1,\chi_{-4(M-z^2)})^4
+            \ll\sqrt M\,\rs(M)^4.
+\end{equation}
+Apply Lemma~\ref{short} with $X=M$ and $\eta=1/10$.
+Each exceptional $\Delta_0$ can occur for $O_\eps(M^\eps)$ integers
+$z$, uniformly in $\Delta_0$. Indeed
+$4z^2+|\Delta_0|b^2=4M$, so $2z+b\sqrt{\Delta_0}$ is an algebraic
+integer in the imaginary quadratic field of discriminant $\Delta_0$
+with norm $4M$. There are at most $\tau(4M)$ integral ideals of this
+norm by prime ideal factorization, and at most six generators per
+principal ideal. These exceptions contribute $o(\sqrt M)$ by
+the trivial bound $L(1,\chi_\Delta)\ll\log(2M)$.
+
+For the other terms it suffices to bound the fourth moment of
+\[
+ P(z)=\sum_{\substack{j\le M^{1/16}\\j\ {\rm odd}}}
+                \frac1j\Bigl(\frac{z^2-M}{j}\Bigr)
+\]
+over the whole interval. Expand $P^4$. For each product
+$e=j_1j_2j_3j_4$ replace the character by its mean over $z\bmod e$,
+with error $O(e)$ in the sum over $z$. After the factor $1/e$
+the total error is $O(M^{1/4})$. The mean is multiplicative in
+$e$. For $p\nmid M$, $p$ odd, its value at an odd exponent of $p$
+is $-1/p$. Indeed $y^2=z^2-M$ has $p-1$ solutions modulo $p$
+by factoring $z^2-y^2$. At positive even exponents, or at $p\mid M$,
+the mean has absolute value at most one. Taking absolute values
+\emph{after} averaging and removing the four upper cutoffs, the
+sum of the weighted means is at most
+\[
+ \prod_{p\nmid 2M}(1+O(p^{-2}))
+       \prod_{\substack{p\mid M\\p>2}}(1-1/p)^{-4}
+       \ll\rs(M)^4.
+\]
+The first product uses the four choices at exponent one and the
+convergent higher terms with coefficients $\binom{j+3}{3}$ at
+exponent $j$. For the last bound use
+$(1-1/p)^{-1}=(1+1/p)(1-1/p^2)^{-1}$.
+This proves~\eqref{L4}. Cauchy--Schwarz in~\eqref{r3upper} with
+\eqref{H4} and~\eqref{L4} proves~\eqref{r3moment}.
+\end{proof}
+
+\begin{proof}[Conclusion of Proposition~\ref{four}]
+Shrink the patch if necessary so that its closure has no coordinate
+equal to zero and no two coordinates equal in absolute value.
+Choose a maximal collection of tuples in it with mutually disjoint
+sets of absolute roots. The union $S$ of these sets meets every tuple.
+For each fixed absolute root $z$ at most $8r_3(M-z^2)$ tuples use it,
+by choosing position and sign. The count at the start of this section
+and Lemma~\ref{second} give
+\[
+ M\rs(M)\ll \sum_{z\in S}r_3(M-z^2)
+       \ll |S|^{1/2}M^{3/4}\rs(M).
+\]
+Thus $|S|\gg\sqrt M$. Dividing by four proves the proposition.
+\end{proof}
+
+\section{Odd \texorpdfstring{$a$}{a} and multiples of four}\label{othersec}
+
+We return to~\eqref{other}. When $a$ is odd, $m=2a$ and
+$M_3\equiv3\pmod8$. When $4\mid a$ and $3\nmid a$, we have
+$m=a$ and $M_3\equiv3r^2\pmod{2m}$. For a power saving in $D$,
+Proposition~\ref{tern} and the observation after
+Proposition~\ref{four} give three distinct terms at all sufficiently
+large admissible targets, with finite lists avoided. Lemma~\ref{propagate}
+and~\eqref{bottom} give the first row. In every case of~\eqref{other},
+$M_4\equiv4\pmod8$ and $M_4\equiv4r^2\pmod{2m}$.
+Proposition~\ref{four} therefore gives $\hp(A)\le g+3$ under
+$D(Y)=o(Y)$, including when $12\mid a$.
+
+\subsection{The prime obstruction for \texorpdfstring{$12\mid a$}{multiples of twelve}}
+
+Suppose now $12\mid a$. We give the obstruction of
+Haensch and Kane~\cite[Theorem~5.2]{HK} in the residue classes
+needed here. Reducing the classes below modulo twelve and changing all
+signs when necessary gives precisely their two cases. Compare also
+Kim~\cite[Theorem~3.5]{Kim}. The following proof uses a binary
+norm factorization, motivated by the different form in
+\cite[\S1]{Nistal}.
+
+Take $\sigma\in\{1,-1\}$ with $\sigma r\equiv1\bmod3$ and choose a
+large prime $l$ with
+\begin{equation}\label{prime}
+ l\equiv \sigma r\pmod{a_{\rm odd}},\qquad
+ l\equiv-\sigma r\pmod{2^{v_2(2a)}},\qquad
+ a_{\rm odd}=a/2^{v_2(a)} .
+\end{equation}
+These are reduced classes. Then $K=2a$ divides $l^2-r^2$, so
+\begin{equation}\label{targetprime}
+ n=3c+g\,\frac{3(l^2-r^2)}K
+\end{equation}
+is admissible for three terms. Suppose there are integers
+$X,Y,Z\equiv r\bmod a$ with $X^2+Y^2+Z^2=3l^2$.
+Put $R=(X+Y+Z)/3$. In fact $R\equiv r\bmod a$. Writing the roots
+as $r+ax_i$ and subtracting $3r^2$, we find
+$2r\sum_i x_i+a\sum_i x_i^2\equiv0\bmod3$, since
+$l^2\equiv r^2\bmod a$. Hence $3\mid\sum_i x_i$.
+
+Cauchy--Schwarz gives $|R|\le l$. Equality would require the three
+roots to be all $l$ or all $-l$, contradicted by the opposite signs
+at three and four in~\eqref{prime}. Thus
+\[
+ P=(l+\sigma R)/2,\qquad Q=(l-\sigma R)/2
+\]
+are positive coprime integers since their sum is prime. Put
+$u=(X-Y)/6$ and $v=(X-Z)/6$, both integral. Expansion gives
+\[
+ PQ=2(u^2-uv+v^2).
+\]
+Every prime $p\equiv2\bmod3$ occurs to even order in the binary
+norm. Indeed a zero modulo $p$ forces $u,v\equiv0\bmod p$,
+by absence of nontrivial cube roots of unity, including when $p=2$.
+But $P$ is even and $P\equiv1\bmod3$. Coprimality forces the
+exponent of two in $P$ to be odd and every other exponent at
+primes $2\bmod3$ to be even. Thus $P\equiv2\bmod3$, impossible.
+
+\subsection{Shorter lengths at the same target}
+
+In the class $3c\bmod g$ the only positive lengths through $g+2$
+are three and possibly shorter lengths differing from it by multiples
+of $g$. If $g\ge3$ there are none shorter. For $g=2$ we must also
+exclude $M_1=3l^2+Kc-2r^2$ being a square. The constant $Kc-2r^2$
+is nonzero since $8\mid K$ and $r$ is odd.
+
+For $g=1$ put $J=Kc-r^2\equiv7\bmod8$. We have
+\[
+ M_2=3l^2+J,\qquad M_1=3l^2+2J .
+\]
+Choose an odd prime $p\nmid6aJ$ with $p\equiv3\bmod4$ and
+$(\frac{-3J}p)=1$. To justify the choice, the quadratic character
+of $-3J$ is trivial or independent of that of $-1$ on a common
+modulus. Equality of the two would imply that $3J$ is a rational
+square, impossible since $3J\equiv5\bmod8$. Thus quadratic
+reciprocity and Dirichlet's theorem give such primes. Impose a
+nonzero residue of $l$ at a root of $3l^2+J\bmod p$ and lift it
+modulo $p^2$ so that $p\parallel3l^2+J$. This precludes two squares.
+
+In either case requiring exclusion of $M_1=3l^2+C_1$, take a new
+prime $q\ge7$ away from $6a C_1$. There is a nonzero residue of $l$
+making $3l^2+C_1$ a nonsquare modulo $q$. Indeed the sum of its
+quadratic characters over all $l$ is $-(\frac3q)$ by the difference
+of squares count used in Lemma~\ref{second}, and at most two
+terms are zero. Combine all reduced congruences with~\eqref{prime}
+and apply Dirichlet's theorem. The infinitely many targets
+\eqref{targetprime} prove $h(A)\ge g+3$, giving the second row.
+
+\section{Odd \texorpdfstring{$d$}{d} and the one-element test}\label{odd}
+
+Throughout the rest of the classification use~\eqref{params}
+and~\eqref{Tj}. For any fixed bound on $v_2(T_4)$ and $D(Y)=o(Y)$,
+every sufficiently large admissible target in this range has four
+distinct terms, avoiding fixed finite lists. Indeed write
+\[
+ T_4=4^k W,\qquad 4\nmid W,\qquad
+ \gamma\equiv2^{-k}\beta\pmod d .
+\]
+Then $W\equiv4\gamma^2\bmod d$. Apply Proposition~\ref{four}
+at $W$ in the positive ordered patch with roots $\gamma\bmod d$.
+Multiplication by $2^k$ gives the required roots, and since $k$
+is bounded, the number of deleted indices in range is $o(\sqrt W)$.
+
+Five distinct terms always suffice in their own class under
+$D(Y)=o(Y)$. Choose two fixed available positive terms outside the
+forbidden list whose roots have opposite parity. Such terms exist
+since $d$ is odd. Subtract the term of root $z$ with parity opposite
+to $T_5$. The remaining target satisfies $T_4(n-f(x))=T_5(n)-z^2$,
+which is odd. Apply the previous paragraph, avoiding the selected
+term as well. This gives
+\begin{equation}\label{five}
+ \hp(A)\le g+4
+\end{equation}
+by Lemma~\ref{propagate}. The proof uses only nonnegative indices,
+so this upper bound persists with arbitrary additions.
+
+For $A\subseteq A_f$, targets in the class $3c\bmod g$ with
+$T_3\equiv7\bmod8$ occupy a full progression of positive density,
+since $d$ is odd. Three squares cannot have this residue. Shorter
+lengths cover a zero-density set by Section~\ref{reduce}. Thus
+\begin{equation}\label{lowerfour}
+ h(A)\ge g+3 .
+\end{equation}
+When $g=1$ and arbitrary additions are allowed, suppose there are
+$L=o(\sqrt{\log N})$ members outside $f(\Z)$ up to $N$. Put $L'=L+1$
+to include padding by zero. Triples involving at least one of these
+entries cover at most
+\[
+ O_f\left(L'N/\sqrt{\log N}+(L')^2\sqrt N+(L')^3\right)=o(N)
+\]
+targets through $N$, by fixing those entries and using the binary
+and single counts. This proves the final lower bound of
+Theorem~\ref{one}.
+
+\subsection{Proof of Theorem~\ref{one}}
+
+Here $g=1$. Suppose $e\in A\cup\{0\}$ satisfies $y=de-B\notin\Sq$.
+Thus $y\ne0$. At any target with $v_2(T_4)>v_2(y)+2$,
+\[
+ T_3(n-e)=T_4(n)-y
+\]
+has the valuation of $-y$ and the same odd part modulo eight.
+After removal of the largest power of four, the residue is one
+of $1,2,3,5,6$ modulo eight. Indeed, odd valuation gives $2$
+or $6$, and at even valuation the excluded residue $7$ would
+give $y\in\Sq$. Also $T_3(n-e)\equiv3\beta^2\bmod d$.
+Proposition~\ref{tern} with $m=d$ and the power saving in $D$
+give three distinct positive values avoiding $e$. Adjoin $e$
+if positive. All remaining large targets have bounded $v_2(T_4)$
+and are handled by four roots as above.
+
+Conversely, suppose $de-B\in\Sq$ for every $e\in A\cup\{0\}$.
+Pad a representation of length at most four by zeros and write
+\[
+ y_i=de_i-B\in\Sq,\qquad \sum_{i=1}^4 y_i=T_4(n).
+\]
+If $8\mid\sum y_i$, then $4\mid y_i$ for each $i$. Indeed the only
+possible residues are $0,1,4$ modulo eight. A sum divisible by
+eight has zero or four residues equal to $1$ by reduction modulo
+four, and four give $4\bmod8$. Division by four preserves membership
+in $\Sq$.
+
+When $d>1$, choose $1\le s<d$ representing $4\beta^2\bmod d$ and
+take arbitrarily large $k$ with $2^k\equiv1\bmod d$.
+Then $T_4(n)=s4^k$ defines a positive integer $n$ for large $k$.
+Descent gives $4^{k-1}\mid y_i$ for every $i$. The quotients are
+nonnegative for large $k$, since $y_i\ge-B$. They are all
+$s\bmod d$, as $y_i\equiv\beta^2\bmod d$ and
+$4^{1-k}\equiv4\bmod d$. They sum to $4s$, so each is $s$.
+This forces four equal positive terms. When $d=1$, take $s=2$.
+The nonnegative quotients in $\Sq$ now sum to eight, hence are a
+permutation of $(4,4,0,0)$ since only $0,1,4$ are available
+through eight. Again the representation repeats a positive term.
+This proves~\eqref{test}. Together with~\eqref{five} it completes
+Theorem~\ref{one}. If $A\subseteq A_f$ and~\eqref{T} holds,
+$e=0$ passes the test and~\eqref{lowerfour} gives the third row
+under a power saving.
+
+\section{Four-root obstructions and shorter sums}\label{obstruct}
+
+Assume $A\subseteq A_f$ and~\eqref{T} fails. We must decide
+whether lengths through $g+3$ suffice. All residue classes except
+$4c\bmod g$ are covered at large targets by lengths $5,\ldots,g+3$
+when $D(Y)=o(Y)$, with this list empty if $g=1$.
+In the class $4c\bmod g$ only four terms and shorter lengths
+$4-jg>0$ are available. For these lengths
+\begin{equation}\label{shorter}
+ T_{4-jg}=T_4+jB .
+\end{equation}
+All lower bounds in this section apply even without assumptions on
+the size of $D$.
+
+\subsection{Excluding shorter lengths}
+
+When $g=1$, failure of~\eqref{T} means $-B\in\Sq$. If $B\ne0$
+and $v_2(T_4)$ is sufficiently large, $T_3=T_4+B$ has even valuation
+and odd part $7\bmod8$. This is impossible for three squares,
+since divisibility by four forces three even roots and the final
+residue seven is impossible. The odd part of $T_2=T_4+2B$ is
+$7\bmod8$, impossible for two squares since their odd part must be
+$1\bmod4$. Finally $T_1=T_4+3B$ has odd part $5\bmod8$ and is
+not a square. If $B=0$ and $g=1$, coprimality forces $d=1$ and
+shorter sums can be padded with zero roots.
+
+For $g\ge4$ there is no shorter length. For $g=2$ the only one is
+two, with target $T_4+B$, where $B=dc-2\beta^2$ is odd. For
+$g=3$ the only one is one, with target $T_4+B$. The following
+allow us to treat the two cases along geometric sequences. For a
+nonzero integer $s$ put $\odd(s)=s/2^{v_2(s)}$.
+
+\begin{lemma}[Reversing the exponent]\label{reverse}
+Let $s>0$ and $B\ne0$ be integers. In any arithmetic progression
+$k\equiv k_0\bmod L$, $L>0$, there is a subprogression on which
+$s4^k+B$ is never a sum of two squares for positive $k$, provided
+\[
+ \odd(s)\equiv
+ \begin{cases}
+ 3\bmod4,&B>0,\\
+ 1\bmod4,&B<0.
+ \end{cases}
+\]
+For every $s>0$, without this sign requirement, at least one of
+any two consecutive sufficiently large exponents of the progression
+makes $s4^k+B$ a nonsquare.
+\end{lemma}
+\begin{proof}
+Choose $j>0$ sufficiently large with $j\equiv-k_0\bmod L$.
+Then $s+B4^j$ has the sign of $B$ and the odd part of its absolute
+value is $3\bmod4$. Some prime $p\equiv3\bmod4$ therefore has
+odd valuation $e$ in this integer. Impose
+\[
+ k\equiv-j\pmod{\operatorname{lcm}(L,\ord_{p^{e+1}}(4))}.
+\]
+It follows that $s4^k+B\equiv4^k(s+B4^j)\bmod p^{e+1}$, so the
+same odd valuation excludes a sum of two squares. For the other
+assertion, positive square roots $u,v$ at exponents $k,k+L$
+would give
+\[
+ (v-2^L u)(v+2^L u)=B(1-4^L)\ne0.
+\]
+The second factor tends to infinity, precluding these pairs.
+\end{proof}
+
+If $g=3$ and $B=0$, then $dc=3\beta^2$ and $\gcd(d,\beta)=1$
+give $d\mid3$. The choice $d=1$ would give $3\mid c$, so $d=3$.
+We will use $s=7$ there, making $s4^k$ a nonsquare.
+
+\subsection{Normalization}
+
+Choose large $k$ on a progression for which
+$t_0\equiv2^{1-k}\beta\bmod d$ is fixed, using period one when
+$d=1$. Take an integer $s>0$ with $s\equiv t_0^2\bmod d$.
+The target $T_4=s4^k$ corresponds to the admissible integer
+\begin{equation}\label{tower}
+ n=4c+g\,\frac{s4^k-4\beta^2}{d}.
+\end{equation}
+Indeed $4^k t_0^2\equiv4\beta^2\bmod d$.
+The descent used for~\eqref{test} implies that all four roots
+are divisible by $2^{k-1}$. On division the resulting roots
+$u_i$ satisfy
+\begin{equation}\label{normalized}
+ u_i\equiv t_0\pmod d,\qquad \sum_{i=1}^4 u_i^2=4s .
+\end{equation}
+For nonnegative indices the original roots are at least $\beta$,
+so the $u_i$ are nonnegative for sufficiently large $k$. They are
+positive if $d>1$. For signed indices we shall use the absolute
+roots. Repeated nonzero absolute roots in~\eqref{normalized}
+force repeated positive values for large $k$.
+
+\subsection{Nonnegative indices and \texorpdfstring{$d>1$}{d greater than one}}
+
+Choose $t\in[1,d-1]$ representing $t_0$ with $t>d/2$. This
+is possible by varying the progression of $k$, since the doubling
+orbit of a nonzero residue cannot stay in the lower half forever.
+Four positive normalized roots cost at least $4t^2$ in squared
+sum, and the smallest increase costs $d(d+2t)$. Thus ordinary
+representation fails if
+\begin{equation}\label{posseed}
+ 0<s<t^2+\frac{d(d+2t)}4,\qquad s\ne t^2,\qquad s\equiv t^2\pmod d .
+\end{equation}
+For $d\ge9$ take $s=t^2+jd$, $1\le j\le4$. All these choices
+satisfy~\eqref{posseed} since $d+2t>16$, and they include both
+odd residues modulo four. For smaller $d$ the following table gives
+choices by odd part modulo four.
+\begin{center}
+\begin{tabular}{@{}rrrr@{\qquad}rrrr@{}}
+\toprule
+$d$&$t$&$1$&$3$&$d$&$t$&$1$&$3$\\
+\midrule
+3&2&1&7&7&4&37&23\\
+5&3&4&19&7&5&53&39\\
+5&4&21&31&7&6&57&43\\
+\bottomrule
+\end{tabular}
+\end{center}
+Select the required odd part for $g=2$ and apply
+Lemma~\ref{reverse}. For $g=3$ and $B=0$ choose $d=3,t=2,s=7$
+as above. In all other cases the preceding shorter-length arguments
+apply. Hence ordinary sums of length at most $g+3$ fail for at
+least a positive proportion of the exponents on the chosen
+progression.
+
+\subsection{Signed indices and \texorpdfstring{$d\ge5$}{d at least five}}
+
+Let $1\le t\le(d-1)/2$ represent $\pm t_0\bmod d$. We may take
+any such $t$ in the orbit of $\beta$ under multiplication by
+$\pm2$ modulo $d$, fixing a progression of $k$ once $t$ is chosen.
+The least possible absolute normalized root is $t$ and the next
+is $d-t$. Thus the following suffices for an ordinary obstruction.
+\begin{equation}\label{signedseed}
+ 0<s<t^2+\frac{d(d-2t)}4,\qquad s\ne t^2,\qquad s\equiv t^2\pmod d .
+\end{equation}
+For $d\ge43$ the length of the displayed interval divided by $d$
+equals
+\[
+ (t-d/4)^2/d+3d/16>8 .
+\]
+There are at least eight consecutive choices in the progression
+$s\equiv t^2\bmod d$ before excluding $t^2$. Both odd residues
+modulo four therefore remain.
+
+For $7\le d<43$, the table gives one representative $b_0$ per
+orbit of units under $\pm2$. Entries are $(s,t)$, grouped by the
+odd part of $s$ modulo four. They can be checked by successive
+doubling and substitution. For completeness, one verifies the
+orbit list by crossing out $\pm2^j b_0\bmod d$ until the orbit
+repeats and checking that all units have been crossed out.
+\begin{center}
+\small
+\begin{tabular}{@{}rrcc@{\qquad}rrcc@{}}
+\toprule
+$d$&$b_0$&$1$&$3$&$d$&$b_0$&$1$&$3$\\
+\midrule
+7&1&$(2,3)$&$(11,2)$&29&1&$(5,11)$&$(6,8)$\\
+9&1&$(10,1)$&$(7,4)$&31&1&$(2,8)$&$(35,2)$\\
+11&1&$(5,4)$&$(3,5)$&31&3&$(5,6)$&$(51,12)$\\
+13&1&$(10,6)$&$(3,4)$&31&5&$(45,13)$&$(7,10)$\\
+15&1&$(1,4)$&$(19,2)$&33&1&$(25,16)$&$(31,8)$\\
+17&1&$(13,8)$&$(30,8)$&33&5&$(1,10)$&$(31,14)$\\
+17&3&$(2,6)$&$(15,7)$&35&1&$(1,6)$&$(11,9)$\\
+19&1&$(5,9)$&$(6,5)$&37&1&$(10,11)$&$(3,15)$\\
+21&1&$(1,8)$&$(22,1)$&39&1&$(1,14)$&$(22,10)$\\
+23&1&$(2,5)$&$(3,7)$&41&1&$(10,16)$&$(23,8)$\\
+25&1&$(21,11)$&$(6,9)$&41&3&$(2,17)$&$(39,11)$\\
+27&1&$(10,8)$&$(7,13)$&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries satisfy~\eqref{signedseed} except $(11,2)$ at $d=7$.
+In that case the only possible squares through $44$ are $4$ and
+$25$, and four of them cannot sum to $44$.
+This settles these moduli by the shorter-length arguments.
+
+It remains to treat $d=5$. The parity of $k$ can be chosen to
+give $t=1$, since the two classes up to sign are exchanged by
+doubling. Use $s=6,11,46$. The only possible normalized squares
+through $184$ are $1,16,36,81,121$. No four of them sum to
+$24,44,184$. For a direct check, the sums of two are
+\[
+ 2,17,32,37,52,72,82,97,117,122,137,157,162,202,242,
+\]
+and none has a partner in this list for any of the three targets.
+
+For $g=2$ we now force odd $3$-adic valuation of $s4^k+B$.
+If $3\nmid B$, choose $s=11$ or $46$ with $s+B\equiv0\bmod3$,
+then choose $k\bmod3$ avoiding divisibility by nine. If $3\mid B$
+take $s=6$. Unless $B/3\equiv1\bmod3$ the valuation is already
+one. Otherwise prescribe $2\cdot4^k+B/3\equiv9\bmod27$ to get
+valuation three. This is possible since $4$ has order nine
+modulo $27$ and generates the units $1\bmod3$. Both exponent
+conditions are compatible with the prescribed parity. The other
+values of $g$ need no special treatment. Thus every signed case
+with $d\ge5$ and failure of~\eqref{T} has ordinary order at least
+$g+4$.
+
+\subsection{The vertex and the signed modulus three}\label{vertex}
+
+For $d=1$ in either domain take $s=2$ or $6$. Since $8\mid4s$,
+all normalized roots in~\eqref{normalized} are even. Dividing by
+two leaves four squares summing to $s$. Their only patterns are
+\[
+ (1,1,0,0)\quad\text{for }s=2,\qquad
+ (4,1,1,0)\quad\text{for }s=6
+\]
+up to permutation. Both force a repeated positive value and a
+zero root. The latter requires $B\in A$ unless $B=0$ and zero
+is supplied by padding. The two choices of $s$ give both odd-part
+signs for Lemma~\ref{reverse}. Thus the restricted order is at least
+$g+4$, and so is the ordinary order if~\eqref{V} fails. Deleting
+all positive values associated with roots of absolute value $2^k$
+for $k\ge1$ forces the same ordinary failures while preserving the
+vertex.
+
+If~\eqref{V} holds here and only finitely many values are missing,
+four ordinary terms suffice in their own class, allowing shorter
+sums when $B=0$. At bounded $v_2(T_4)$ this follows from
+Section~\ref{odd}. For $T_4=4^k W$ and $k$ sufficiently large,
+use Lagrange's theorem on $W$ and multiply the absolute roots by
+$2^k$. All nonzero roots then give available positive values at
+nonnegative indices. Use the vertex for zero roots or discard
+them in the padding case.
+
+For $d=3$ with signed indices, use $s=1,7$, both congruent to
+one modulo three. In~\eqref{normalized} absolute roots are
+nonzero modulo three. Four different ones would cost at least
+$1+4+16+25=46>28$, forcing repetition. Again both signs are
+available for Lemma~\ref{reverse}. Take $s=7$ if $g=3$ and $B=0$.
+This proves the restricted obstruction. Deleting the values
+associated with roots of absolute value $2^{k-1}u$, $k\ge1$,
+$u\in\{1,2,4,5\}$, rules out all four-term representations in
+these examples.
+
+For the ordinary upper bound with finite deletions, write
+$T_4=4^k W$ as before. Bounded $k$ has already been handled.
+Since $W\equiv1\bmod3$, exactly one or all four roots in a
+Lagrange representation of $W$ are units modulo three. If all
+four are units, scale by $2^k$. Otherwise apply the matrix
+\[
+ H=\begin{pmatrix}
+ 1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1
+ \end{pmatrix}
+\]
+to the root vector. All four entries are now units modulo three
+and their squared sum is $4W$ since $H^tH=4I$. Scale by
+$2^{k-1}$. In either case choose signs independently to give
+residue $\beta\bmod3$. For large $k$ the magnitudes are large,
+giving available positive values on signed indices even after
+the finite deletions. The sign choice is the point at which the
+domain matters.
+
+The ordinary upper bounds at length four in this subsection
+require no avoidance of the vertex. All other length classes
+are handled by the distinct five-term assertion of
+Section~\ref{odd} and Lemma~\ref{propagate}. The explicit
+deletions use $O(\log(2+Y))$ indices through $Y$, even counting
+both signs. This completes Theorem~\ref{main} and the order
+bounds and logarithmic-deletion assertions in Theorem~\ref{stability}.
+In every obstruction from~\eqref{tower} a positive lower proportion
+of the exponents on a fixed progression survives the shorter-length
+test. For the unary test this uses the last assertion of
+Lemma~\ref{reverse}.
+
+\section{How many failures can deletions create?}\label{quantitative}
+
+We prove Theorem~\ref{cost}. All sufficiently large targets outside
+the class $4c\bmod g$ are covered by Section~\ref{odd}.
+For each remaining target $n\le N$ with $T_4>0$ write
+$T_4=4^k W$, $4\nmid W$. For large $W$, apply
+Proposition~\ref{four} to $W$ with $\gamma\equiv2^{-k}\beta\bmod d$
+and a fixed positive ordered patch as in Section~\ref{reduce}.
+There are only finitely many residues $\gamma$, so the lower
+bound and threshold are uniform in $k$. After scaling, every root
+$z$ satisfies
+\[
+ k\le v_2(z)\le k+2,\qquad 0<z\le\sqrt{T_4},\qquad z\equiv\beta\pmod d .
+\]
+All indices are positive and $\le C\sqrt N$ for a fixed sufficiently
+large $C=C(f)$, and all values are positive.
+
+Let $D_k$ count the omitted indices through $C\sqrt N$ whose
+nonzero roots have valuation in $[k,k+2]$. Then
+$\sum_{k\ge0}D_k\le3D(C\sqrt N)$. A failure at $n$ must hit
+all the disjoint tuples, so $D_k\gg\sqrt W$. For fixed $k$
+there are $O(1+D_k^2)$ possible $W$, including the bounded
+ones, and each determines at most one $n$. There are
+$O(\log(2+N))$ possible $k$. Summing and bounding
+$\sum D_k^2\le(\sum D_k)^2$ gives~\eqref{boundcost}.
+For finite omissions the lower logarithmic estimates follow
+from the positive proportion of exponents just proved and the
+exponential size of~\eqref{tower}.
+
+\subsection{Sharpness even with eventual agreement on every fixed ray}
+
+Fix $0<\delta<1$. Starting from the complete sequence, delete
+the positive values associated with nonzero roots $z=dx+\beta$
+satisfying both
+\begin{equation}\label{delete}
+ v_2(z)\ge\delta\log_2 |z|-1,\qquad
+ |\odd(z)|>\log_2(2+|z|).
+\end{equation}
+These conditions depend only on $|z|$. In $R\le |z|<2R$ the first
+condition leaves at most $O(R^{1-\delta})$ candidates by divisibility.
+A dyadic sum proves $D(Y)\ll Y^{1-\delta}$. The second condition
+ensures eventual retention along every fixed $2^k u$, and zero
+roots are untouched.
+
+Assume~\eqref{T} fails. Let $X$ be large, $k=\lceil
+(\delta/2)\log_2 X\rceil$, and prescribe
+\[
+ T_4=4^k s\in[X/2,X],\qquad
+ 4^k s\equiv4\beta^2\bmod d .
+\]
+There are $\gg_f X^{1-\delta}$ possible $s$. If $g=2$, take a
+fixed prime $p\equiv3\bmod4$, $p\nmid d$, and impose
+$4^k s+B\equiv p\bmod p^2$ to exclude two squares. For $g=3$
+take a fixed odd prime away from $d$ and require $4^k s+B$
+to equal a fixed nonsquare residue modulo that prime. These
+conditions still leave $\gg_f X^{1-\delta}$ choices by the Chinese
+remainder theorem. For $g=1$ the shorter lengths are excluded
+as in Section~\ref{obstruct}, or padded when $B=0$.
+For $g\ge4$ there are none.
+
+In a four-root representation every nonzero root has
+$v_2(z)\ge k-1$ and $|z|\le\sqrt X$, so the first inequality
+of~\eqref{delete} holds. An available root must then have odd
+part of absolute value $O(\log X)$. There are only $O((\log X)^2)$
+such roots, counting choices of exponent, signs and also zero.
+Consequently $O((\log X)^8)$ different targets can have any
+four-root representation from the remaining set. All others
+among the prescribed choices fail ordinarily. They correspond
+to positive integers $n=(gT_4+4B)/d$. Choosing, for instance,
+$X=dN/(2g)$ proves the lower bound for all large $N$.
+
+\section{A sparse obstruction at the ternary threshold}\label{thin}
+
+We finish Theorem~\ref{stability}. We need an upper bound for
+binary sums of squares in a progression whose step may contain
+a growing power of two. We record an elementary form of the
+Selberg upper-bound sieve.
+
+\begin{lemma}\label{sieve}
+Let $\mathcal P_0$ be a fixed finite set of primes. Suppose $Q>0$
+has no prime divisors outside $\mathcal P_0$. Among $J\ge2$
+consecutive values of $t$ at most
+$O_{\mathcal P_0}(J/\sqrt{\log J})$ give $a+Qt$ equal to a sum
+of two integer squares, uniformly in $a,Q$.
+\end{lemma}
+\begin{proof}
+Use the primes $p\equiv3\bmod4$ outside $\mathcal P_0$.
+For each such $p$ exclude the $p-1$ classes modulo $p^2$ with
+$p\parallel a+Qt$. For squarefree $e$ composed of these primes,
+let $I_e(t)$ indicate simultaneous membership in the excluded
+classes at every $p\mid e$, and put $I_1=1$. Then
+\[
+ \sum_t I_e(t)=Jg_0(e)+O(e),\qquad
+ g_0(e)=\prod_{p\mid e}\frac{p-1}{p^2}.
+\]
+All divisor sums in this proof use these squarefree integers.
+Set $h_0(e)=\prod_{p\mid e}g_0(p)/(1-g_0(p))$ and
+$G=\sum_{e\le R}h_0(e)$ with $R=J^{1/12}$. Choose weights supported
+on $d\le R$ by the triangular equations
+\[
+ y_e=\sum_{e\mid d}\lambda_d g_0(d)=\mu(e)h_0(e)/G
+ \quad(e\le R).
+\]
+Inversion gives $\lambda_1=1$ and
+$|\lambda_d|\le h_0(d)/g_0(d)\le d$, by summing $h_0(dj)$ over
+$j\le R/d$ coprime to $d$. The desired count is bounded by
+$\sum_t(\sum_d\lambda_d I_d(t))^2$. Its main term is
+\[
+ J\sum_{d,e}\lambda_d\lambda_e g_0([d,e])
+   =J\sum_b y_b^2/h_0(b)=J/G ,
+\]
+using $1/g_0((d,e))=\sum_{b\mid(d,e)}1/h_0(b)$.
+The total error is $O(R^6)$ by the weight bound.
+
+Finally $G\gg\sqrt{\log R}$ for large $R$. To see this, expand
+$\prod_{p\le R^\theta}(1+h_0(p))$ over the specified primes
+for a small fixed $\theta>0$. The product is
+$\asymp_{\theta,\mathcal P_0}\sqrt{\log R}$ by Mertens' theorem
+in the class $3\bmod4$. With the product weights normalized to a
+probability measure, the mean of $\log e$ equals
+$\sum_{p\le R^\theta}g_0(p)\log p\ll\theta\log R$ by Chebyshev's
+bound. Choose $\theta$ so that at least half the weight has $e\le R$.
+This proves the lemma.
+\end{proof}
+
+Consider first the top row of Theorem~\ref{main}. For $n\in[N,2N]$
+admissible at length three, $M_3$ runs along a progression of
+fixed step $K$. In the third row use instead $g=1$ and restrict
+$n\in[N,2N]$ by $4^k\mid T_4$ where $4^k\asymp\log N$.
+There are $\asymp_f N/4^k$ choices since $d$ is odd, and $T_3$
+then runs along a progression of step $d4^k$. In either case,
+for each fixed integral root $|z|\le C_f\sqrt N$, the fraction
+of targets with $M_3-z^2$ or $T_3-z^2$ a sum of two squares
+is $O_f(1/\sqrt{\log N})$ by Lemma~\ref{sieve}. Summing over
+$z$ and averaging, choose a target for which only
+$O_f(\sqrt{N/\log N})$ roots can occur in any triple.
+
+Delete the positive values corresponding to possible roots of
+\emph{largest absolute value} in a triple at this target. Also
+delete those of largest absolute root in any shorter admissible
+representation. The binary divisor estimate and the single-root
+bound make the extra cost $O_{f,\eps}(N^\eps)$. In the third row
+one must additionally destroy four-term representations. All four
+roots are divisible by $2^{k-1}$, so deleting the possible largest
+ones costs $O_f(\sqrt{N/\log N})$ more. We have excluded all allowed
+lengths through $g+2$ in the first case and through four in the
+third, even allowing repetitions.
+
+Every deleted value in this construction is associated only to
+indices of magnitude between $c_f\sqrt N$ and $C'_f\sqrt N$ for
+some positive constants, since the largest absolute root is comparable
+to $\sqrt N$. Repeat along sufficiently rapidly increasing $N$,
+for example along a geometric progression with sufficiently large
+ratio. Summation gives $D(Y)\ll Y/\sqrt{\log(2+Y)}$, and infinitely
+many targets fail. The upper bounds already proved for $D(Y)=o(Y)$
+give equality at the larger orders.
+
+\section{Exactly four terms and bounded representation counts}\label{periodic}
+
+The descent also gives a refinement of the $2$-adic convergence
+statement of Bruda~\cite[Corollary~1.4 and the paragraph after
+(4)]{Bruda}. His Theorem~1.6 treats asymptotics over all signed
+indices for general integer-valued quadratics. Here we first
+normalize the target. In particular the asymptotic below remains
+relative even when the normalized target grows arbitrarily slowly
+compared with the original one.
+
+In this section assume finitely many omissions and count ordered
+quadruples of \emph{indices} in $\mathcal X$ whose values are in $A$
+and sum to $n$. Denote the count by $R(n)$. We may either require
+distinct values throughout or allow repetitions throughout. Write
+$\omega_{\mathcal X}=1/16$ for nonnegative indices and
+$\omega_{\mathcal X}=1$ for signed indices. Only targets
+$n\equiv4c\bmod g$ are considered. For odd $d$ put
+\[
+ c_d=d^3\prod_{p\mid d}(1-p^{-2}).
+\]
+
+\begin{theorem}\label{normalizedcount}
+In case~\eqref{params} write $T_4=4^k W$, $4\nmid W$,
+and $V=W$ for $k=0$, $V=4W$ for $k\ge1$. Then
+\begin{equation}\label{relative}
+ R(n)\sim \frac{\omega_{\mathcal X}}{c_d}\,r_4(V)
+       \qquad(W\longrightarrow\infty)
+\end{equation}
+uniformly in $k$. On an increasing sequence of admissible $n$,
+$R(n)$ stays bounded precisely when $W$ stays bounded.
+For each fixed $W$, on the admissible exponents $k$ the count
+is eventually periodic with period dividing the multiplicative
+order of $2\bmod d$, interpreted as one for $d=1$.
+In case~\eqref{other} the count tends to infinity on every
+increasing sequence of admissible $n$.
+\end{theorem}
+\begin{proof}
+For $k\ge1$ divide all roots by $2^{k-1}$, permitted by descent.
+For $k=0$ do nothing. Put $b_k=2^{\max(k-1,0)}$. The equation
+becomes
+\[
+ \sum_{i=1}^4 u_i^2=V,\qquad
+ u_i\equiv b_k^{-1}\beta\pmod d,\qquad
+ x_i=(b_ku_i-\beta)/d .
+\]
+Since $V$ is a unit at every $p\mid d$, all residue classes
+$w\bmod d$ of norm $V\bmod d$ are locally soluble by Hensel
+lifting, and mutually locally isometric by Section~\ref{ternary}.
+There are $c_d$ such classes. Indeed for an odd prime $p\mid d$
+there are $p^3-p$ solutions modulo $p$, as follows by additive
+character orthogonality. The zero frequency contributes $p^3$,
+each nonzero frequency gives the fourth power $p^2$ of the
+quadratic Gauss sum before the factor $\ee(-tV/p)/p$, and the
+nontrivial phases sum to $-1$. Each solution lifts with $p^3$
+choices per additional power.
+
+By Lemma~\ref{cusp} and~\eqref{deligne}, each such class accounts
+for $r_4(V)/c_d+O_{d,\eps}(V^{1/2+\eps})$ tuples.
+Here $r_4(V)\gg V$ since $v_2(V)\le3$. The angular argument of
+Section~\ref{theta} gives the fraction $1/16+o(1)$ in the positive
+orthant, whose boundary has spherical measure zero. The passage
+between positive roots and nonnegative indices, positivity of the
+values, and any fixed finite exclusions affect only tuples with
+at least one $u_i$ in a fixed bounded range. Their number is
+$O_{f,A,\eps}(V^{1/2+\eps})$ by summing the binary divisor
+bound over one free coordinate. The same bound holds for
+$u_i=\pm u_j$ by fixing $u_i$. Thus either convention for
+distinctness gives~\eqref{relative}. All bounds are uniform as
+$b_k^{-1}\beta$ runs over a finite set of residues.
+
+Bounded $W$ implies bounded count by the normalized equation,
+and unbounded $W$ gives a subsequence with count tending to infinity.
+For fixed $W$ and $k\ge1$ there are only finitely many tuples of
+norm $4W$. For large $k$ the sign of each nonzero $u_i$ decides
+the domain restriction and its value is positive and past all
+omissions. Zero roots require the fixed vertex test. The congruence
+in the normalized equation and admissibility of~\eqref{tower}
+depend only on $k$ modulo the indicated period, and equality of
+values depends only on absolute roots. This proves eventual
+periodicity. In case~\eqref{other}, Proposition~\ref{four}
+at $M_4$ already implies divergence.
+\end{proof}
+
+All conclusions about boundedness and periodicity persist for
+ordered tuples of values since each value has at most two indices
+and the normalized tuples can be identified by their absolute
+coordinates. One can also allow finitely many extra fixed indices
+of nonpositive value in this counting result. The bounded-coordinate
+estimate treats them in~\eqref{relative}, and the fixed-$W$ argument
+uses the chosen rule for the zero root.
+
+In particular, for ordinary $m$-gonal numbers with $4\mid m$,
+including the index zero as in~\cite{Bruda}, put $d=(m-2)/2$
+and $r_0=(m-4)/4$. The criterion for boundedness along an increasing
+sequence of $n$ is that
+\[
+ \frac{dn+4r_0^2}{4^{\lfloor v_2(dn+4r_0^2)/2\rfloor}}
+ \quad\text{remain bounded}.
+\]
+It implies $n\longrightarrow -4r_0^2/d=(m-4)^2/(4-2m)$ in
+$\Z_2$. Convergence alone is insufficient. For example take
+$k$ through multiples of the order of $2\bmod d$, fix a positive
+odd $W_0\equiv4r_0^2\bmod d$ and set $W=W_0+2dk$ in
+$dn+4r_0^2=4^k W$. The resulting integers eventually increase
+and converge to the indicated $2$-adic limit, but their counts
+tend to infinity.
+
+\section{Checks and scope}
+
+For the two examples in~\cite{EG} there are shorter checks. For
+triangular numbers $8n+3$ is represented by $\gg_\eps n^{1/2-\eps}$
+ordered triples of odd squares by~\eqref{primitive}. Use absolute
+roots. Requiring a root equal to one costs $O_\eps(n^\eps)$,
+and equal absolute roots reduce to $2u^2+v^2=8n+3$, also with
+$O_\eps(n^\eps)$ solutions. The latter divisor bound follows
+in the norm-Euclidean ring $\Z[\sqrt{-2}]$, since rounding the
+two real coefficients separately gives norm error at most $3/4$.
+This proves the distinct upper bound directly, including stability
+under the stated power saving. The three-term assertion already occurs in~\cite{EG} and also
+appears in Povolotsky~\cite[Theorem~1]{Pov}. The interval step
+in that argument would require sums of two triangular numbers
+to cover an entire long interval. In fact $t$ a sum of two
+triangular numbers implies $4t+1$ is a sum of two squares, by
+taking the half-sum and half-difference of the two odd roots.
+Lemma~\ref{sieve} gives density zero. The proof here uses the
+three-square count instead.
+
+For the squares, Lagrange gives the ordinary upper bound, and
+$8j+7$ excludes three terms even with zero padding. At $2\cdot4^k$
+descent forces the two nonzero squares to be equal. Five distinct
+positive squares suffice by Section~\ref{odd}. The orders and their
+attribution to Pall~\cite{Pall} are already recorded by
+\EG{}~\cite[p.~206]{EG}.
+
+The supplementary script \texttt{quadratics-check.py} checks finite
+tables, congruences and selected examples by exact integer arithmetic.
+It is unnecessary for the proofs. No finite computation here is
+used to certify an eventual threshold. In particular, the use of
+Siegel's theorem in~\eqref{primitive} is ineffective. The
+classification for finite omissions is an explicit test for the
+two orders. For general power-saving omissions in the fourth row
+we give the two possibilities and quantitative examples, without
+claiming a finite decision test for an arbitrary infinite pattern
+of omissions.
+
+\paragraph{Acknowledgements and computational assistance.}
+OpenAI Codex (GPT-6) was the primary AI assistant for the mathematical
+derivations, source comparisons, drafting and finite checks. Claude
+independently analyzed the constant term and the vertex, reviewed an
+earlier form of the classification and identified points requiring
+clarification in the analytic estimates and in the treatment of
+negative vertex values. The further disjointness and deletion
+estimates in this version go beyond that review. The mathematical
+claims are presented for independent scrutiny. No formal verification
+of this article is claimed.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{BKK}
+S. Banerjee, B. Kane and D. Kim,
+\href{https://arxiv.org/abs/2409.07895v2}
+{Sums of generalized polygonal numbers of almost prime \textquotedblleft length\textquotedblright},
+arXiv:2409.07895v2 (2024).
+
+\bibitem{BJKT}
+K. Bringmann, M.-J. Jang, B. Kane and A. C. H. Tse,
+\href{https://doi.org/10.1007/s40687-024-00473-8}
+{Representations of integers as sums of four polygonal numbers and partial theta functions},
+\emph{Res. Math. Sci.} 11 (2024), article 71.
+
+\bibitem{Bruda}
+G. Bruda,
+\href{https://arxiv.org/abs/2606.02633v1}
+{Generalized polygonal number representations},
+arXiv:2606.02633v1 (2026).
+
+\bibitem{Deligne}
+P. Deligne,
+\href{https://www.numdam.org/item/SB_1968-1969__11__139_0.pdf}
+{Formes modulaires et repr\'esentations $\ell$-adiques},
+\emph{S\'eminaire Bourbaki}, exp. 355 (1968--69), 139--172,
+and \href{https://doi.org/10.1007/BF02684373}
+{La conjecture de Weil, I}, \emph{Publ. Math. IH\'ES}
+43 (1974), 273--307.
+
+\bibitem{Dickson}
+L. E. Dickson,
+\href{https://doi.org/10.1093/qmath/os-5.1.283}
+{Polygonal numbers and related Waring problems},
+\emph{Quart. J. Math. Oxford Ser.} 5 (1934), 283--290.
+
+\bibitem{DSP}
+W. Duke and R. Schulze-Pillot,
+\href{https://www.math.ucla.edu/~wdduke/preprints/lattice2.pdf}
+{Representation of integers by positive ternary quadratic forms
+and equidistribution of lattice points on ellipsoids},
+\emph{Invent. Math.} 99 (1990), 49--57.
+
+\bibitem{EG}
+P. Erd\H{o}s and R. L. Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}
+{On bases with an exact order},
+\emph{Acta Arith.} 37 (1980), 201--207.
+
+\bibitem{EN}
+P. Erd\H{o}s and M. B. Nathanson,
+\href{https://www.theoryofnumbers.com/melnathanson/pdfs/nath1981-47.pdf}
+{Lagrange's theorem and thin subsequences of squares},
+in \emph{Contributions to Probability}, Academic Press, 1981, 3--9.
+
+\bibitem{EN2}
+P. Erd\H{o}s and M. B. Nathanson,
+\href{https://doi.org/10.1016/0022-314X(88)90088-1}
+{Partitions of bases into disjoint unions of bases},
+\emph{J. Number Theory} 29 (1988), 1--9.
+
+\bibitem{Ewell}
+J. A. Ewell,
+\href{https://www.fq.math.ca/Scanned/41-3/ewell.pdf}
+{An elementary proof of Jacobi's four-square theorem},
+\emph{Fibonacci Quart.} 41 (2003), 224--228.
+
+\bibitem{HK}
+A. Haensch and B. Kane,
+\href{https://arxiv.org/abs/1607.06573}
+{Almost universal ternary sums of polygonal numbers},
+\emph{Res. Number Theory} 4 (2018), article 4.
+
+\bibitem{KK}
+B. Kane and D. Kim,
+\href{https://doi.org/10.1007/s00029-025-01110-0}
+{Theta series of ternary quadratic lattice cosets},
+\emph{Selecta Math. (N.S.)} 32 (2026), article 5.
+Numbering as in \href{https://arxiv.org/abs/2211.03987v2}
+{arXiv:2211.03987v2}.
+
+\bibitem{Kim}
+D. Kim,
+\href{https://doi.org/10.1142/S179304212650082X}
+{Sums of squares of integers from residue classes},
+\emph{Int. J. Number Theory} 22 (2026), 1617--1636.
+Statements compared in \href{https://arxiv.org/abs/2508.08106v2}
+{arXiv:2508.08106v2}.
+
+\bibitem{Kurl}
+P. Kurlberg,
+\href{https://arxiv.org/abs/1805.02428}
+{Level repulsion for arithmetic toral point scatterers in dimension 3},
+arXiv:1805.02428 (2018).
+
+\bibitem{Li}
+W.-C. W. Li,
+\href{https://doi.org/10.1007/BF01344466}
+{Newforms and functional equations},
+\emph{Math. Ann.} 212 (1975), 285--315.
+
+\bibitem{MS}
+X.-Z. Meng and Z.-W. Sun,
+\href{https://doi.org/10.4064/aa8630-4-2017}
+{Sums of four polygonal numbers with coefficients},
+\emph{Acta Arith.} 180 (2017), 229--249.
+
+\bibitem{Nath}
+M. B. Nathanson,
+\href{https://www.theoryofnumbers.com/melnathanson/pdfs/nath1987-61.pdf}
+{Sums of polygonal numbers},
+in \emph{Analytic Number Theory and Diophantine Problems},
+Progr. Math. 70, Birkh\"auser, 1987, 305--316.
+
+\bibitem{Nistal}
+J. Nistal,
+\href{https://aixiv.online/pdf/2612.05540}
+{Almost universal sums of three equally spaced polygonal orders},
+AIxiv 2612.05540 (2026),
+\href{https://conjectures.nist.al/results/sun-coprime-polygonal-classification/}
+{author's project page}.
+
+\bibitem{Pall2}
+G. Pall,
+\href{https://doi.org/10.1090/S0002-9947-1932-1501631-X}
+{On sums of two or four values of a quadratic function of $x$},
+\emph{Trans. Amer. Math. Soc.} 34 (1932), 98--125.
+
+\bibitem{Pall5}
+G. Pall,
+\href{https://doi.org/10.2307/2371077}
+{Large positive integers are sums of four or five values of a
+quadratic function}, \emph{Amer. J. Math.} 54 (1932), no.~1.
+
+\bibitem{Pall}
+G. Pall,
+\href{https://doi.org/10.2307/2301257}{On sums of squares},
+\emph{Amer. Math. Monthly} 40 (1933), 10--18.
+
+\bibitem{Pov}
+A. R. Povolotsky,
+\href{https://arxiv.org/abs/2604.24828v1}
+{On additive representations of the binomial coefficients},
+arXiv:2604.24828v1 (2026).
+
+\bibitem{Purk}
+S. Purkait,
+\href{https://doi.org/10.1142/S179304211350036X}
+{On Shimura's decomposition}, \emph{Int. J. Number Theory}
+9 (2013), 1431--1445. Numbering as in
+\href{https://arxiv.org/abs/1205.7086v2}{arXiv:1205.7086v2}.
+
+\bibitem{Shi}
+G. Shimura,
+\href{https://doi.org/10.2307/1970831}
+{On modular forms of half integral weight},
+\emph{Ann. of Math.} 97 (1973), 440--481.
+
+\bibitem{Sums}
+\href{https://www.epfl.ch/labs/tan/wp-content/uploads/2018/10/SPE-Chap1.pdf}
+{Sums of squares}, Chapter~1 of the notes hosted by the
+Chair of Analytic Number Theory, EPFL, \S5, pp.~23--24.
+
+\bibitem{Sun}
+Z.-W. Sun,
+\href{https://arxiv.org/abs/1503.03743}
+{A result similar to Lagrange's theorem},
+\emph{J. Number Theory} 162 (2016), 190--211.
+
+\bibitem{Voight}
+J. Voight,
+\href{https://doi.org/10.1007/978-3-030-56694-4_30}
+{Optimal embeddings}, in \emph{Quaternion Algebras},
+Grad. Texts in Math. 288, Springer, 2021, Chapter~30.
+
+\end{thebibliography}
+\end{document}

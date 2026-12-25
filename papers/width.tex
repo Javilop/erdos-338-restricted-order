@@ -1,0 +1,1353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Sparse tests for matching sums at minimum width},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 338(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Tests at minimum width}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 25 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\github}{\href{https://github.com/Javilop/erdos-338-restricted-order}{\texttt{Javilop/erdos-338-restricted-order}}}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{\texttt{#2}}}
+\newcommand{\titlepagehead}[1]{%
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 25 December 2026}
+\end{center}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.022}
+\clubpenalty=6000
+\widowpenalty=6000
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathop{\rm osc}}
+\newcommand{\br}[1]{\lceil #1\rceil}
+\newcommand{\power}[2]{\binom{#1}{#2}}
+\newcommand{\companion}{\emph{Recognizing equality of additive orders from a fixed pattern of sums}}
+\begin{document}
+\titlepagehead{Sparse tests for matching sums\\[2pt]at minimum width}
+\begin{center}
+\small\color{muted}Appendix to \companion
+\end{center}
+
+\begin{abstract}
+A test compares the sums on prescribed groups of $k$ positions
+with sums on distinct $k$-sets of labels. It asks for no correspondence
+between individual positions and labels. We give deterministic tests
+on the minimum possible $2k+1$ positions that force individual
+coincidences at $k$ specified positions. With $B_{k^2}$ label weights
+we need $k+(2+o(1))\log k/\log\log k$ groups. This is sharp
+through the second term among extensions of a full star, and
+at least $k+4$ groups are necessary without that restriction.
+Under the weaker condition controlling only pairs of group sums
+we use $2k+O(\log k)$ groups. The constructions combine a division
+of the common core with tests for equality of binary weights.
+\end{abstract}
+
+\section{The inverse problem}
+
+Let $J$ be a set of $n$ positions and $\T\subseteq\binom Jk$.
+Assign nonnegative integer weights $t_i$ to the positions
+and $x_u$ to the members of a label set $\Lambda$. Write
+$t(e)=\sum_{i\in e}t_i$ and $x(H)=\sum_{u\in H}x_u$.
+A matching is an injection
+\[
+  \phi:\T\longrightarrow\binom{\Lambda}{k}
+  \qquad\text{with}\qquad t(e)=x(\phi(e))\quad(e\in\T).
+\]
+We ask whether every such matching forces $t_i=x_u$ for a used
+label $u$ at a position $i$ fixed in advance. The width is $n$,
+and the size is the number of groups $|\T|$.
+
+We use two assumptions on the labels. The \emph{pair condition}
+requires that for any four $k$-sets of labels
+\[
+ x(H_1)+x(H_2)=x(H_3)+x(H_4)
+ \quad\Longrightarrow\quad
+ \ind_{H_1}+\ind_{H_2}=\ind_{H_3}+\ind_{H_4}.
+\]
+The stronger $B_{k^2}$ condition requires equality of multisets
+whenever two sums of $k^2$ labels agree, with repetitions allowed.
+It applies to shorter sums of the same length by padding.
+
+\begin{theorem}\label{main}
+Let $k\ge18$, $b=\lfloor(k+2)/5\rfloor$ and $L=\br{\log_2 b}$.
+On $2k+1$ positions choose a $k$-set $W$ in advance.
+There are explicit families forcing $t_i=x_{u_i}$ for all $i\in W$,
+where the $u_i$ are distinct and $\phi(W)=\{u_i:i\in W\}$.
+Their sizes admit the following bounds.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Assumption & Construction & Upper bound\\
+\midrule
+$B_{k^2}$ & Doubling & $k+26+8L$\\
+$B_{k^2}$ & Hadamard matrix & $k+(4+o(1))\log k/\log\log k$\\
+$B_{k^2}$ & Matrix with residue tests & $k+(2+o(1))\log k/\log\log k$\\
+Pair condition & Paths of exchanges & $2k+36+64L$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The companion paper~\cite{Main} gives a $5k$ test under the pair
+condition for every $k\ge2$ and lower bounds of $2k+1$ positions
+and $k+2$ groups. Both lower bounds persist under $B_{k^2}$.
+For clarity, the width obstruction on $2k$ positions is to use
+$\phi(e)=J\setminus e$ and $t_i=x(J)/k-x_i$.
+Index $J$ from $0$ to $2k-1$ and take $x_i=k(M^{2k}+M^i)$ with
+$M=2k^2$. Then every $t_i$ is positive and congruent to one modulo
+$k$. Smaller sets of positions can be padded to size $2k$.
+The group-count obstruction in~\cite{Main} uses complementary
+pairs of labels on at most $k$ separating coordinates. Its
+base-$4k$ argument works unchanged in base $2k^2$,
+since the last digit comparison uses only $2k$ terms.
+
+\begin{theorem}\label{generalbound}
+For $k\ge2$ every test forcing even one coincidence for arbitrary
+$B_{k^2}$ labels has incidence rank at least $k+3$ over the
+rationals and needs at least $k+4$ groups.
+\end{theorem}
+
+A full star on $J$ consists of all $C\cup\{i\}$ with $i\notin C$
+for one fixed $(k-1)$-set $C$. All the constructions in Theorem~\ref{main} contain one.
+
+\begin{theorem}\label{extra}
+Let $k\ge 2$. Fix any $(k-1)$-set $C\subseteq J$. If a test forces even one
+coincidence for arbitrary $B_{k^2}$ labels, and $q$ of its groups
+do not contain $C$, then $q\ge1$ and
+\[
+                    k\le 2^q(q+1)^{(q+2)/2}.
+\]
+In particular a family containing a full star at width $2k+1$
+needs at least $k+2+(2-o(1))\log k/\log\log k$ groups.
+\end{theorem}
+
+Write $f_\star(k)$ for the minimum size of a forcing family
+containing a full star at width $2k+1$, under $B_{k^2}$.
+Theorems~\ref{main} and~\ref{extra} give
+\[
+           f_\star(k)=k+(2+o(1))\frac{\log k}{\log\log k}.
+\]
+This holds both for forcing any one coincidence and for recovering
+a prescribed $k$-set as in Theorem~\ref{main}.
+The general lower bound in Theorem~\ref{generalbound} concerns
+families of arbitrary width.
+
+\paragraph{Context and priority.}
+The question on ordinary and restricted orders is due to
+\EG{}~\cite[p.~206, question 3(iii)]{EG}.
+The inverse problem here asks for coincidences from a partial
+matching to an arbitrary label pool. Classical reconstruction
+from the multiset of all $k$-sums is surveyed by Fomin~\cite{Fomin}.
+On the full Johnson layer, a Boolean function of degree one
+is constant or depends on a single coordinate, under the usual
+nondegeneracy assumptions~\cite[Theorem 1.2]{FI}. Our smaller
+test families will force a related conclusion for individual
+incidence columns.
+
+Kozlov and V\~u~\cite{KV} recast the all-equal coin problem in terms
+of integer dependencies. Alon and V\~u~\cite[Sections 3.4--3.5]{AV}
+use large primitive kernel vectors, duplicate columns for coin
+weighings and study indecomposable regular hypergraphs.
+The cell comparisons in Section~\ref{balanced} use this
+weighing method. The decomposition in Section~\ref{limits}
+is a standard circuit bound, also familiar in the study of
+Davenport constants~\cite[Section 2]{KOW}. We make no priority
+claim for those methods. Our results concern the number of
+matched groups at the prescribed width, including how to
+implement the comparisons with groups of exactly $k$ positions
+and how to obtain counterexamples to matching tests from
+a small balanced part.
+\section{How to use a family of small complements}\label{architecture}
+
+We work first with $s=k+2$. Partition the positions into the core $C$ of size
+$k-1$ and a set $V$ of size $s$. Take $W\subset V$ of size $k$
+and write $V\setminus W=\{z_0,z_1\}$. Split $C=D_1\sqcup D_2$,
+where $|D_1|=r-2$ with $2\le r\le k-1$.
+For a family $\F\subseteq\binom Vr$ prescribe the groups
+\begin{equation}\label{bases}
+ C\cup\{i\}\quad(i\in V),\qquad
+ e(Q)=D_1\cup(V\setminus Q)\quad(Q\in\F).
+\end{equation}
+Use the following two conditions on $\F$.
+\begin{enumerate}
+\item Every point is in some member and absent from another.
+\item For $S\subseteq V$, define
+\[
+  \dd_{\F}(S)=\max_{Q\in\F}|S\cap Q|-\min_{Q\in\F}|S\cap Q|.
+\]
+If $2\le|S|\le s-2$, then $\dd_{\F}(S)\ge2$.
+\end{enumerate}
+
+For a matching let $H_i$ and $K_Q$ be the incidence vectors
+of the images of $C\cup\{i\}$ and $e(Q)$, respectively.
+Write $h(S)=\sum_{i\in S}H_i$. The key identity is
+\begin{equation}\label{transport}
+                  K_Q+h(Q)\quad\text{is independent of }Q.
+\end{equation}
+We will use \eqref{transport} only as a consequence of
+the matching equations. Under $B_{k^2}$ it is automatic.
+Indeed $e(Q)$ together with the star groups indexed by
+$Q\setminus Q'$ has the same multiset of positions as $e(Q')$
+together with those indexed by $Q'\setminus Q$.
+Each side uses at most $r+1\le k$ groups. Under the pair
+condition we arrange \eqref{transport} by additional exchanges.
+
+\begin{lemma}\label{columns}
+Assume the two conditions on $\F$ and \eqref{transport}.
+Each label has support among the $H_i$ equal to the empty set,
+$V$, a singleton or the complement of a singleton.
+Let $p_i$ count labels supported on $\{i\}$ and $n_i$ those
+supported on $V\setminus\{i\}$. Then $p_i-n_i$ is a common
+positive integer. A singleton label at $i$ occurs in $K_Q$
+precisely when $i\notin Q$, and a label missing only at $i$
+occurs in $K_Q$ precisely when $i\in Q$.
+\end{lemma}
+
+\begin{proof}
+For each label $u$ put $S_u=\{i:H_i(u)=1\}$. Equation
+\eqref{transport} says that $K_Q(u)+|S_u\cap Q|$ is constant.
+Since $K_Q(u)$ is binary, the range condition gives the four
+possibilities for $S_u$. Point variation then gives the two
+membership rules.
+
+Write $c$ for the number of labels of full support and
+$N=\sum_i n_i$. Counting labels gives $k=c+N+p_i-n_i$,
+so $a=p_i-n_i$ is constant. If $a<0$, then
+$k\ge N+a\ge(s-1)(-a)>k$. If $a=0$, at most one $n_i$
+can vanish, since otherwise two star groups have the same image.
+This gives $k\ge N\ge s-1>k$. Thus $a\ge1$.
+\end{proof}
+
+This proof applies unchanged for every $s\ge k+2$ under the same hypotheses.
+
+\subsection{Three groups completing the test}
+
+Choose $Q_1,Q_2\in\F$ so that $U_j=V\setminus Q_j$ is
+contained in $W$ for $j=1,2$. Choose $v_j\in U_j$ so that
+\begin{equation}\label{cover}
+      (U_1\setminus\{v_1\})\cup(U_2\setminus\{v_2\})=W.
+\end{equation}
+Add the three groups
+\begin{equation}\label{finish}
+ W,\qquad T_j=D_2\cup\big(W\setminus(U_j\setminus\{v_j\})\big)
+       \quad(j=1,2).
+\end{equation}
+They have size $k$ since $|D_2|=k-r+1$ and $|U_j|=k+2-r$.
+
+\begin{lemma}\label{recover}
+Under the hypotheses of Lemma~\ref{columns}, the three groups
+\eqref{finish} force all the coincidences in Theorem~\ref{main}
+under the pair condition.
+\end{lemma}
+\begin{proof}
+As multisets of positions we have
+\[
+                  e(Q_j)+T_j=W+(C\cup\{v_j\}).
+\]
+The pair condition transports it to an equality of label multisets.
+Every singleton label at $i\in U_j\setminus\{v_j\}$ occurs in
+$K_{Q_j}$ and is absent from $H_{v_j}$. Thus it belongs to
+$\phi(W)$. By \eqref{cover} this holds for every $i\in W$.
+There are $k$ such points and $p_i\ge1$. Consequently $p_i=1$
+and $n_i=0$ on $W$. Write $u_i$ for the unique singleton label
+at $i$. Then $\phi(W)=\{u_i:i\in W\}$.
+
+All $H_i$ with $i\in W$ contain the same $k-1$ other labels.
+The star equations give a common value for $t_i-x_{u_i}$ on $W$.
+Its sum vanishes by the equation for $W$, so it is zero.
+\end{proof}
+
+\section{Making the intersection counts vary}\label{balanced}
+
+Partition $V$ into five classes $A,B,E,F,Z$ of $b$ points and
+$d=s-5b\le4\le b$ extras. Within each class use indices
+$0,\ldots,b-1$. Denote its $i$th point by $A[i]$, for example,
+and put $z_i=Z[i]$ for $i=0,1$. Use $r=2b$.
+
+Include all ten pair unions of classes in $\F$.
+For every class add a set containing that class and all extras,
+completed to size $2b$ using a second class. These sets ensure
+point variation. Include also
+\[
+\begin{aligned}
+ Q_1&=((A\cup B)\setminus\{A[0],B[0]\})\cup\{z_0,z_1\},\\
+ Q_2&=((E\cup F)\setminus\{E[0],F[0]\})\cup\{z_0,z_1\}.
+\end{aligned}
+\]
+Taking $v_1=A[0]$ and $v_2=E[0]$ gives \eqref{cover}.
+
+Suppose $\dd_{\F}(S)\le1$. Counts in any two regular classes
+differ by at most one, since we can adjoin the same third class
+to both. If two classes have the larger count and two the smaller,
+the corresponding pair sums differ by two. All classes therefore
+have a common count with at most one exception. At least one of
+the pairs $(A,B)$ and $(E,F)$ has both counts equal to the common
+count. We prepare identical comparisons for both pairs.
+
+For a pair $X,Y$ choose a third class $R$.
+To compare equal-sized index sets $I,J$ in $X,Y$, add the two
+members of $\F$ obtained from $X\cup R$ and $Y\cup R$ by exchanging
+$X[I]$ with $Y[J]$. Here $X[I]=\{X[i]:i\in I\}$.
+When $|S\cap X|=|S\cap Y|$, the two new counts differ by
+twice the difference of the compared counts. Hence
+\begin{equation}\label{equality}
+                     |S\cap X[I]|=|S\cap Y[J]|.
+\end{equation}
+It suffices to make the indicators on one such pair constant.
+The common count is then $0$ or $b$. On replacing $S$ by its
+complement if necessary, at most one of its points lies in the
+regular classes. Some pair union misses $S$, while one of the
+sets containing all extras contains $S$. Thus $|S|\le1$ after
+the possible complementation.
+
+\subsection{Doubling}
+
+Compare the points at index zero. Suppose the first $l$ positions
+in both classes are known to have the same bit. Put
+$v=\min(l,b-l)$. Compare the next $v$ points of each class
+with the first $v$ of the other. By \eqref{equality} all $v$
+new bits on each side must equal the common bit.
+The update $l\gets l+v$ takes $L$ steps from $l=1$.
+Including both class pairs and counting two sets per comparison,
+this costs at most $4+8L$ sets. The total number of groups is at most
+\[
+            s+10+5+2+(4+8L)+3=k+26+8L.
+\]
+This proves the first line of Theorem~\ref{main}.
+\subsection{Using just one transfer per comparison}\label{cells}
+
+For the asymptotic improvement we save a factor of two by
+equalizing degrees. In a comparison of $X[I]$ and $Y[J]$
+include only
+\[
+               (X\setminus X[I])\cup Y[J]\cup R
+\]
+where $R$ is a fixed third class. If $\dd_{\F}(S)\le1$,
+all differences
+\[
+                    |S\cap X[I]|-|S\cap Y[J]|
+\]
+have the same weak sign. Indeed the count on $X\cup R$ is
+already present, so the counts cannot occur on both sides of it.
+When $|S\cap X|=|S\cap Y|$ and every point of the two classes
+occurs in the same number of comparisons, the differences
+sum to zero. This proves \eqref{equality} for all the comparisons.
+
+A comparison list of maximum degree $D$ can always be made
+regular at cost at most $D$ more comparisons. On each side
+give each point one token per missing occurrence up to $D$.
+The two sides have equally many tokens. Distribute them
+cyclically to $D$ boxes on each side, starting at box one
+and keeping each point's tokens consecutive. No point occurs
+twice in one box, and corresponding boxes have equal size.
+Compare their contents. An empty box needs no comparison.
+Here and below we may count a repeated comparison with its
+multiplicity while including the corresponding group just once.
+
+\subsection{A matrix of comparisons}
+
+We adapt the all-equal weighing method of Kozlov and V\~u and of
+Alon and V\~u~\cite{KV,AV}. Our matrix has the additional
+property that in every equation the positive cells are in $X$
+and the negative ones in $Y$. Low degrees keep the cost of
+regularization small.
+
+Let $n$ be any power of two with $8\le n\le2b$ and set $t=n/4$.
+Take $m$ maximal with $2tS_m\le b$, where
+$S_m=1+t+\cdots+t^{m-1}$. In particular $m\ge1$.
+Partition $0,\ldots,m-1$ consecutively into
+$g=\br{m/(n-2)}$ blocks of length at most $n-2$.
+
+\begin{lemma}\label{matrix}
+One can specify cells occupying $(t+1)S_m$ positions of $X$
+and $2tS_m$ positions of $Y$, and at most $ng+g+m-1$
+comparisons of maximum degree $n$, with the following
+property. If all the compared counts agree then all the
+occupied positions have the same bit.
+\end{lemma}
+
+\begin{proof}
+Index the rows and columns of a Walsh matrix of order $n$
+by binary vectors of length $\log_2 n$. Use the binary column
+$p_j$ indicating $i\cdot j=0$ modulo two, for $j\ne0$.
+Every column has $2t$ ones and distinct columns have inner
+product $t$, by independence of the two linear forms.
+
+For a block $B$ of indices assign distinct such columns,
+renamed $p_j$ for $j\in B$, and reserve one more column $r$.
+Write $P_B$ for the matrix of the assigned columns.
+On the $X$ side use cells $u_0,\ldots,u_{m-1}$ and one more
+cell $w_B$ per block. On the $Y$ side use a vector of $n$
+cells $v_B$ per block. Use the equations
+\begin{equation}\label{kernel}
+\begin{aligned}
+ P_B u_B&=v_B,\\
+ w_B&=r^{\mathsf T}v_B,\\
+ w_B+u_{j+1}&=p_j^{\mathsf T}v_B
+                   &&(j\in B,\ j<m-1).
+\end{aligned}
+\end{equation}
+Here $u_B$ is the part of the list indexed by $B$. The final
+equation at the end of a block reaches into the next block if
+there is one.
+
+The first two equations imply $w_B=t\sum_{j\in B}u_j$.
+The last then gives $u_{j+1}=t u_j$. Take the solution with
+$u_0=1$ as cell sizes, so $u_j=t^j$. These are nonnegative
+integers with the desired totals, since
+$\sum_i(v_B)_i=2t\sum_{j\in B}u_j$. Ignore any empty cells.
+Each scalar equation now compares unions of equal size in
+$X$ and $Y$. If the cell counts satisfy the same equations
+they are proportional to the sizes, with proportionality
+factor zero or one by the first cell.
+
+A point in $u_j$ occurs at most $2t+1$ times. A point in
+$w_B$ occurs at most $1+|B|$ times, and one in $v_B$
+at most $2+|B|$ times. This proves the degree and count bounds.
+\end{proof}
+
+Order the cells first on each side and finish by doubling
+from $l=(t+1)S_m$. Write $D_0=\br{\log_2(b/l)}$.
+Since $b<2t(tS_m+1)\le 2tl$, we have $D_0\le\log_2(2t)$.
+The extra $2D_0$ comparisons add at most $D_0$ to any degree.
+Use the regularization above and the single transfers on
+both chosen class pairs. Counting the fixed groups as before
+gives the bound
+\begin{equation}\label{matrixbound}
+                k+20+2(ng+g+m+n+3D_0).
+\end{equation}
+In the implementation we minimize this expression over $n$.
+
+For large $b$ take $n$ to be a power of two between
+$\log b/(\log\log b)^2$ and twice that quantity.
+Then $\log t\sim\log\log b$ and
+$m\sim\log b/\log\log b$, since $2tS_m\le b<2tS_{m+1}$.
+Thus $n=o(m)$, $ng\sim m$, $g=o(m)$ and $D_0=o(m)$.
+This proves the second line of Theorem~\ref{main}.
+
+\subsection{Reaching the constant two}\label{sharp}
+
+We now use the matrix on just one pair $X=A$, $Y=B$.
+A possible exceptional class makes the cell equations
+inexact. The degree bound gives a short list of possible
+errors. We will check the cell counts modulo four on a
+small family of unions. These checks turn every surviving
+error into the contribution of at most one point.
+
+Use the same comparisons and regularization on $X,Y$
+as in \eqref{matrixbound}, including the doubling steps.
+Let $C_0$ be the number of scalar cell equations
+\eqref{kernel}, before doubling and regularization.
+Drop empty cells and any corresponding trivial equations.
+Write $M$ for the matrix of these equations, taken with
+the $X$ terms positive and the $Y$ terms negative.
+The vector $a$ of cell sizes satisfies $Ma=0$.
+There are $C_0+1$ cells, with first size $a_0=1$.
+Knowing $Mz$ and $z_0$ determines $z$ over the integers
+or modulo four. Indeed the elimination in Lemma~\ref{matrix}
+uses no division. To see the inhomogeneous step, write
+$e^v,e^w,e^j$ for the three left sides of \eqref{kernel}
+minus their right sides, restoring zero entries for dropped
+equations. Substitution for $v_B$ and $w_B$ gives
+\[
+ u_{j+1}=t u_j+e^j-e^w-(p_j-r)^{\mathsf T}e^v.
+\]
+After finding all $u_j$, the first two equations recover
+$v_B$ and $w_B$.
+
+Suppose $\dd_{\F}(S)\le1$. If the two class counts agree,
+regularity proves all the desired equalities and we are done
+as before. Otherwise, complement $S$ if necessary so one of
+$X,Y$ has count $c+1$ and all other classes have count $c$.
+Call the former class exceptional. For the actual cell counts
+$z$ we have
+\begin{equation}\label{sparseerror}
+ Mz=\eta e,\qquad
+ e\in\{0,1\}^{C_0},\quad |\operatorname{supp}e|\le D=n+D_0,
+\end{equation}
+where $\eta=1$ if $X$ is exceptional and $\eta=-1$ otherwise.
+In fact the two class unions with $Z$ have counts $2c,2c+1$.
+Every difference for a single transfer is therefore $0$ or
+$\eta$. On the regularized list these differences sum to
+$\eta$ times its common degree, which is at most $D$.
+This bounds the number of errors even on the full list.
+
+\paragraph{Choosing the subsets of cells.}
+Let $\alpha$ be a bit, to be fixed later. Consider all possible
+residual vectors
+\[
+                        v=z-\alpha a\pmod4 .
+\]
+From \eqref{sparseerror} and $v_0\in\{-1,0,1\}$ we obtain
+a list of at most
+\begin{equation}\label{choices}
+       H=6\sum_{j=0}^{\min(C_0,D)}\binom{C_0}j
+\end{equation}
+candidates with the side of the exception specified.
+On either side separately call a residual legal if it is zero
+or, on the exceptional side only, a single coordinate equal
+to one with all other coordinates zero.
+
+\begin{lemma}\label{masks}
+For each side we can choose at most
+$T=4\br{\log_2(H+1)}$ subsets of its cells such that the following
+holds for every candidate. If the residual sums on these subsets
+are all zero on an ordinary side, or all in $\{0,1\}$ on the
+exceptional side, the residual on that side is legal.
+\end{lemma}
+\begin{proof}
+A uniform subset detects an illegal residual with probability
+at least $1/4$. For an ordinary side expose all membership bits
+except one with nonzero coefficient. At most one choice gives
+zero. For the exceptional side a lone nonzero coefficient
+other than one is detected with probability $1/2$.
+If there are at least two nonzero coefficients $u,w$,
+the four possibilities after exposing the other bits are
+\[
+                     r,\quad r+u,\quad r+w,\quad r+u+w
+                         \qquad\pmod4 .
+\]
+They cannot all be in $\{0,1\}$. If $r=0$ this would require
+$u=w=1$, and if $r=1$ it would require $u=w=-1$.
+Both possibilities fail at the last sum.
+
+Repeatedly choose a subset detecting at least a quarter of
+the remaining illegal candidates. Since $H(3/4)^T<1$,
+this suffices. The construction is deterministic, for instance
+by conditional expectations, choosing one membership bit at
+a time and breaking ties towards omission. Only the four
+possible residues of a remaining sum need to be counted.
+\end{proof}
+
+\paragraph{Implementing the residue tests.}
+Use the two directions of transfer for the comparisons below,
+always retaining $Z$. Since $E,F$ both have count $c$,
+\eqref{equality} applies to them. Compare each of the first
+three points of $E$ with the first point of $F$. This fixes
+a common bit $\alpha$ at those points.
+
+For a subset selected by Lemma~\ref{masks}, let the total size
+of its cells be $l'=4q+r$, $0\le r<4$.
+Use the first $l'$ points of $E$. Leave its first $r$ points
+aside and divide the rest into four consecutive pieces of size
+$q$. Compare each piece with the first $q$ points of $F$,
+omitting empty comparisons. The count on this prefix of $E$
+is now congruent to $\alpha l'$ modulo four.
+
+Compare the designated union of cells on its own side with
+this prefix of $E$. For an ordinary side the two counts agree.
+For an exceptional side the first count equals the second
+or is one larger, by the two possible totals $2c,2c+1$.
+Thus the residual sums meet the requirements in
+Lemma~\ref{masks}.
+
+\paragraph{Removing one error.}
+We have proved $z\equiv\alpha a+f\pmod4$, where $f=0$ or
+$f$ is a unit vector on the exceptional side.
+Both $Mz$ and $Mf$ have entries in $\{0,\eta\}$, so their
+congruence gives equality over the integers.
+Consequently $z-f$ is a scalar multiple of $a$. The scalar
+is $z_0-f_0$, is congruent to $\alpha$ modulo four, and lies
+in $\{-1,0,1\}$. Hence it equals $\alpha$.
+
+In the ordinary class of $X,Y$ all occupied positions therefore
+have bit $\alpha$. Compare the first $l=(t+1)S_m$ points of
+each of $X,Y$ with the first $l$ of $E$, and that prefix of
+$E$ with the first $l$ of $F$. The comparison involving the
+ordinary class and the comparison between $E,F$ have equal
+counts. Doubling in $E,F$ from $l$ proves $c=0$ or $b$,
+as required.
+
+\paragraph{Size.}
+There are at most ten transfers per subset of cells, counting
+both directions. The three initial and three final comparisons
+cost at most twelve transfers, and doubling on $E,F$ costs
+at most $4D_0$ more. Combining with the first pair and the
+fixed groups gives the bound
+\begin{equation}\label{sharpbound}
+                 k+33+ng+g+m+n+7D_0+20T .
+\end{equation}
+With the choice of $n$ following \eqref{matrixbound} we have
+$C_0\le ng+g+m-1=O(m)$ and $D=o(m)$.
+The usual binomial estimate gives $\log H=o(m)$.
+Indeed for $D<C_0/2$ the sum in \eqref{choices} is at most
+$(D+1)(e C_0/D)^D$, with $e$ here Euler's number.
+Otherwise use $2^{C_0}$.
+This proves the third line of Theorem~\ref{main}.
+The same estimate holds for a minimizer of
+\eqref{matrixbound}. Writing $J_0=\log b/\log\log b$,
+we have $2m+n\le(2+o(1))J_0$, while
+$b<2tS_{m+1}\le4t^{m+1}$ gives $m\ge(1-o(1))J_0$
+since $n=O(J_0)$. Thus again $m\sim J_0$ and $n=o(m)$.
+
+Computing just the residue list and its chosen subsets costs $k^{o(1)}$
+arithmetic operations on integers of $O(\log k)$ bits. For moderate
+sizes the bound \eqref{sharpbound} can be much larger than
+\eqref{matrixbound}. Whenever it fits the budget $T$, one can
+use all singleton and initial subsets of cells on each side.
+These catch every illegal residual. After the singleton tests
+an exceptional side has only zeros and ones, and a prefix
+ending at a second one would have sum two.
+
+\section{A lower bound without a star}\label{general}
+
+We prove the bound $k+4$ in Theorem~\ref{generalbound}. Let
+$D$ be the row incidence matrix of the prescribed groups,
+$m$ the number of rows, $U\subseteq\Q^m$ its column space
+and $\rho=\dim U$. Write $\mathbf e$ for a vector of ones
+of the appropriate length. Thus $D\mathbf e=k\mathbf e$.
+
+\begin{lemma}\label{code}
+Suppose $R$ is a binary matrix with $m$ different rows of
+weight $k$, all columns in $U$, and a proper nonempty subfamily of columns
+summing to $a\mathbf e$ with $0<a<k$. Then the test fails
+to force a coincidence, even under $B_{k^2}$.
+\end{lemma}
+\begin{proof}
+Solve $DZ=R$ over the rationals. We may prescribe that
+the columns of $Z$ in the subfamily sum to
+$(a/k)\mathbf e$, since any discrepancy is in the kernel
+of $D$ and can be subtracted from one of those columns.
+Similarly prescribe the complementary sum
+$(1-a/k)\mathbf e$. Each row of $Z$ has sum one and
+none is a coordinate vector, by the nonintegral partial sum.
+
+Take the entries of $x$ to be consecutive powers of a large
+integer $M>k^2$. No entry of $t=Zx$ equals an entry of $x$
+if $M$ is sufficiently large, by avoiding the roots of
+finitely many nonzero polynomials. Add a common constant
+to both vectors to make all entries positive, then clear
+denominators. The equations $Dt=Rx$ are preserved. The
+label weights retain $B_{k^2}$ by the base-$M$ digit test.
+The distinct rows of $R$ give an injection.
+\end{proof}
+
+In this section assume the test forces a coincidence.
+No $k$ binary columns in $U$ can separate the $m$ rows.
+Indeed each column and its complement form one slot in
+a code $R$ as in Lemma~\ref{code}. Use constant columns
+to fill any unused slots.
+
+Suppose the rows can be partitioned into $s$ nonempty parts
+with indicators in $U$. Extend their indicators to a basis of
+$U$ by $\rho-s$ columns of $D$. One slot for the partition
+and one for each additional binary column suffice to separate
+all rows. Indeed two rows agreeing on a basis agree on all
+columns of $D$. The partition slot alone sums to $\mathbf e$,
+so Lemma~\ref{code} gives
+\begin{equation}\label{rankcost}
+                      \rho\ge k+s .
+\end{equation}
+In particular $\rho<m$, since otherwise the singleton
+partition is available. Also $\rho\ge k+2$ by partitioning
+according to any nonconstant column. The cases $m\le1$
+already fail the separation test.
+
+\begin{proof}[Proof of Theorem~\ref{generalbound}]
+In fact $\rho=k+2$ is impossible. Work modulo the line
+$\Q\mathbf e$ and denote projected columns by bars.
+Any basis made of $k+1$ projected columns separates all rows
+before projection, since the columns together with $\mathbf e$
+span $U$. On omitting any one of them the rows are no longer
+separated. Thus for \emph{each} basis column there are two rows
+that differ on it and agree on every other basis column.
+
+Omit unused positions. The sum of the projected columns is zero.
+Choose a positive dependence on a minimal nonempty subset of
+these columns and normalize it to
+\[
+           \overline D_0+\sum_{j=1}^{t}a_j\overline D_j=0,
+           \qquad a_j>0 .
+\]
+The last $t$ columns are independent, since otherwise their
+coefficients could be varied until one vanished while the
+coefficient of $\overline D_0$ stayed fixed. Extend them to a
+basis of projected columns. Compare the two rows just found
+for its $j$th member. The unprojected sum is constant, and
+$D_0$ has binary entries, so $a_j=1$.
+
+The $t+1\le k+2$ selected columns therefore have constant
+sum. It is positive since none is unused. It must equal
+$k\mathbf e$ by Lemma~\ref{code} with $R=D$. Hence there
+are no further used positions, contrary to the width bound
+$2k+1$. Any unused positions may be given arbitrary weights
+outside the label set. This proves $\rho\ge k+3$ and
+$m\ge \rho+1\ge k+4$.
+\end{proof}
+
+\section{How many groups beyond a star?}\label{limits}
+
+The next obstruction applies to arbitrary additional groups.
+They need not arise from one common size of omitted set.
+We first recall the relevant bound on minimal zero sums.
+It is included to specify the constants and the scope of the
+application~\cite{KV,AV,KOW}.
+
+\begin{lemma}\label{circuits}
+Suppose $q+1$ subsets of a finite set have equal size. The ground
+set can be partitioned into parts of size at most
+$2^q(q+1)^{(q+2)/2}$ such that on each part all $q+1$ sets have
+the same intersection count.
+\end{lemma}
+
+\begin{proof}
+Assign each point its $q$-vector of incidence differences from
+the first set. These vectors have sum zero and entries in
+$\{-1,0,1\}$. Split into minimal nonempty zero sums. We bound
+the size of one such part. A zero vector alone causes no problem.
+
+Group identical vectors as columns of a matrix $D$ and let $w$
+be the positive integer vector of their multiplicities.
+There are at most $2^{q+1}$ column types, and at most
+$2^{q+1}-2$ nonzero ones. To obtain the stated $2^q$ factor
+we instead bound the number of columns in a decomposition by
+using sign pairs. A minimal zero sum containing both a column
+and its negative has length two. Otherwise each nonzero column is
+a signed nonzero binary vector, and at most one sign of each
+can occur. Thus there are at most $2^q-1$ columns.
+
+Given any nonnegative nonzero dependence on these columns,
+choose one of minimal support within that support. Its kernel
+on the selected $a$ columns has dimension one. Otherwise a
+perturbation in a second kernel direction would allow one
+coefficient to reach zero while leaving a nonzero nonnegative
+vector. Thus $a\le q+1$. Taking $a-1$ independent rows and
+their signed maximal minors gives a positive integer dependence
+$g$. Hadamard's inequality gives
+\[
+              \|g\|_1\le a(a-1)^{(a-1)/2}
+                       \le(q+1)^{(q+2)/2}.
+\]
+Starting from $w$, subtract the largest real multiple of such
+a $g$ that leaves the vector nonnegative. At least one coordinate
+vanishes, so this takes at most $2^q$ steps. If any multiplier is
+at least one, then $g\le w$ coordinatewise and minimality gives
+$g=w$. Otherwise summing the norm bounds proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{extra}]
+Adjoin a dummy point $*$ outside $J$. Apply Lemma~\ref{circuits}
+to $C\cup\{*\}$ and the $q$ groups not containing $C$.
+These $q+1$ sets all have size $k$. If $k$ exceeds the bound of
+the lemma, some part $P$ avoiding $*$ has common intersection
+count $a$ with $1\le a<k$. Indeed the part containing $*$ has
+size less than $k$ and contains at least one point of the first set.
+In particular $|P\cap C|=a$.
+
+Take $M=2k^2$ and $x_j=kM^j$ for $j\ge0$. Fix
+$c\in P\cap C$. Give each position a different label by a map
+$f$ with $f(c)=0$, keeping label $1$ unused. Put
+\[
+ \Delta=x_1-x_0,\qquad
+ t_i=x_{f(i)}+\big(\ind_P(i)-a/k\big)\Delta .
+\]
+These integers are positive. The smallest label belongs to
+a point of $P$, and all the other initial weights exceed $\Delta$.
+Also $t_i\equiv a\pmod k$, so none is a label weight.
+
+Each tested group missing part of $C$ is matched by $f$
+since the shifts sum to zero. On $C\cup\{i\}$ the shift is
+$\ind_P(i)\Delta$. Use the image under $f$, replacing label zero
+by label one exactly when $i\in P$. All images are distinct.
+Indeed a changed image contains label one and the change is
+reversible. This contradicts the assumed forcing property.
+The case $q=0$ is included, since the lemma then has bound one.
+Taking logarithms gives the stated asymptotic lower bound.
+\end{proof}
+
+In particular \eqref{sharpbound} has the optimal second term
+among extensions of a full star at minimum width. The argument
+imposes no corresponding excess for arbitrary families in which
+every star is small.
+\section{Using only the pair condition}\label{paths}
+
+The remaining task in Theorem~\ref{main} is to derive
+\eqref{transport} from equations on just two groups per side.
+We construct a family of complements on the same five classes.
+The core split, $Q_1,Q_2$ and the three groups \eqref{finish}
+are unchanged.
+
+\subsection{Reusing a difference}
+
+For brevity call an exchange $Q\to Q'$ verified if
+$K_Q+h(Q)=K_{Q'}+h(Q')$. Every exchange of a single point
+is verified. Indeed if $Q'=Q-i+j$, use $e(Q)$ and the star
+group at $i$ against $e(Q')$ and the star group at $j$.
+
+A verified difference can be used again. If $P\to P'$ is
+verified and $\ind_{Q'}-\ind_Q=\ind_{P'}-\ind_P$, the pair
+condition gives
+\[
+  K_{Q'}+K_P=K_Q+K_{P'}.
+\]
+Thus $Q\to Q'$ is verified whenever both endpoints are included.
+Exchanges can also be reversed or concatenated. These rules
+only justify implications among the original matching equations.
+
+Include the ten pair unions of classes. For each of the four
+classes $X\ne Z$, retain any class $R$ outside $X,Z$ and
+make a path from $Z\cup R$ to $X\cup R$. In a common order of
+the indices, specified below, replace $Z[i]$ by $X[i]$ one
+point at a time. Include every intermediate set. The endpoints
+of each segment verify the transfer of an interval between
+$Z$ and $X$. By reusing that difference we can transfer the
+same interval in any other context. Whole-class transfers
+connect all ten pair unions, since for distinct $X,Y\ne Z$
+we can pass from $Z\cup X$ through $X\cup Y$ to $Z\cup Y$.
+
+Reach the two special sets $Q_j$ from their pair unions by
+single exchanges. For each class add a set containing it and
+all extras by replacing $d$ members of a second class one by
+one. Including intermediate sets costs at most $4+5d$ groups.
+
+\subsection{One path within the fifth class}
+
+We need comparisons linking old indices to new ones during
+doubling. We arrange a fifth path so that each index except
+zero is introduced by just one exchange.
+
+At stage $h=0,\ldots,L-1$ let $l=2^h$ and $v=\min(l,b-l)$.
+Pair each old index $i<v$ with the new index $i+l$.
+Choose initial membership bits $\sigma_i$ for the points of $Z$
+so that each pair has opposite bits just before its exchange.
+This can be done in advance by a simulation. Give index zero
+bit one. Each new index has not yet been touched. Give it the
+opposite of its parent's current bit, record this as its initial
+bit, and interchange their bits. Pairs in a stage are disjoint.
+
+Put $c(0)=0$ and $c(i)=\lfloor\log_2 i\rfloor$ for $i>0$.
+The common order for the four paths is lexicographic on
+\[
+                     (\sigma_i,\ c(i)\bmod 2,\ i).
+\]
+Start the fifth path at the intermediate set of the $Z$-to-$A$
+path just after the indices with $\sigma_i=0$ have been exchanged.
+This gives the desired initial bits on $Z$. At each stage
+perform the exchanges in $Z$ with parents of current bit zero
+first, followed by those with parents of current bit one.
+The path uses $b-1$ single exchanges in total.
+
+For one of the two bits at one stage let $P$ denote its parent
+indices and $U=P+l$ the corresponding new indices. We may
+transfer $Z[P]$ to $Z[U]$ in one verified exchange. Use the
+endpoints of this part of the fifth path, reversing direction
+if necessary.
+
+\begin{lemma}\label{intervals}
+In the common order, $P$ is a union of at most two intervals
+and $U$ is an interval, possibly empty.
+\end{lemma}
+\begin{proof}
+Before stage $h$ the bit at $i<v$ has been toggled $h-c(i)$
+times. For $i>0$ this includes its introduction at stage $c(i)$.
+For $i=0$ it counts all previous stages. Thus the current bit
+is determined by the two sorting bits and the parity of $h$.
+Each possible current bit allows exactly two of the four
+sorting-bit pairs. Restriction to $i<v$ takes a prefix of each
+such class, proving the assertion for $P$.
+
+All new indices at this stage have $c(i)=h$.
+The members of $U$ are precisely the new indices with the
+chosen opposite initial bit. They are the intersection of one
+sorting class with the numerical interval $[l,l+v)$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.16cm,y=.54cm,
+  every node/.style={font=\small\sffamily,text=ink}]
+\fill[cool,rounded corners=3pt] (-3.35,-2.62) rectangle (7.60,.62);
+\foreach \x in {0,7} {
+  \fill[teal,rounded corners=2pt] (\x-.46,-.44) rectangle (\x+.46,.44);}
+\foreach \x in {5,6} {
+  \fill[rust,rounded corners=2pt] (\x-.46,-.44) rectangle (\x+.46,.44);}
+\node[anchor=west] at (-3.2,0) {Sorted index};
+\node[anchor=west] at (-3.2,-1) {Initial bit};
+\node[anchor=west] at (-3.2,-2) {Bit before stage 2};
+\foreach \x/\i/\a/\b/\colour in {
+  0/1/0/0/white,1/4/0/0/ink,2/7/0/0/ink,3/3/0/1/ink,
+  4/0/1/1/ink,5/5/1/1/white,6/6/1/1/white,7/2/1/0/white} {
+  \node[font=\small\sffamily\bfseries,text=\colour] at (\x,0) {\i};
+  \node at (\x,-1) {\a};
+  \node at (\x,-2) {\b};}
+\end{tikzpicture}
+
+\small\color{muted}For $b=8$ and $h=2$, the parents of bit zero
+$\textcolor{teal}{P=\{1,2\}}$ occupy two end intervals.\\
+Their children $\textcolor{rust}{U=\{5,6\}}$ are consecutive.
+\end{center}
+
+\subsection{Comparisons through the fifth class}
+
+Prepare comparisons for both $(A,B)$ and $(E,F)$.
+Write $X,Y$ for the current pair and retain a class $R$ outside
+$X,Y,Z$. First compare the points of index zero by adding the
+two single exchanges that give \eqref{equality}.
+
+For each nonempty $P,U$ as above compare $X[P]$ with $Y[U]$,
+and $Y[P]$ with $X[U]$. For example, from $X\cup R$ use
+the transfers
+\[
+ X[P]\ \longrightarrow\ Z[P]\ \longrightarrow\ Z[U]\
+       \longrightarrow\ Y[U].
+\]
+Use at most two intervals by Lemma~\ref{intervals}, then
+the fifth path, then one interval, keeping $R$ fixed.
+All exchanges are valid since $P,U$ are disjoint. Include all
+intermediate sets and also the sets in the reverse transfer
+starting from $Y\cup R$. Every added set is connected by
+verified exchanges to a pair union, proving \eqref{transport}
+throughout the family.
+
+At least one class pair has the common count when the range
+is at most one. For that pair, if all bits at the first $l$
+indices agree, each comparison with $P$ forces all new bits in
+$U$ to have that value by \eqref{equality}. The two choices of
+parent bit exhaust the new indices. As in Section~\ref{balanced},
+the comparison at zero and induction give the range condition.
+
+Per stage there are two class pairs, two parent bits, two ways
+to assign the classes to $P,U$, two directions and at most
+four exchanges per direction. This costs at most $64$ groups.
+Counting the four initial singleton exchanges and all paths gives
+\[
+ s+10+4(b-1)+(b-1)+(4+5d)+4+64L+3
+      =2k+20+4d+64L.
+\]
+Lemma~\ref{recover} now proves the final line of Theorem~\ref{main}.
+
+\subsection{Intermediate independence assumptions}\label{intermediate}
+
+For $p\ge1$ assume that equal sums of $p+1$ group weights
+on each side force equal sums of their label incidence vectors.
+Repetition of groups is allowed. Padding then gives the same
+conclusion for any smaller number of groups on each side.
+
+\begin{corollary}\label{stride}
+With this assumption, the recovery in Theorem~\ref{main}
+requires at most
+\[
+                    k+\br{k/p}+46+192L
+\]
+groups. In particular any $p\to\infty$ suffices for size
+$k+o(k)$ at minimum width.
+\end{corollary}
+\begin{proof}
+A change of up to $p$ points in a complement is now verified
+directly by the argument for \eqref{transport}. Keep every
+$p$th vertex on each of the five paths, starting with the
+first, and also the last vertex of each path. Keep the start
+of the fifth path on the first path. Retain the endpoints of
+every path segment invoked by a transfer in the comparisons,
+and keep all groups outside the paths used in the proof.
+Even if a needed group already occurred along a path, retain
+it for its other use. Consecutive retained vertices on a path
+differ by at most $p$ points. Thus all the same differences
+can still be used. The pair unions, comparisons and sets
+covering the extras still force the range condition.
+
+Besides the pair unions, sampling the four paths adds at most
+$4(\br{b/p}-1)$ groups. The fifth adds at most
+$1+\br{(b-1)/p}$. There are at most $128L$ extra endpoints
+of segments since each of the $64L$ possible transfers can use
+two. The remaining groups number at most
+$s+10+(4+5d)+4+64L+3$, including the pair unions.
+Substitution of $s=k+2=5b+d$ and $0\le d\le4$ gives the bound.
+\end{proof}
+
+There is also a way to weaken $B_{k^2}$ while retaining the
+second term in \eqref{sharpbound}. Put
+$J_0=\log k/\log\log k$ and use $a$ regular classes, where
+$a\to\infty$ and $a=o(\sqrt{J_0})$. Take
+$b=\lfloor(k+2)/a\rfloor$ and $r=2b$.
+Use all the pair unions and one set per class covering the extras.
+The five named classes and the remaining construction are
+unchanged. The extra cost is $O(a^2)=o(J_0)$,
+$\log b\sim\log k$, and the surplus of fewer than $a$ points
+still fits inside a class. Only $2b+1$ groups per side are
+required in \eqref{transport}. Thus $B_{k(2b+1)}$ suffices,
+with $k(2b+1)=o(k^2)$.
+\section{When the other groups avoid the core}\label{unsplit}
+
+A variant with a larger set of positions recovers every position
+outside the core. It illustrates the cost of insisting that no
+auxiliary group meet the core.
+
+Here $s=k+r$ with $2\le r<k$ and $|C|=k-1$ as before.
+Use the full star and only groups $B=V\setminus Q$ for
+$Q\in\F\subseteq\binom Vr$. The width is $2k+r-1$.
+Under $B_{k^2}$, equation~\eqref{transport} holds by exactly
+the same argument, now with $e(Q)=V\setminus Q$.
+
+\begin{proposition}\label{avoid}
+With the two conditions of Section~\ref{architecture},
+every position in $V$ has its own label of equal weight.
+For all sufficiently large $k$ one can achieve this with
+\[
+\begin{aligned}
+ \text{width}&\le 2k+2^{2/3}k^{2/3}+O(k^{1/3}),\\
+ \text{size}&\le k+3\cdot 2^{-1/3}k^{2/3}+O(k^{1/3}).
+\end{aligned}
+\]
+\end{proposition}
+
+\begin{proof}
+Use the notation of Lemma~\ref{columns}. Counting the singleton
+labels and those missing just one position in $K_Q$ gives
+\[
+ k\ \ge\ \sum_{i\in B}p_i+\sum_{i\notin B}n_i=ka+N .
+\]
+Thus $a=1$, $N=0$, and $K_Q$ consists precisely of the $k$
+singleton labels at the points in $B$. Each $H_i$ now has the
+same $k-1$ labels together with its private label $u_i$.
+The common difference $t_i-x_{u_i}$ vanishes on summing over $B$.
+
+Write $k=(m-2)b+d$ for integers $m\ge5$, $b\ge1$ and
+$0\le d\le b$. Take $r=2b$ and split $V$ into $m$ regular
+classes of size $b$ and $d$ extras. Use all pair unions,
+the $m$ sets covering the extras, and doubling on two disjoint
+pairs with a fifth class retained. The argument in
+Section~\ref{balanced} is unchanged for $m$ classes. We need
+neither $Q_1,Q_2$ nor the final three groups.
+Hence the width is $2k+2b-1$ and the size is at most
+\[
+          k+2b+\frac{m(m+1)}2+4+8\br{\log_2 b}.
+\]
+Take $m=\br{(2k)^{1/3}}$, $b=\lfloor k/(m-2)\rfloor$.
+Then $d<m-2\le b$ for large $k$, and
+$b=2^{-1/3}k^{2/3}+O(k^{1/3})$. Substitution proves the bounds.
+\end{proof}
+
+\begin{proposition}\label{uncovered}
+For this form of test to force even one coincidence under
+$B_{k^2}$, every pair of points of $V$ must lie in some $Q\in\F$.
+\end{proposition}
+\begin{proof}
+Suppose $i,j$ are uncovered. Each group $B$ must meet $\{i,j\}$.
+Use $M=2k^2$, $x_a=kM^a$ for $a\ge0$ and
+$\Delta=(x_1-x_0)/k=M-1$.
+Besides labels $0,1$, take distinct private labels $p_l$
+for $l\in V\setminus\{j\}$ and a disjoint set $U$ of
+$k-2$ further labels. Use star images
+\[
+ U\cup\{p_i,1\},\qquad U\cup\{0,1\},\qquad U\cup\{0,p_l\}
+\]
+at $i,j,l$ respectively, with $l\ne i,j$.
+For $B$ take all $p_l$ for $l\in B\setminus\{j\}$.
+Add label $1$ if both $i,j$ occur and label $0$ if $i$ is absent.
+These are distinct $k$-sets since the private labels and
+cardinality recover $B$. They avoid $U$, which is nonempty
+since $k\ge3$.
+
+Give the positions of $V$ weights
+\[
+ t_i=x_{p_i}+(k-1)\Delta,\qquad
+ t_j=x_1-\Delta,\qquad t_l=x_{p_l}-\Delta\quad(l\ne i,j).
+\]
+Give $C$ total weight $x(U)+x_0+\Delta$ by assigning one to
+$k-2$ of its positions and the remainder to the last.
+All weights are positive and congruent to one modulo $k$.
+The star sums give the specified images. For $B$ containing
+$i$ the shifts cancel. Otherwise $j$ occurs and the shift
+$-k\Delta$ replaces $x_1$ by $x_0$. Thus every comparison
+holds without any coincidence.
+\end{proof}
+
+Counting pairs yields $|\F|\binom r2\ge\binom{k+r}2$, hence
+\[
+ |\T|-k\ge r+\frac{k^2}{r^2}\ge 3\cdot 2^{-2/3}k^{2/3}.
+\]
+This explains the exponent in Proposition~\ref{avoid}. At minimum
+width this form of test even requires every omitted pair.
+The split of the core in Section~\ref{architecture} removes
+this obstruction.
+\section{Consequences for additive orders}\label{app}
+
+\subsection{The certificate}
+
+We spell out the connection to the companion paper~\cite{Main}.
+For a set $A$ of positive integers, ordinary order at most $h$
+means that every sufficiently large integer is a sum of at most
+$h$ members of $A$. Restricted order at most $h$ requires the
+summands to be distinct. Allowing zero does not change either
+definition. A row is a multiset of at most $h$ members of $A$.
+Its weight is the sum of its entries, and it is \emph{simple}
+if there are no repetitions.
+
+An input consists of rows $X_j=R+P_j$ indexed by $j\in I$,
+where $+$ denotes multiset addition. The petals $P_j$ are
+nonempty with pairwise disjoint supports avoiding the root $R$.
+Each petal must be active. This means there is no replacement
+of $R$ of the same weight that, together with $P_j$, makes a
+simple row. The comparison of root weights uses at most $h-1$
+terms on either side.
+
+Fix $k\ge18$ and any test in Theorem~\ref{main}. Mark one point
+of $W$. A certificate consists of $2k+1$ output rows $Y_i$
+with the marked row simple, and a matching from the test to
+$k$-sets of input indices. Its equations use $t_i$ equal to the
+weight of $Y_i$ and $x_j$ equal to the weight of $X_j$.
+Require also that in each equation at least $k$ different entries
+have larger multiplicity on the input side. They survive
+cancellation and division by the common divisor of the remaining
+coefficients. In particular the resulting primitive relation
+has at least $k$ terms on the input side. No separation of the
+input weights is imposed in this definition.
+
+\newpage
+\begin{corollary}\label{orders}
+Suppose $A$ has ordinary order at most $h$. The following
+conditions are equivalent.
+\begin{enumerate}
+\item The restricted order is at most $h$.
+\item Every sufficiently large finite input has a certificate,
+with a uniform threshold on $|I|$.
+\item Every input indexed by $\N$ has a certificate.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Suppose the first condition holds with threshold $N$.
+At most $N$ petals have input weight below $N$, since they
+use disjoint positive entries. For each remaining $X_j$
+choose a simple row of its weight. At least one entry of $P_j$
+has been lost in multiplicity, since otherwise deleting $P_j$
+from the simple row would give a forbidden replacement of $R$.
+
+Draw an arrow from $j$ to $l\ne j$ if this chosen row meets
+$P_l$. Each vertex has at most $h$ outgoing arrows. Each
+induced graph therefore has a vertex with at most $2h$ neighbours.
+Greedy deletion of such a vertex with its neighbours gives
+$2k+1$ independent vertices whenever
+$|I|\ge N+(2h+1)(2k+1)$. Use their chosen rows as outputs
+and the corresponding indices in every group. The lost entries
+of each group remain lost and are distinct, giving the required
+surplus. This proves the second condition. Truncation proves
+the third.
+
+If the first condition fails, unboundedly many integers have
+ordinary representations in budget $h$ but no simple one.
+Among multisets contained in representations of unboundedly many
+such integers take a root $R$ of largest cardinality.
+The residual entries can avoid any prescribed finite set at
+all sufficiently large such integers. Otherwise one more fixed
+entry could be adjoined to $R$. Recursively choose representations
+containing $R$ with nonempty residual petals avoiding the root
+and all earlier petals. Require successive weights to have
+ratio greater than $k^2$. The petals are active since a root
+replacement would give a simple representation.
+
+These weights satisfy $B_{k^2}$. After cancellation the largest
+remaining term on one side would exceed the entire other side.
+A certificate would give a coincidence at the marked simple
+row by Theorem~\ref{main}, which is impossible.
+\end{proof}
+
+For the equality of the two orders take $h$ to be the least
+ordinary order and choose $k>h$ as large as desired. The
+group comparisons then avoid any prescribed finite band of
+primitive orders starting at $h$. Their number measures the size
+of a certificate. Finding a certificate can take many more steps.
+
+\subsection{A density estimate from simultaneous recovery}
+
+\begin{corollary}\label{density}
+Suppose $n\ge 2k+1$ and a fraction $1-\eps$ of the $k$-sets
+of $n$ positions are matched. Let $L$ be the set of positions
+whose weights occur among none of the labels used in the
+matching. If the label assumption of a test of size $M$
+in Theorem~\ref{main} holds, then
+\[
+ 1-\left(1-\frac{|L|}n\right)^k
+ \ \le\ 1-\frac{\binom{n-|L|}k}{\binom nk}\ \le\ M\eps.
+\]
+In particular $|L|/n\le 2M\eps/k$ if $M\eps\le1/2$.
+\end{corollary}
+\begin{proof}
+Place the test uniformly on the $n$ positions. Every group
+is uniform, so a group is missing somewhere in the test with
+probability at most $M\eps$. Such a miss is necessary whenever
+the uniform copy of $W$ meets $L$. This proves the second
+inequality. Sampling without replacement gives the first one.
+The last assertion follows from $1-z\le e^{-z}$ and
+$-\log(1-z)\le2z$ for $0\le z\le1/2$.
+\end{proof}
+
+For an equivalent budget version, allow $n\ge2k+1$ output rows
+and retain the surplus requirement on the matched groups.
+If at most $D$ rows are nonsimple, impose
+\[
+           M\eps+\frac{\binom Dk}{\binom nk}<1.
+\]
+Indeed, failure of restricted order gives the separated input
+in the proof of Corollary~\ref{orders}. On that input every
+simple row belongs to $L$, contradicting Corollary~\ref{density}.
+The direct construction in Corollary~\ref{orders} matches
+all groups with simple rows.
+
+For instance, take input weights $3\cdot4^j$ with $j\ge0$,
+from three copies of each square $4^j$. The pair condition
+holds simultaneously for all $k$ by base-four digits after
+division by three. No simple row of at most four squares has
+one of these weights. For $j\ge2$ all terms must be even
+squares, since divisibility by four would otherwise require
+four odd squares, giving residue four modulo eight.
+Divide by four and descend to $3$ or $12$. Neither is a sum
+of distinct members of $\{0,1,4,9\}$. Thus Corollary~\ref{density}
+bounds the fraction of simple output rows even when all other
+rows are arbitrary. For the shorter tests one may thin the input
+sequence to successive ratios exceeding $k^2$.
+
+\section{Reproducibility and scope}
+
+The file \texttt{width.py} generates the groups. For example,
+\texttt{python3 width.py 18 pairs} prints one group per line
+on positions $0,\ldots,36$, with zero a possible marked point.
+The methods \texttt{prefix}, \texttt{circuit}, \texttt{sharp}
+and \texttt{pairs} follow the order of Theorem~\ref{main}.
+For Corollary~\ref{stride} append, for example,
+\texttt{-{}-stride 3} to the command. The table gives actual
+group counts after removing duplicates.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & Width & Doubling & Cells & Residues & Exchanges & $5k$\\
+\midrule
+18   & 37   & 51   & 57   & 70   & 118  & 90\\
+64   & 129  & 122  & 118  & 164  & 326  & 320\\
+256  & 513  & 330  & 322  & 424  & 842  & 1280\\
+1000 & 2001 & 1090 & 1072 & 1257 & 2446 & 5000\\
+4096 & 8193 & 4202 & 4186 & 4484 & 8762 & 20480\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run \texttt{python3 check\_width.py} with Python 3.10 or later
+and assertions enabled. Both files use only the standard library.
+The separate checker reconstructs complements from the final
+group lists. For the pair condition it discards all path data.
+Starting with single exchanges, it merges components whenever
+an equal incidence difference has already been verified
+within one component. This recovers connectivity at all
+fourteen sampled sizes through $k=256$, plus $56$ checks
+on subsampled paths. For $k=18,19$ it checks the range condition
+exhaustively up to complementation for all four original lists.
+This covers $12\,582\,912$
+subsets counted across lists. Six further examples in
+Section~\ref{unsplit} cover $1\,323\,104$ subsets.
+
+For the matrix construction, the checker confirms that every
+transfer in the degree certificate occurs in the final list.
+It checks the incidence degrees, tests cell kernels by rational
+elimination through $n=64$, and propagates the common bit by
+closure without using the doubling order. For the residue tests,
+it independently inverts the equations over the rationals and
+checks $15\,744$ residual cases for the lists built by conditional
+expectations. For the other lists it checks the presence of the
+singleton and prefix tests. It also verifies $41\,686$ star obstruction equations
+and $13\,029$ uncovered-pair equations, and rejects eight
+deliberately altered examples.
+
+\newpage
+As a separate check on Section~\ref{general}, the script
+enumerates all $252$ families of five pairs on five positions
+and all $1\,623\,160$ families of six triples on seven positions.
+In each case it finds unused positions reducing the width,
+a separating set of $k$ coordinates, a proper constant column
+sum, or full row rank. This directly verifies the obstructions
+in those cases without implementing the argument about minimal
+positive dependencies.
+
+These finite computations supplement the proofs. The Lean verification of the companion
+paper's $5k$ test concerns a different construction. We have
+not formalized the improved bounds here. The minimum size
+among arbitrary families remains open, as does the optimal
+leading constant under the pair condition.
+
+\paragraph{A small instance of the residue test.}
+For $k=18$ there are five classes of size four and no extras.
+The choice $n=8$, $t=2$, $m=1$ gives one block.
+The $X$ cells have sizes $1,2$ and the four nonempty $Y$ cells
+all have size one. The system compares the first $X$ cell with
+each $Y$ cell and the second $X$ cell with two $Y$ cells together.
+With errors allowed, the generator chooses three subsets of
+cells on each side. The final test uses $70$ groups on $37$
+positions. At this size the doubling test needs only $51$ groups.
+The residue tests are intended for the asymptotic bound.
+
+\paragraph{Acknowledgement.}
+Javi Lopez directed this work and used OpenAI Codex (GPT-6)
+to develop the proofs, write the manuscript and implement the
+computational checks.
+
+\begin{thebibliography}{9}
+
+\bibitem{AV}
+N.~Alon and V.~H.~V\~u,
+\href{https://doi.org/10.1006/jcta.1997.2780}{Anti-Hadamard matrices,
+coin weighing, threshold gates, and indecomposable hypergraphs},
+\emph{J. Combin. Theory Ser.~A} \textbf{79} (1997), 133--160.
+
+\bibitem{EG}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arith.} \textbf{37} (1980), 201--207.
+
+\bibitem{FI}
+Y.~Filmus and F.~Ihringer,
+\href{https://doi.org/10.1016/j.jcta.2018.11.006}{Boolean degree 1 functions
+on some classical association schemes},
+\emph{J. Combin. Theory Ser.~A} \textbf{162} (2019), 241--270.
+
+\bibitem{Fomin}
+D.~Fomin,
+\href{https://doi.org/10.1080/00029890.2019.1577088}{Is the multiset
+of $n$ integers uniquely determined by the multiset of its $s$-sums?},
+\emph{Amer. Math. Monthly} \textbf{126} (2019), 400--417.
+
+\bibitem{KV}
+D.~N.~Kozlov and V.~H.~V\~u,
+\href{https://doi.org/10.1006/jcta.1996.2724}{Coins and cones},
+\emph{J. Combin. Theory Ser.~A} \textbf{78} (1997), 1--14.
+
+\bibitem{KOW}
+S.~Kuhlmann, T.~Oertel and N.~Wengiel,
+\href{https://arxiv.org/abs/2611.14140}{Davenport constants of
+high-dimensional integer sets}, preprint, 2026.
+
+\bibitem{Main}
+J.~Lopez, \companion, companion manuscript, December 2026.
+Project repository \github.
+
+\end{thebibliography}
+\end{document}
