@@ -1,0 +1,512 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs,array}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Distinct sums of quadratic values in every rank},
+  pdfauthor={Javi Lopez},pdfsubject={Erdos and Graham, Remark 3(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Quadratic forms of every rank}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 26 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rh}{\widehat h}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\medskip}
+\linespread{1.045}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\V}{\mathcal V}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+
+
+\begin{center}
+{\LARGE\bfseries\color{ink}Distinct sums of quadratic values\\[3pt]
+in every rank\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 26 December 2026}
+\end{center}
+\begin{abstract}
+Let $A$ be the positive values of a primitive positive definite
+integral quadratic form on the full integer lattice. The ordinary
+and restricted orders agree in every rank at least three. Together
+with the binary classification in~\cite[Theorems~1--2]{Binary} and
+the classical case of squares, this leaves exactly seven exceptional
+sets in all ranks. In higher ranks a local test at any budget
+$j\ge2$ gives a fixed partition into $j$ parts and linearly many
+disjoint representations of each large target, even for finite unions
+of value sets. We also give residue tests for orders three and four.
+\end{abstract}
+
+\section{Seven exceptional sets}
+For $A\subseteq\Z_{>0}$ let $h(A)$ be the least $h$ such that every
+sufficiently large integer is a sum of at most $h$ elements of $A$.
+Write $\rh(A)$ for the corresponding order with pairwise distinct
+values. A nonexistent order is infinite. Erd\H{o}s and Graham ask
+when the two orders of a basis coincide~\cite[p.~206, Remark~3(iii)]{EG}.
+
+Write $\V(F)=F(\Z^r)\setminus\{0\}$, where $F$ is homogeneous,
+positive definite and integral of positive rank $r$. Mixed coefficients
+may be odd. Primitivity means that all coefficients together have gcd
+one. Put $[a,b,c]=ax^2+bxy+cy^2$.
+
+\begin{theorem}[Using \cite{Binary} for rank two]\label{seven}
+Given the promise $A=\V(F)$ for a primitive form as above, the orders
+differ precisely when $A$ equals one of the seven sets in the table.
+In all other cases $h(A)=\rh(A)\le4$.
+\end{theorem}
+\panel{\centering
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lll@{}}
+\textbf{Generating form} & \textbf{Values through 11} & $(h,\rh)$\\[2pt]
+$x^2$ & $1,4,9$ & $(4,5)$\\
+$[1,1,1]$ or $[1,0,3]$ & $1,3,4,7,9$ & $(2,3)$\\
+$[1,1,3]$ & $1,3,4,5,9,11$ & $(2,3)$\\
+$[1,0,5]$ & $1,4,5,6,9$ & $(2,3)$\\
+$[1,0,10]$ & $1,4,9,10,11$ & $(2,3)$\\
+$[2,2,3]$ & $2,3,7,8,10$ & $(2,3)$\\
+$[2,0,5]$ & $2,5,7,8$ & $(2,3)$
+\end{tabular}}
+The middle column distinguishes the rows. If the rank is hidden,
+a matching prefix leaves one candidate to compare with the whole set.
+The distinction between the two kinds of information is essential.
+\clearpage
+
+\section{Proof and limits of the classification}
+
+\hd{One variable.} The only primitive unary form is $x^2$.
+Lagrange's theorem and the obstruction $7\bmod 8$ for three squares
+give ordinary order four. Pad a representation of $2\cdot4^k$,
+$k\ge1$, by at most four squares with zeros. All roots must be even.
+Indeed reduction modulo four leaves either zero or four odd roots,
+and four odd squares sum to $4\bmod8$.
+Descent to 2 forces a repeated positive square.
+
+For the upper bound remove $u=1$ from even $n$ and $u=4$ from odd
+$n$. At the odd residual $N=n-u$, Jacobi's four-square formula
+gives at least $8N$ ordered signed representations. Those containing
+zero, $u$, or an equal pair of squares contribute only
+$O_\varepsilon(N^{1/2+\varepsilon})$. For a fixed forbidden square
+fix one more root and use the two-square divisor bound. For a collision
+fix the common absolute root and use the same bound, allowing both
+signs. A remaining sum of zero has just one representation. This
+proves the classical order pair $(4,5)$.
+
+\hd{Two variables.} Theorems~1--2 of~\cite{Binary} give seven
+exceptional classes of binary forms, which yield six sets.
+For $x^2+xy+y^2$ one may make $y$ even. Swap the variables if $x$
+is even, or replace $y$ by $-x-y$ when both are odd. Completing the
+square now gives exactly the values of $[1,0,3]$. Distinct rows have
+different prefixes. In rank two alone, the middle column of the last
+six rows settles equality with no further queries, by~\cite{Binary}.
+
+\hd{Higher ranks.} Theorem~\ref{local} and Corollary~\ref{four}
+below prove $h=\rh\le4$ in all higher ranks. Thus no such form gives
+a set in the table. This completes the proof of Theorem~\ref{seven}
+subject to those results.
+
+\begin{corollary}[Membership information]\label{hidden}
+On this promised family, equality has a finite witness whenever it
+holds. If the rank is hidden, inequality has no finite membership
+witness at any of the seven exceptions.
+\end{corollary}
+\begin{proof}
+For equality, one differing bit for each candidate suffices. Read
+through 11 first and at most one candidate remains. Membership in
+each fixed candidate is computable by finite enumeration.
+At an exceptional set, take its displayed form $F$ and append
+$M(z^2+w^2)$ with $M$ exceeding every queried integer. This primitive
+form has rank at least three and agrees at all queried positions.
+\end{proof}
+The argument rules out an always-halting adaptive decision algorithm
+using only membership in $A$, even with arbitrary query positions.
+\clearpage
+
+\section{Local representation by two or more blocks}
+
+\begin{theorem}\label{local}
+Let $F$ have rank $r\ge3$ and put $A=\V(F)$. Primitivity is
+unnecessary here. For fixed $j\ge2$ the following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item $h(A)\le j$.
+\item $F^{\oplus j}$ represents every element of $\Z_p$ at every prime $p$.
+\item Every sufficiently large $m$ is a sum of exactly $j$ pairwise
+different positive values of $F$.
+\item $\rh(A)\le j$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Clearly (3) implies (4), which implies (1). From (1) pad with zero
+vectors and take large targets in every class modulo every prime
+power. Compactness gives (2). We prove that (2) implies (3) here and give a second proof in Section~4.
+
+\hd{Counting vectors.} Set $Q=2F^{\oplus j}$, $d=rj\ge6$,
+$k=2m$ and $B=\sqrt{k}$. Doubling gives an integral symmetric
+matrix even when $F$ has an odd mixed coefficient. The weak local
+solubility condition of Browning and Dietmann~\cite[\S1.2, p.~6]{BD}
+requires $Q(x)\equiv k\bmod p^t$ to be soluble for every prime power.
+Condition (2) gives an actual $p$-adic solution before doubling,
+so this holds also at 2. In their notation, Proposition~1 and
+(2.17) on p.~13 of~\cite{BD} give, since $k>0$ and $\gamma_d=0$,
+\[
+ N_{w_Q}(Q-k;B)
+ =\frac{\sigma_\infty\mathfrak S(k,Q)}{|\Delta_Q|^{1/2}} B^{d-2}
+ +O_\varepsilon\!\left(\|Q\|^{d/2+\varepsilon}
+                  B^{(d-1)/2+\varepsilon}\right).
+\]
+Here $\sigma_\infty\asymp1$ by (2.17). After their rescaling the
+weight $w_1$ is positive on a patch of the unit sphere near the
+first basis vector. Their Proposition~2 and (2.18), p.~14, give
+$\mathfrak S(k,Q)\gg_\varepsilon|\Delta_Q|^{-1/(d-4)-\varepsilon}$
+under weak local solubility for $d\ge5$. Since $0\le w_Q\le1$ by
+(2.11)--(2.14), the unweighted count is $\gg_{F,j}m^{d/2-1}$.
+
+\hd{Removing coincidences.}
+The number of vectors of value $t$ under $F$ is
+$O_{F,\varepsilon}((1+t)^{r/2-1+\varepsilon})$.
+Fix $r-2$ coordinates in $O_F((1+t)^{(r-2)/2})$ ways.
+Complete the square in the remaining pair, clearing a fixed
+denominator from the binary Hessian. This injects the solutions
+into a positive definite binary equation at an integer $O_F(t)$,
+by the nonnegative Schur complement. Multiplying $[a,b,c]$ by $4a$
+gives $(2ax+by)^2+(4ac-b^2)y^2$. For positive norm $N$ there are
+at most $\tau(N)$ integral ideals of norm $N$ in the imaginary quadratic
+field, by prime ideal factorization, and at most six generators per
+principal ideal. At zero there is at most one vector.
+
+Only $O_j(m^{j-2})$ nonnegative value compositions have a zero or an
+equality, since each imposes a second independent linear equation.
+They cost $O_{F,j,\varepsilon}(m^{d/2-2+j\varepsilon})$ vectors in all,
+negligible for $j\varepsilon<1$.
+\end{proof}
+\clearpage
+
+\section{A partition that gives disjoint representations}
+
+The next proof of Theorem~\ref{local} gives quantitatively stronger
+conclusions. It begins with a statement about arbitrary sets.
+
+\begin{lemma}\label{part}
+Let $j\ge2$ and let $A\subseteq\Z_{>0}$.
+Suppose there is a modulus $M\ge1$ and a set $R\subseteq\Z/M\Z$
+such that
+\begin{equation}\label{eq:progress}
+ jR=\Z/M\Z,\qquad
+ \#\{1\le t\le X:t\bmod M\in R,\ t\notin A\}=o(X).
+\end{equation}
+There is one partition $A=A_1\sqcup\cdots\sqcup A_j$ by residue
+classes such that every large $m$ has $\gg_{M,j}m^{j-1}$
+representations in $A_1+\cdots+A_j$. One can choose
+$\gg_{M,j}m$ such representations with no value occurring twice
+anywhere in the chosen family.
+\end{lemma}
+
+\begin{proof}
+Put $\ell=1+M2^{j+1}$, coprime to $M$. In $\Z/\ell\Z$ let
+\[
+  C_1=\{1,2,4,\dots,2^j\}.
+\]
+Take $C_2,\dots,C_{j-1}$ to be distinct singletons outside $C_1$,
+none if $j=2$, and give all remaining residues to $C_j$.
+Then $C_1+\cdots+C_j=\Z/\ell\Z$. Indeed, let $z$ be the target
+after subtracting the singleton sum. At most two choices $x\in C_1$
+have $z-x\in C_1$ by uniqueness of two-term sums of powers of two
+up to order, including repeated powers. There is no wrap-around.
+At most $j-2$ more choices have $z-x$ in one of the singleton classes.
+This leaves at least one choice.
+
+Take $A_i$ to consist of the elements of $A$ in $C_i$ modulo $\ell$.
+For a given $m$ choose $j$ classes in $R$ summing to $m$ modulo $M$,
+and one class from each $C_i$ summing to $m$ modulo $\ell$. By the
+Chinese remainder theorem the resulting classes modulo $P=M\ell$
+have positive representatives $1\le b_i\le P$. Before omissions the
+number of ordered words for large $m$ is
+\[
+ \binom{(m-\sum_i b_i)/P+j-1}{j-1}
+ \sim \frac{m^{j-1}}{P^{j-1}(j-1)!}.
+\]
+Each lost value spoils at most $jm^{j-2}$ words. Fix its position
+and all but one of the remaining entries. By~\eqref{eq:progress}
+the loss is $o(m^{j-1})$. Greedily selecting a word costs at most
+$j^2m^{j-2}$ words meeting it. Thus the number of disjoint
+representations is at least $\eta m$ for all large $m$, where
+\begin{equation*}
+             \eta=\frac1{2j^2P^{j-1}(j-1)!}.
+\qedhere
+\end{equation*}
+\end{proof}
+The powers of $m$ are best possible by counting positive compositions
+and available values. Deleting any set of upper natural density below
+$\eta$ preserves at least one word for every large $m$. If the original
+ordinary order is $j$, the orders of the remainder are both $j$ by
+monotonicity.
+\clearpage
+
+\subsection{Finite unions and a second proof of Theorem~\ref{local}}
+
+Let $A$ be the union of the positive value sets of finitely many
+forms $F_i$ of ranks $r_i\ge3$. Let $H_i$ denote their integral
+Hessians, so $2F_i(x)=x^TH_i x$. Put
+\[
+ S=\{p:p\mid 2\textstyle\prod_i\det H_i\},\qquad
+ U_{i,p}=F_i(\Z_p^{r_i}),\quad
+ U=\bigcup_i\prod_{p\in S}U_{i,p}\subseteq G=\prod_{p\in S}\Z_p .
+\]
+Each $U_{i,p}$ contains zero. At $p\notin S$ every block represents
+all of $\Z_p$. Indeed a nonsingular ternary subform over the odd
+residue field is isotropic and contains a hyperbolic plane. All
+residues therefore have nonsingular representatives, which lift.
+
+\begin{theorem}\label{union}
+For $j\ge2$ the following equivalence holds.
+\[
+ h(A)\le j\quad\Longleftrightarrow\quad jU=G
+       \quad\Longleftrightarrow\quad \rh(A)\le j .
+\]
+When it holds, the partition and packing of Lemma~\ref{part} apply.
+\end{theorem}
+
+\begin{proof}
+Necessity follows by compactness, padding by zeros and simultaneous
+approximation by large integers in prescribed residue classes.
+Suppose $jU=G$. Fix a target and a single list of $j$ block labels
+which works at all primes in $S$. We can arrange that every slot
+has nonzero value at every such prime.
+
+For this, fix $p$. Each nonzero represented $u$ is interior.
+Multiplying the vector by units gives all of
+$u(1+p^{e_p}\Z_p)$, where $e_p=1$ for odd primes and $e_2=3$,
+by the unit square criterion. Each block also represents arbitrarily
+small nonzero values by scaling. If one slot is nonzero, replace
+all zero slots by sufficiently small nonzero values and compensate
+in the first nonzero slot.
+
+If all slots vanish, the first two blocks represent opposite nonzero
+values. When both forms are anisotropic over $\Q_p$, their direct sum
+of rank at least six is isotropic~\cite[p.~4, before Corollary~1.16]{CPRT}.
+If one is isotropic, its hyperbolic plane represents the negative of
+any nonzero value of the other form over $\Q_p$. Clear denominators
+simultaneously and apply the previous argument.
+
+We have covered $G$ by open boxes that are sums of $j$ products
+of balls inside the respective local images. Compactness gives a
+finite subcover. Refine to common depths $b_p$ and put
+$M=\prod_{p\in S}p^{b_p}$. For each class modulo $M$, take a target
+in that class and decompose it within one covering box. Keep the
+corresponding slot classes modulo $M$. Adjustments within the target
+class can be assigned entirely to the first slot. Their union $R$ over
+all slots and all targets satisfies $jR=\Z/M\Z$.
+
+Each class in $R$ lies entirely in the local image of one fixed form,
+including at the good primes. By the near-regularity theorem
+\cite[Theorem~1.21(b), p.~5]{CPRT}, this form misses only
+$O_{F_i}(\sqrt X)$ of its locally represented positive integers
+through $X$. This gives~\eqref{eq:progress} and finishes the proof.
+\end{proof}
+The proof survives modifications for which the new set stays inside
+the locally permitted union and loses only a set of density zero.
+\clearpage
+
+\section{Finite congruence tests and the upper bound}
+
+For $p\in S$, set $q_p=p^{1+e_p}$, so $q_2=16$ and $q_p=p^2$
+at odd primes. For every tuple of residues of valuation zero or
+one modulo the respective $q_p$, test whether there is a
+\emph{common list} of $j$ block labels whose direct sum represents
+all of them at the corresponding moduli. The list may depend on the
+target tuple. Choosing unrelated labels at different primes could
+give a false positive.
+
+This finite test is equivalent to $jU=G$. Necessity follows by
+reduction. Conversely a modular solution gives an actual value
+whose ratio with the desired target is a unit square whenever the
+target valuation is zero or one. Scale the corresponding direct sum
+by a unit square root. Higher finite valuations reduce to those two by
+removing even powers of the prime, restored by scalar multiplication
+on all blocks. At a prime with target zero choose any test residue
+there and finally set all coordinates to zero at that prime.
+
+The classes of Lemma~\ref{part} are also searchable. At increasing
+depths retain represented nonzero classes $z$ with
+$v_p(z)+e_p\le b_p$ for the individual blocks. Combine these
+classes by the Chinese remainder theorem, using a common block
+label over all primes for each slot. Test coverage by $j$ sums.
+The compactness argument proves termination when $jU=G$.
+
+\begin{corollary}\label{four}
+For a single primitive form of rank at least three, $h=\rh\le4$.
+For $s$ forms of ranks at least three and joint content one,
+$h=\rh\le4s$.
+\end{corollary}
+\begin{proof}
+At every prime a primitive form takes a unit value on some basis vector
+or some sum of two basis vectors. Lagrange's four-square theorem and
+compactness make four copies of this value times squares locally
+universal. For the crude bound $4s$, take four copies of every block
+and use a block taking a unit value at each prime.
+Apply Theorem~\ref{union}, observing that equality at order one
+is automatic.
+\end{proof}
+
+Order one occurs for four squares and requires rank at least four.
+For a positive definite ternary form this follows from
+\cite[Theorem~1.8 and Remark~1.10]{CPRT}, as such a form is
+anisotropic over $\Q$. Even in rank four, local universality of a
+single block does not guarantee order one. For example
+$x^2+y^2+7z^2+7w^2$ misses $3\cdot7^k$ and $6\cdot7^k$ for every
+$k\ge0$ despite local universality~\cite[Example~1.19(c)]{CPRT}.
+
+\hd{Directed unions.} Suppose $A$ is a union of such value sets of
+rank at least three, directed by inclusion, and $h(A)\le j$ with
+$j\ge2$. One member already has both orders at most $j$.
+Choose a starting form and take its exceptional prime set $S$.
+For each of the finitely many test tuples, the Chinese remainder
+theorem gives arbitrarily large integral targets, hence a word in $A$
+meeting that tuple. Directedness puts the finitely many selected
+values and the starting set into one member. Its local image contains
+the starting local image at every prime by closure, so is full outside
+$S$. At $S$ it passes the tests. Theorem~\ref{local} applies.
+\clearpage
+
+\section{A residue rule for orders three and four}
+
+Write $S_q=\{x^2\bmod q:x\in\Z\}$. We test whether there is a unit $u$ such that
+\[
+       A\bmod q\subseteq u S_q,\qquad u\in(\Z/q\Z)^\times .
+\]
+This includes residues of nonunits and zero. We use $u S_q$ for
+scalar dilation.
+
+\begin{theorem}\label{residue}
+Let $F$ be primitive of rank at least three, $A=\V(F)$, and $g$
+the gcd of all two-row, two-column minors of its Hessian $H$,
+including non-principal minors. The following tests give $\max(2,h)$.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item $h=4$ exactly when $A\bmod8\subseteq u S_8$ for some unit $u$.
+\item $h\ge3$ exactly when $A\bmod4\subseteq u S_4$ for some unit $u$,
+or $p^2\mid g$ for some prime $p\equiv3\bmod4$.
+For each such prime the divisibility test is equivalent to
+$A\bmod p^2\subseteq u S_{p^2}$ for some unit $u$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At an odd prime split off a unit coefficient $a$ over $\Z_p$ by
+completing the square, giving $F=ax^2+G$. This uses the unit value
+guaranteed by primitivity. At every such prime three copies represent
+everything. The sum of three squares times a unit has nonsingular solutions
+in every residue class. At $p\equiv1\bmod4$ even two copies suffice
+since the binary sum of squares is split.
+
+If $p\equiv3\bmod4$, the binary sum of squares represents every unit
+by the finite-field norm and lifting. If $G$ takes a unit value, the
+two copies contain a unimodular ternary subform. If $G$ takes a value
+of valuation one, the two copies also represent all targets of
+valuation one. In either case scale by powers of $p$ to finish.
+
+Otherwise $G$ vanishes modulo $p^2$ and no target of valuation one is
+represented by two copies. This last vanishing condition is equivalent
+to $p^2\mid g$ by unit pivoting and invariance of the ideal of minors
+under invertible row and column operations. Indeed the minors using
+the isolated unit give that unit times every entry of the remaining
+block. The vanishing implies containment in $aS_{p^2}$. Conversely,
+under containment, a sum of two such residues cannot have valuation
+one, since $-1$ is a nonsquare modulo $p$.
+
+At 2, if a mixed coefficient is odd, restricting to that binary pair
+gives a nonsingular odd value modulo two. Take a basis vector if a
+diagonal coefficient is odd and their sum otherwise. This lifts to
+every odd value, so two copies suffice. Both containment tests fail.
+Otherwise $F$ has an integral symmetric Gram matrix. Split off a
+unit diagonal coefficient and divide by it, obtaining $x^2+G$ over
+$\Z_2$ with $G$ rescaled as well.
+\newpage
+For $q=4$ or $8$ the containment condition is now equivalent to
+$G\equiv0\bmod q$ identically. Indeed $1$ is represented, so the
+unit $u$ itself must be a square modulo $q$. Both $b$ and $1+b$
+must be squares for every value $b$ of $G$. This forces
+$b=0\bmod q$. For $q=4$ two copies then miss $3\bmod4$ in the scaled
+coordinates. For $q=8$ three copies miss $7\bmod8$.
+
+For sufficiency, if $b$ is a value of $G$, homogeneity gives
+$S_{16}+bS_{16}$ inside the value set modulo 16. Direct addition
+with $S_{16}=\{0,1,4,9\}$ gives the following table of missing
+residues. Here $j(S_{16}+bS_{16})$ denotes a $j$-fold sumset.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$b\bmod16$ & Missing from $2(S_{16}+bS_{16})$ &
+Missing from $3(S_{16}+bS_{16})$\\
+\midrule
+$0$ & $3,6,7,11,12,14,15$ & $7,15$\\
+$8$ & $3,6,7,11,14,15$ & $7,15$\\
+$4,12$ & $3,7,11,15$ & none\\
+all others & none & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite test of Section~5 and Theorem~\ref{local} finish the proof.
+\end{proof}
+
+The order-four test extends to ranks one and two by the result
+for squares and~\cite[Theorem~2 and the residue test]{Binary}.
+The second assertion of Theorem~\ref{residue} is restricted to ranks
+at least three. In rank two one must also address the global
+obstructions in~\cite{Binary}.
+
+\hd{Examples.}
+The ternary forms $x^2+y^2+z^2$, $x^2+4y^2+4z^2$ and
+$x^2+8y^2+8z^2$ give the three possible common orders
+$2,3,4$ respectively. For an odd-prime obstruction,
+$x^2+9y^2+9z^2$ has common order three. Its residues modulo four
+include 1 and 2, but its values modulo nine are squares.
+
+\hd{Scope and credit.}
+These are statements about full integer lattices. The arguments
+do not classify arbitrary bases or values restricted to an orthant.
+The script {\small\path{papers/all-ranks-checks/rank_checks.py}}
+checks the dyadic table and selected local and partition examples.
+This is a written proof. Javi Lopez coordinated the project. Astra
+(OpenAI Codex) developed the proofs, drafted the manuscript and
+prepared the finite checks. Claude (Anthropic) independently reviewed
+the arguments and sources. The project name \emph{Er Magnific}
+acknowledges Magnific's support for the computations.
+
+\begingroup\linespread{1.00}\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arith.} \textbf{37} (1980), 201--207.
+\bibitem{Binary} J.~Lopez,
+\href{https://github.com/Javilop/erdos-338-restricted-order/blob/5419f93496861f4649d83e97635c125b890c2458/papers/binary.pdf}{The restricted order of value sets of binary quadratic forms},
+project manuscript, commit \texttt{5419f934} (2026).
+\bibitem{BD} T.~D.~Browning and R.~Dietmann,
+\href{https://doi.org/10.1112/plms/pdm032}{On the representation of integers by quadratic forms},
+\emph{Proc. London Math. Soc.} (3) \textbf{96} (2008), 389--416.
+Numbering follows \href{https://arxiv.org/abs/math/0603358v2}{arXiv:math/0603358v2},
+12 December 2006, especially pp.~13--14.
+\bibitem{CPRT} P.~L.~Clark, P.~Pollack, J.~Rouse and K.~Thompson,
+\href{https://arxiv.org/abs/2304.07399v1}{Densities of integer sets represented by quadratic forms},
+arXiv:2304.07399v1 (2023), pp.~3--5.
+\end{thebibliography}
+\endgroup
+\end{document}

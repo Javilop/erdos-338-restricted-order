@@ -17,4 +17,6 @@ for name in prefix11 ord2-list identity-check loeschian-check d11-check g1-check
   echo "Checking papers/binary-checks/$name.py"
   python3 -IB "papers/binary-checks/$name.py"
 done
+echo "Checking papers/all-ranks-checks/rank_checks.py"
+python3 -IB "papers/all-ranks-checks/rank_checks.py"
 echo 'PASS all finite checks'

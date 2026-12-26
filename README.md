@@ -4,6 +4,8 @@
 
 [Binary quadratic forms](papers/binary.pdf) · [TeX](papers/binary.tex) · [Reproduce the finite checks](papers/binary-checks/README.md) — For primitive positive definite integral binary value sets, membership through 11 decides equality, with sharp endpoint. The paper also computes both orders and a sufficient four-vertex bound on equality. This classification is specific to the stated family.
 
+[Quadratic forms of every rank](papers/all-ranks.pdf) · [TeX](papers/all-ranks.tex) · [Finite checks](papers/all-ranks-checks/README.md) — In rank at least three, positive definite integral quadratic value sets of content one have equal orders. Together with the binary paper and the classical case of squares, this gives exactly seven exceptional sets across all ranks on the full integer lattice.
+
 ## Four-vertex criterion (26 Dec 2026)
 
 [Four vertices detect equality](K4-NOTE.md) · [Proof and examples](FOUR.md) · [Lean criterion](Four.lean) · [Why three fail](Three.lean) · [Squares and triangular numbers](FourExamples.lean) · [Pins](revisions.txt)
