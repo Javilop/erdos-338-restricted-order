@@ -2,6 +2,8 @@
 
 [Main paper](paper.pdf) · [Lean statement](Decision.lean#L122-L131) · [Verification guide](CHECKING.md) · [Public runs](https://github.com/Javilop/erdos-338-restricted-order/actions/workflows/verify.yml) · [Bibliography and credit](#earlier-work-and-credit)
 
+[Binary quadratic forms](papers/binary.pdf) · [TeX](papers/binary.tex) · [Reproduce the finite checks](papers/binary-checks/README.md) — For primitive positive definite integral binary value sets, membership through 11 decides equality, with sharp endpoint. The paper also computes both orders and a sufficient four-vertex bound on equality. This classification is specific to the stated family.
+
 ## Four-vertex criterion (26 Dec 2026)
 
 [Four vertices detect equality](K4-NOTE.md) · [Proof and examples](FOUR.md) · [Lean criterion](Four.lean) · [Why three fail](Three.lean) · [Squares and triangular numbers](FourExamples.lean) · [Pins](revisions.txt)

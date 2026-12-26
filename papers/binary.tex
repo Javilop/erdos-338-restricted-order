@@ -1,0 +1,1413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs,array,tikz}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The restricted order of value sets of binary quadratic forms},
+  pdfauthor={Javi Lopez},pdfsubject={Erdos and Graham, Remark 3(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Binary quadratic forms}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 26 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rh}{\widehat h}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\medskip}
+\linespread{1.045}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}The restricted order of value sets\\[3pt]
+of binary quadratic forms\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 26 December 2026}
+\end{center}
+\begin{abstract}
+Let $A$ be the set of positive values of a primitive positive definite
+integral binary quadratic form on $\Z^2$. Whether distinct summands
+suffice at the ordinary asymptotic order is determined by $A\cap[1,11]$.
+The endpoint 11 is best possible. We give both orders in every case,
+an explicit cutoff for distinct representations by three or four values,
+and a bound for the four-vertex test computable from membership in $A$.
+For $x^2+xy+10y^2$ the optimal graph bound is nine, one smaller
+than the bound obtained by counting the failed labels. The seven exceptional classes of forms have ordinary order two and
+restricted order three. An appendix treats positive fourth powers.
+\end{abstract}
+
+\section{The initial segment}
+
+For $A\subseteq\N=\{0,1,\dots\}$, let $h(A)=\ord(A)$ be the least $h$
+such that every sufficiently large integer is a sum of at most $h$
+members of $A$, allowing repetition. Write $\rh(A)=\ord_R(A)$
+if the summands must be pairwise distinct. An order is infinite when
+no such bound exists. Deleting zero changes neither order.
+Erd\H{o}s and Graham~\cite[p.~206, Remark~3(iii)]{EG} ask when the
+orders of a basis coincide. We give a finite answer within one family.
+
+Throughout the main text let
+\[
+ f=[a,b,c],\qquad f(x,y)=ax^2+bxy+cy^2,\qquad
+ A_f=f(\Z^2)\setminus\{0\}.
+\]
+The coefficients are integral, $\gcd(a,b,c)=1$, $a>0$ and
+$D=4ac-b^2>0$. Thus the discriminant is $-D$. Distinctness concerns
+the \emph{values}, even when a value has many representing vectors.
+
+\begin{theorem}[Sharp prefix]\label{main:prefix}
+Given only the promise $A=A_f$ as above, the two orders differ exactly when
+$A\cap[1,11]$ is one of the six sets below. Both orders in these cases
+are specified by $(h,\rh)=(2,3)$. No shorter initial segment suffices.
+\end{theorem}
+\panel{\centering
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll@{}}
+\textbf{Positive values through 11} & \textbf{All reduced possibilities}\\[2pt]
+$\{1,3,4,7,9\}$ & $[1,1,1]$ or $[1,0,3]$\\
+$\{1,3,4,5,9,11\}$ & $[1,1,3]$\\
+$\{1,4,5,6,9\}$ & $[1,0,5]$\\
+$\{1,4,9,10,11\}$ & $[1,0,10]$\\
+$\{2,3,7,8,10\}$ & $[2,2,3]$\\
+$\{2,5,7,8\}$ & $[2,0,5]$
+\end{tabular}}
+
+The two inputs $x^2+10y^2$ and $x^2+xy+10y^2$ agree through 10,
+giving exactly $1,4,9,10$. Only the first represents 11.
+Their order pairs are $(2,3)$ and $(3,3)$ respectively.
+
+\clearpage
+\section{The classification and the algorithm}
+\label{main:algorithm}
+We allow all unimodular integral changes of variables, including
+reflections. A shortest nonzero vector is primitive. Extend it to
+an integral basis, subtract a multiple of the first vector from the
+second and change a sign if necessary. This gives
+$0\le b\le a\le c$, our convention for a reduced form.
+Now $a=\min A_f$. For $|y|=1$ the minimum over $x$ is $c$, and
+for $|y|\ge2$ completing the square gives
+$f(x,y)\ge(c-b^2/(4a))y^2\ge3c$. We will also use
+\begin{equation}\label{main:box}
+                  2f(x,y)\ge ax^2+cy^2.
+\end{equation}
+
+\begin{theorem}[Both orders]\label{main:class}
+For a reduced form the following table is exhaustive.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$(h,\rh)$ & Forms or condition\\
+\midrule
+$(2,2)$ & $[1,0,1],\ [1,1,2],\ [1,0,2]$\\
+$(2,3)$ & The seven forms in Theorem~\ref{main:prefix}\\
+$(4,4)$ & $32\mid D$\\
+$(3,3)$ & All remaining forms\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row every positive target has a restricted representation.
+In the last two rows Theorem~\ref{g1:theorem} gives an explicit cutoff
+for representations with exactly the indicated number of terms.
+\end{theorem}
+
+\noindent
+We prove necessity for the first two rows in
+Section~\ref{two:necessary}. Sections~\ref{two:small}--\ref{two:large}
+prove sufficiency and determine the exceptional targets.
+Section~\ref{g1:section} settles the higher orders. We first derive
+the decision procedures from the table.
+
+\begin{proof}[Proof of Theorem~\ref{main:prefix} from Theorem~\ref{main:class}]
+Compute the six displayed prefixes using \eqref{main:box}.
+Conversely, for a given row let $a$ be its minimum and $r$ its
+first entry outside $\{at^2:t\in\Z\}$. A representation of $r$
+has $y\ne0$, so $c\le r$. Here $a\le2$ and $r\le10$.
+For each integer $a\le c\le r$ and $0\le b\le a$ with
+$\gcd(a,b,c)=1$, keep the triple if the values obtained with
+$ax^2+cy^2\le22$ agree with the row through 11. These short loops
+give exactly the right column, as checked in \texttt{prefix11.py}.
+The two inputs on the first page prove optimality.
+\end{proof}
+
+\hd{Number of questions.}
+Within this interval eight fixed membership tests suffice, for
+example at $1,2,3,5,6,7,10,11$. If each test may depend on previous
+answers, five suffice. Both counts are optimal \emph{within} $[1,11]$.
+Indeed all possible prefixes are obtained with $1\le a\le c\le12$.
+If $a>11$ use $[12,1,12]$ for the empty prefix, and for
+$a\le11<c$ use $[a,1,12]$ since only $a$ times squares are visible.
+This gives 142 prefixes with equality and six without.
+For fixed queries project the two lists to each subset of positions
+and check disjointness. For adaptive queries assign depth zero when
+one list is empty. Otherwise take one plus the minimum, over bits
+which split the combined list, of the larger of the two resulting
+depths. This recurrence covers all decision trees by their first query.
+The same script checks both minima and prints a tree.
+
+\subsection{Computing the numerical orders from the set}
+\label{main:numbers}
+No fixed initial length gives the numerical order. For any proposed
+length take $c>10$ beyond it with $8\mid c$. The two forms
+$x^2+cy^2$ and $x^2+(c+1)y^2$ have only squares in that segment
+and ordinary orders four and three, respectively.
+
+\begin{corollary}\label{main:residues}
+Read the least positive element $a$ of $A=A_f$ and the first $r\in A$ outside
+$a$ times the squares. Both orders are determined by the segment
+ending at $H=\max(11,3r)$. Apply the following tests in order.
+\begin{enumerate}
+\item A listed prefix in Theorem~\ref{main:prefix} gives $(2,3)$.
+\item If $1,2\in A$, return $(2,2)$.
+\item If the residues modulo 8 of $A\cap[1,3r]$ are contained
+in $\{0,4,u\}$ for some odd $u$, return $(4,4)$.
+\item Otherwise return $(3,3)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In reduced coordinates $f(x,1)/a$ is strictly between $x^2$ and
+$(x+1)^2$ for all large positive $x$, so $r$ exists and $c\le r$.
+When $1,2\in A$ one has $a=1$ and $c\le2$. Of the four possible
+forms exactly the three in the first row of Theorem~\ref{main:class}
+represent 2.
+
+If $32\mid D$, write $b=2t$. At least one of $a,c$ is odd.
+Interchange coordinates temporarily to make $a$ odd. Then
+\[
+           af(x,y)=(ax+ty)^2+(ac-t^2)y^2\equiv(ax+ty)^2\pmod8 ,
+\]
+so the residue test passes with $u\equiv a\pmod8$.
+Conversely the test sees $a,c,a+c+b,a+c-b$, all at most $3r$.
+If $b$ is odd, the latter two have the same parity and differ by
+$2b$. Two even permitted residues differ by a multiple of four,
+and two odd ones by a multiple of eight. Thus $b$ is even.
+Again arrange $a$ odd and multiply the four residues by $a$.
+They must lie in $\{0,1,4\}$, since $a\equiv u$ and $a^2\equiv1$.
+For $ac\equiv0,1,4$ respectively, the conditions on
+$1+ac\pm ab$ give
+\[
+ ab\equiv0,\quad \pm2,\quad 4\pmod8,
+\]
+respectively. Hence $ac\equiv (b/2)^2\pmod8$ in every case,
+which is $32\mid D$.
+\end{proof}
+
+\begin{remark}[A sharp refinement for the numerical orders]\label{main:sharp}
+For both orders one can even use $H'=\max(11,3r-4)$.
+For $r\le4$ all four diagnostic values fit since $a<r$ and
+$a+c+b\le2a+c\le3r-2$. For $r\ge5$ the only way $a+c+b$
+can exceed $H'$ is $a=r-1$, $c=r$, $b=a$ or $a-1$.
+Indeed $c=a=r-1$ would require $b=a$, contrary to primitivity.
+If $b=a-1$, the visible values $a,r,a+2$ already fail the residue test.
+If $b=a$, the visible set is exactly $\{a,r\}$. This determines the
+form when $a=r-1$. With $c=r$ and $b<a$, the value $a+c-b$
+would lie strictly above $r$ and at most $2r-1$. With $c=a$,
+representing $r$ would force $b=a-1$, revealing $a+c+b=3r-4$.
+Use $D=a(3a+4)$ directly in the exceptional branch.
+These checks use $f(x,y)\ge3c$ for $|y|\ge2$ and the first few
+integer arguments on $|y|=1$.
+
+The endpoint $3r-4$ is necessary for infinitely many $r$.
+Take $a=8t$ with $t\ge1$ and $r=a+1$. The forms
+$[a,a,a+1]$ and $[a,a-1,a]$ have discriminants in absolute value
+$a(3a+4)$ and $(a+1)(3a-1)$. Their orders are four and three.
+On $|y|=1$ check $x=0,-1,1,-2$ after choosing $y=1$.
+Both have exactly $\{a,r\}$ through $3r-5$, and only the second
+takes $3r-4$. In particular the factor three cannot be decreased
+even if an arbitrary constant is added.
+\end{remark}
+
+\begin{remark}[Checking primitivity]
+If the input is promised to come from a positive definite integral
+binary form of unspecified content, the same $r$ exists. The gcd
+of the values through $3r$ is exactly $\gcd(a,b,c)$, since these
+values include $a,c,a+c+b$. When it exceeds one, both orders are
+infinite and the four-vertex criterion for bases is inapplicable.
+For instance $2(x^2+y^2)$ misses all odd numbers at every budget.
+Every exceptional prefix has gcd one. Thus the equality bit alone
+still obeys Theorem~\ref{main:prefix} with the convention
+$\infty=\infty$.
+\end{remark}
+
+\clearpage
+\subsection{A computable bound for the four-vertex test}
+\label{main:graph}
+At the finite ordinary order $h$, let $C$ consist of totals of at most $h$
+positive elements of $A$ with a repetition. Let $V$ consist of sums of
+at most $h$ distinct elements, including the empty sum.
+For a finite set $X\subset C$, join different vertices $u,v\in V$
+when $u+v=x+y$ for some different $x,y\in X$.
+The criterion in~\cite[Theorem~1]{Four} says that the orders agree
+exactly when some $m$ forces a four-clique for every $m$-element $X$.
+
+\begin{corollary}\label{main:budget}
+On the promised family, the first eleven membership bits decide
+whether such an $m$ exists. When it exists, the first $H$ bits of
+Corollary~\ref{main:residues} suffice to compute one.
+\end{corollary}
+\begin{proof}
+At $(2,2)$ take $m=4$, since $V=\N$. In the other equality cases
+enumerate the reduced primitive forms with first coefficient $a$,
+$c\le r$ and the observed prefix through $H$. This is a finite
+nonempty list under the promise. An empty list certifies a violated promise. Corollary~\ref{main:residues} gives the same order
+$j\in\{3,4\}$ for every candidate. Take $L$ to be the maximum of
+their cutoffs \eqref{g1:cutoff}. The construction there uses only
+finite operations on the coefficients. Then
+\[
+                            m=L+3
+\]
+works. Indeed all labels are positive and distinct, so at most
+$L-1$ can be below $L$. Four of the labels themselves belong to $V$
+and give all six edges.
+
+In each unequal case the proofs below exhibit an infinite geometric
+sequence in $C\setminus V$. Thin it so that successive ratios exceed
+four. Any number of these labels give a graph without a four-clique,
+since the largest vertex of such a clique would itself be one of the
+labels by the recovery lemma in~\cite[Section~2]{Four}.
+\end{proof}
+
+This bound is designed for computability and can be very large.
+The arithmetic classification supplies the decision. In particular
+the covering estimate also tests equality directly. We do not claim
+that membership in this family can be recognized among arbitrary bases
+by a finite observation, or that a finite rule works beyond it.
+
+\hd{Relation to earlier work.}
+Chen, Yang and Zhao~\cite{CYZ} characterize finiteness of the
+restricted order of a basis by the existence of sums of distinct
+elements in every residue class for every modulus. Here the question
+is whether the \emph{ordinary budget itself} suffices.
+At order two the unrestricted problem is almost universality of
+$f\oplus f$. There is extensive prior work on this question.
+See Ramanujan~\cite{Ram} on diagonal universal forms,
+Kloosterman~\cite{Klo} on diagonal quaternaries, including the
+exception 3 for $\langle1,1,5,5\rangle$ attributed there to Liouville,
+and Bochnak and Oh~\cite{BO} on effective almost universality for
+integral quaternaries. Care is needed about the convention on cross
+terms. Our $b$ may be odd. For the six universal cases below one can
+also check universality using the 290-theorem of Bhargava and
+Hanke~\cite{BH}. We give independent arguments because we need to
+control the equal-value diagonal. We make no priority claim for the
+ordinary representation results or for the classical theta identities.
+
+\section{Which forms can have ordinary order two?}
+\label{two:necessary}
+Write $Q(x,y,z,w)=f(x,y)+f(z,w)$. The zero vector fills a vacant
+slot. Thus $h(A_f)\le2$ exactly when $Q$ represents all sufficiently
+large integers. Assume this condition for the rest of the section.
+
+\subsection{A prime congruent to three modulo four}
+
+Suppose that $p\mid D$ for a prime $p\equiv3\pmod4$. At least one of
+$a,c$ is a unit modulo $p$, since otherwise $p\mid b$ as well.
+After a possible interchange assume $p\nmid a$. We have
+\[
+      4aQ=(2ax+by)^2+(2az+bw)^2+D(y^2+w^2).
+\]
+If $p\mid Q$, both linear forms vanish modulo $p$, since $-1$ is a
+nonsquare. If $p^2\mid D$, every represented multiple of $p$ would
+be divisible by $p^2$. Thus $p\parallel D$. If $p^2\mid Q$,
+then $p\mid y^2+w^2$ and consequently $p$ divides all four
+coordinates. A representation of $p^2 n$ therefore descends to one
+of $n$. Applying this to a sufficiently large $p^{2k}n$ proves
+that $Q$ is universal.
+
+Return to a reduced basis. The target 1 forces $a=1$. The target
+3 forces $c\le3$, since otherwise it would be a sum of two squares.
+Of the resulting six forms with $b\in\{0,1\}$, precisely those
+with $D=3,7,11,12$ have a prime as in this case.
+
+\subsection{A descent at two}
+
+Suppose there is no such prime. Then $b$ is even, since otherwise
+$D\equiv3\pmod4$. Write $b=2t$ and
+\[
+                  d=ac-t^2=2^e u,\qquad u\equiv1\pmod4.
+\]
+At least one of $a,c$ is odd by primitivity. With $a$ odd we have
+\[
+          aQ=(ax+ty)^2+(az+tw)^2+d(y^2+w^2).
+\]
+If $e\ge2$, this misses $an\equiv3\pmod4$, so $e=0$ or $1$.
+
+The odd part of a nonzero sum of two squares is 1 modulo 4.
+Remove common powers of 2 from the two arguments and check the
+remaining parities modulo 8. This observation applies to both groups
+on the right, since $u\equiv1\pmod4$. Unequal valuations give
+their minimum, and equal finite valuations give exactly one more.
+Use valuation $+\infty$ at zero. If $v_2(Q)\ge e+3$, both groups
+therefore have valuation at least $e+2$. This forces $y,w$ even,
+then $ax+ty,az+tw$ even and hence $x,z$ even. Thus for $2^{e+1}\mid n$,
+\begin{equation}\label{two:descent}
+              Q\text{ represents }4n
+              \quad\Longleftrightarrow\quad Q\text{ represents }n.
+\end{equation}
+The bijection preserves zero blocks and equality of the two values.
+It is independent of the order of the two coordinates in each block.
+
+Put $m_0=2^{e+1}$. Iterating \eqref{two:descent} shows that every
+positive multiple of $m_0$ is represented. In reduced coordinates,
+the targets $m_0,3m_0$ imply $a\le m_0$ and $c\le3m_0$. Indeed,
+if $c>3m_0$, the first target forces $a\mid m_0$ and the second
+requires $3m_0/a$ to be a sum of two squares, impossible since
+its 3-adic valuation is one.
+
+Here is the entire enumeration with $1\le a\le m_0$, $a\le c\le3m_0$,
+$0\le 2t\le a$, $\gcd(a,2t,c)=1$ and
+$ac-t^2\equiv2^e\pmod{2^{e+2}}$. We may ignore any other restrictions
+on the odd part. Loop over $a,t$, solve the congruence for $c$ and
+test $m_0,3m_0$ using \eqref{main:box}.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$e$ & Pass both tests & Rejected form and a missing target\\
+\midrule
+0 & $[1,0,1],\ [1,0,5],\ [2,2,3]$ & $[2,2,5]$ misses 6\\
+1 & $[1,0,2],\ [1,0,10],\ [2,0,5]$ & $[2,0,9]$ misses 12, $[3,2,9]$ misses 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This leaves ten candidates in total. None has order one.
+For $D=3,12$ the residue 2 modulo 3 is missing. For $D=7,11$
+the values are squares modulo $D$, and for $D=20,40$ they are a
+fixed nonzero multiple of squares modulo 5, by completing the square.
+For $D=4$ the residue 3 modulo 4 is missing and for $D=8$ the
+residue 5 modulo 8 is missing.
+
+\section{The six universal doubles}
+\label{two:small}
+
+Use $q=\exp(2\pi iz)$ in the upper half-plane and let
+\[
+ r_f(n)=\#\{v\in\Z^2:f(v)=n\},\qquad
+ R_f(n)=\sum_{t=0}^n r_f(t)r_f(n-t).
+\]
+Here $r_f(0)=1$. Extend arithmetic functions by zero on nonintegral
+arguments. Write $\sigma(n)$ and $\tau(n)$ for the sum and the
+number of positive divisors, respectively. For any positive target
+$n$, the criterion for at most two distinct positive values is
+\begin{equation}\label{two:diagonal}
+                         R_f(n)>r_f(n/2)^2.
+\end{equation}
+Indeed, remove exactly the pairs with equal values. A remaining pair
+with a zero block gives a one-term representation.
+
+\subsection{The modular input}
+We recall the standard facts used to evaluate these counts.
+The matrix of the even lattice for $f\oplus f$ is the direct sum of
+two copies of $\left(\begin{smallmatrix}2a&b\\ b&2c\end{smallmatrix}\right)$.
+It has square determinant $D^2$, and $D$ times the inverse is integral
+with even diagonal. The theta transformation law~\cite{Theta} gives
+\[
+             \Theta_f(z)=\sum_{n\ge0}R_f(n)q^n
+                   \in M_2(\Gamma_0(D))
+\]
+with trivial character. We use the genus and cusp formulas, the
+weight-two Eisenstein series $E_2(z)=1-24\sum_{n\ge1}\sigma(n)q^n$,
+and the theory of newforms as in~\cite{DS}. In particular
+$E_2(z)-dE_2(dz)$ is modular on $\Gamma_0(d)$.
+
+For $D=3,7$ the modular space above has dimension one
+(genus zero, two cusps). Comparing constants gives
+\begin{equation}\label{two:prime}
+ R_f(n)=\frac{24}{D-1}\big(\sigma(n)-D\sigma(n/D)\big)
+       =\frac{24}{D-1}\sigma(m)
+       \quad(n=D^i m,\ D\nmid m).
+\end{equation}
+This proves universality in both cases.
+
+For later use put $\eta_d=\eta(dz)=q^{d/24}\prod_{i\ge1}(1-q^{di})$.
+We use the eta-quotient criterion and the cusp formula
+in~\cite[p.~2]{RW}. For an eta product $\prod_{d\mid N}\eta_d^{e_d}$
+with integral exponents of sum four, the two sums
+$\sum d e_d$ and $\sum (N/d)e_d$ must be zero modulo 24 for the
+criterion, and a square $\prod d^{e_d}$ gives trivial character.
+The order at a cusp with denominator $c\mid N$ is
+\begin{equation}\label{two:cusp}
+       \frac{N}{24\gcd(c^2,N)}
+             \sum_{d\mid N}\frac{e_d\gcd(c,d)^2}{d}.
+\end{equation}
+Positive orders give a cusp form. For a normalized weight-two
+newform of trivial character write $a_n$ for its coefficients.
+At a prime $p\nmid N$, the reciprocal roots of $1-a_p T+pT^2$
+have modulus $\sqrt p$ by the Ramanujan--Petersson bound
+\cite{Deligne}. The prime-power expansion, multiplicativity and
+the bad Euler factors ($a_p=\pm1$ for $p\parallel N$, $a_p=0$
+for $p^2\mid N$) give
+\begin{equation}\label{two:deligne}
+                     |a_n|\le \tau(n)\sqrt n\le\sigma(n).
+\end{equation}
+The second inequality pairs each divisor with its complement.
+
+\subsection{The three equality cases}
+For $D=4$ the ordinary assertion is Lagrange's four-square theorem.
+For $D=8$, in a representation by four squares take two of the
+roots $s,t$ of the same parity. Replace their two squares by
+$2((s+t)/2)^2+2((s-t)/2)^2$ to obtain two values of $x^2+2y^2$.
+For $D=7$ use \eqref{two:prime}. In each case $2A_f\subseteq A_f$,
+where $2A_f$ here means the dilate $\{2n:n\in A_f\}$. In fact
+these forms are the norms on $\Z[i]$, $\Z[\sqrt{-2}]$ and
+$\Z[(1+\sqrt{-7})/2]$, respectively, and each represents 2.
+Consequently any repeated pair can be replaced by one term.
+
+\subsection{The L\"oschian numbers}
+\label{two:loeschian}
+Consider $f=[1,1,1]$. The values are norms on
+$\Z[(1+\sqrt{-3})/2]$. We prove that the exact exceptions to
+at most two distinct values are
+\[
+                              2\cdot3^j,\qquad j\ge0,
+\]
+and those to at most three distinct values are 2 and 6.
+
+Here and for $[1,1,3]$ below, write $p=3,11$, respectively, and
+$\omega=(1+\sqrt{-p})/2$. In either case
+\[
+          f(x,y)=N(x+y\omega),\qquad
+          4f(x,y)=(2x+y)^2+py^2 .
+\]
+Multiplication by $\sqrt{-p}$ multiplies the norm by $p$.
+Conversely if $p\mid f(x,y)$, put $t=(2x+y)/p$. Then $t\equiv y\pmod2$
+and $(x+y\omega)/\sqrt{-p}=(y-t\sqrt{-p})/2\in\Z[\omega]$.
+If two values sum to a multiple of $p$, both are divisible by $p$
+since they are squares modulo $p$ and $-1$ is a nonsquare.
+In both forms 2 is absent, by reduction modulo 3 for $p=3$ and
+by the minimum for $y\ne0$ for $p=11$. Thus the only decomposition
+of $2p^j$ as two nonnegative values is $p^j+p^j$, by descent.
+
+We will use the norm bound
+\begin{equation}\label{two:ideals}
+          r_f(k)\le w\prod_{\substack{\ell^e\parallel k\\
+                          \ell\ {\rm split}}}(e+1)\qquad(k\ge1),
+\end{equation}
+where $w$ is the number of units. Each element determines a principal
+ideal of the same norm, with $w$ possible generators. Unique
+factorization of ideals gives at most one choice at each inert or
+ramified prime, and $e+1$ at a split prime. This uses the full
+ring of integers and needs no class number assumption.
+
+For $p=3$, $w=6$ and every split prime is at least 7 (the primes 2
+and 5 are inert). Since $(e+1)^2\le4^e$, we obtain
+$r_f(k)^2\le36k$. Remove powers of 3 from the target and call
+the remaining number $m$. If $m$ is odd, \eqref{two:prime} is
+positive and there is no diagonal. If $m=2k$ and $k>1$ then
+$1,k,2k$ are three different divisors, so
+\[
+                  R_f(2k)=12\sigma(2k)>36k\ge r_f(k)^2 .
+\]
+Rescaling gives precisely the exceptions claimed for two values.
+The first three positive values are $1,3,4$, so three different
+ones cannot sum to 2 or 6. The identity $18=1+4+13$, with
+$13=f(3,1)$, rescales by powers of 3 and settles all larger cases.
+
+For $[1,0,3]$ the set is exactly the same. In $x^2+xy+y^2$ make
+the second coordinate even by swapping or, for two odd coordinates,
+using $(-x,x+y)$. Then $f(u-v,2v)=u^2+3v^2$ gives both inclusions.
+
+\subsection{Discriminant \texorpdfstring{$-11$}{minus eleven}}
+\label{two:eleven}
+For $f=[1,1,3]$ the only failures of two distinct values are
+$2\cdot11^j$ for $j\ge0$. The only failure of three distinct values is 2,
+where both assertions allow shorter sums.
+
+The curve $X_0(11)$ has genus one and two cusps. The form
+$F=\eta_1^2\eta_{11}^2=\sum a_n q^n$ has both congruence sums 24,
+square character parameter and cusp orders $1,1$ by \eqref{two:cusp}.
+It spans the cusp space and is new, since level one has no cusp
+form of weight two. Comparing the constant and first coefficients gives
+\[
+ \Theta_f=\frac{11E_2(11z)-E_2(z)}{10}+\frac85F .
+\]
+Indeed the first Fourier coefficient of the Eisenstein term is $12/5$
+and that of $\Theta_f$ is 4. Thus for $11\nmid m$,
+\[
+                 R_f(m)=\frac{12\sigma(m)+8a_m}{5}
+                        \ge \tfrac45\sigma(m)>0 .
+\]
+This gives universality after scaling, and suffices for odd $m$.
+For even $m$ we have the improvement
+\begin{equation}\label{two:even}
+             |a_m|\le\tfrac23\sigma(m),\qquad
+             R_f(m)\ge\tfrac43\sigma(m).
+\end{equation}
+Indeed $a_2=-2$ by the product, and $a_4=2$, $a_8=0$ by the Hecke
+recurrence. For $i\ge4$ the ratio
+$(i+1)2^{i/2}/(2^{i+1}-1)$ starts at $20/31<2/3$ and decreases,
+since consecutive terms have ratio less than
+$(i+2)/((i+1)\sqrt2)$. Apply \eqref{two:deligne} to the odd part.
+
+Here $w=2$ and 2 is inert since $X^2-X+3$ is irreducible modulo 2.
+For primes $\ell\ge5$ we have $(e+1)^2\le4^e\le\ell^e$.
+For $e\ge1$, $(e+1)^2\le(4/3)3^e$ by successive ratios.
+It follows from \eqref{two:ideals} that
+\[
+ r_f(k)^2\le
+ \begin{cases}
+ 4k&3\nmid k,\\
+ (16/3)k&3\mid k.
+ \end{cases}
+\]
+For $k>1$ we have $\sigma(2k)>3k$. If $3\mid k$, the divisors
+$2k,k,2k/3,k/3$ give $\sigma(2k)\ge4k$, strictly for $k>3$.
+Now \eqref{two:even} proves \eqref{two:diagonal} for $m=2k$ except
+possibly $k=1,3$. Use $6=1+5$ with $5=f(1,1)$.
+The descent of Section~\ref{two:loeschian} deals with $k=1$ and
+scaling by 11. Finally
+$2\cdot11^j=11^{j-1}(1+5+16)$ for $j\ge1$ covers all remaining
+targets except 2.
+
+\section{The four remaining doubles}
+\label{two:large}
+
+These cases admit an exact account of the ordinary failures and of
+the extra failures caused by forbidding equal values. Put
+$P_t=\{t\,4^i:i\ge0\}$. In the table $O_2$ is the set of positive
+targets missed by at most two terms. Write $U_j$ for those missed by
+at most $j$ distinct terms.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$f$ & $O_2$ & $U_2\setminus O_2$ & $U_3$\\
+\midrule
+$[1,0,5]$ & $\{3\}$ & $P_2\cup P_{12}$ & $\{2,3,8\}$\\
+$[2,2,3]$ & $\{1\}$ & $P_4\cup P_6$ & $\{1,4,6,16\}$\\
+$[1,0,10]$ & $\{3,6,7,31,43\}$ & $P_2\cup\{22,38\}$ & $\{2,3,6,7,8\}$\\
+$[2,0,5]$ & $\{1,3,6,11,17,19\}$ & $P_4\cup\{14\}$ & $\{1,3,4,6,11,16,19\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus each row gives $(2,3)$. We prove the table by reducing it to
+an integer calculation through 160000, for which we give the
+algorithm and the code.
+
+\subsection{The series at levels 20 and 40}
+We derive the identities together. For both level-40 diagonal
+forms see Alaca and Altiary~\cite{AA} and the formulas reproduced
+and proved in~\cite[Theorem~1.1]{VN}. We use a newform basis.
+With a zero value for each nonintegral argument put
+\[
+\begin{aligned}
+ S(n)&=\sigma(n)+5\sigma(n/5),\\
+ E_{20}(n)&=\tfrac43\big(S(n)-4S(n/4)\big),\\
+ E_{40}(n)&=\tfrac23\big(S(n)-S(n/2)+2S(n/4)-8S(n/8)\big).
+\end{aligned}
+\]
+Define
+\[
+ F=\eta_2^2\eta_{10}^2,\qquad
+ B=\frac{\eta_4^5\eta_{10}\eta_{40}^2}{\eta_2\eta_8^2\eta_{20}},
+ \qquad G=F+2B.
+\]
+Use subscripts for Fourier coefficients of $F,G$, extended by zero
+at nonintegral indices. For $n\ge1$ we have
+\begin{equation}\label{large:theta}
+\begin{array}{c|l}
+ f & R_f(n)\\ \hline
+ {[1,0,5]}&E_{20}(n)+(8/3)F_n\\
+ {[2,2,3]}&E_{20}(n)-(4/3)F_n\\
+ {[1,0,10]}&E_{40}(n)+(4/3)F_n+(8/3)F_{n/2}+2G_n\\
+ {[2,0,5]}&E_{40}(n)+(4/3)F_n+(8/3)F_{n/2}-2G_n .
+\end{array}
+\end{equation}
+
+\begin{proof}
+Expand $E_D(n)=\sum_{d\mid D}c_d\sigma(n/d)$. In each case
+$\sum c_d/d=0$ and $\sum c_d=-24$. Thus the form
+$-\sum c_d E_2(dz)/24$ has these coefficients, constant 1 and
+level dividing $D$. For $F,B$ at levels $20,40$ respectively the
+two congruence sums are $(24,24)$ and $(72,24)$, with square
+character parameters. Formula~\eqref{two:cusp} gives the cusp
+orders, in increasing order of the divisor $c$, as
+\[
+            (1,1,1,1,1,1),\qquad (1,1,3,1,1,1,1,3).
+\]
+The two indices $[\mathrm{SL}_2(\Z):\Gamma_0(D)]$ are 36 and 72.
+By the valence bound a comparison through degrees 6 and 12,
+respectively, proves the identities. The constant term on each
+side is 1. For the other coefficients the following rows list
+$R_f(1),\ldots,R_f(D')$, where $D'=6,12$, in the order of
+\eqref{large:theta}.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ f & 1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+ {[1,0,5]}&4&4&0&4&12&16\\
+ {[2,2,3]}&0&4&8&4&16&16\\
+ {[1,0,10]}&4&4&0&4&8&0&0&4&4&12&16&16\\
+ {[2,0,5]}&0&4&0&4&4&0&16&4&16&12&0&16
+\end{array}
+\]
+The left counts use \eqref{main:box} and convolution. On the right
+start each eta product at $q^{\sum d e_d/24}$ and multiply or divide
+by $1-q^{di}$, $i\ge1$, the indicated number of times, truncating
+at $D'$. The check in \texttt{ord2-list.py} continues to 500.
+
+To justify the coefficient estimates, the cusp dimensions are 1 and 3
+by the genus formula. All proper divisors of 20 have cusp dimension
+zero. At level 40 only the divisor 20 contributes to the old space,
+which is spanned by $F(z),F(2z)$. The three forms $F(z),F(2z),B(z)$
+begin in degrees $1,2,3$ with coefficient 1, so form a basis.
+We have $G_1=1$ and $(G_3,G_6,G_9)=(0,0,-3)$. Hence the first
+three positive coefficients of $T_3G$ vanish, giving $T_3G=0$.
+On the old space $T_3$ acts by $F_3=-2$, and the new space is
+Hecke invariant. Thus $G$ spans the new line. Both $F$ and $G$
+are normalized newforms and satisfy \eqref{two:deligne}.
+\end{proof}
+
+\subsection{Bounding the diagonal}
+Write $n=2^v m$ with $m$ odd. For all four forms
+\begin{equation}\label{large:diag}
+                   r_f(2^j m)\le2\tau(m)\qquad(j\ge0).
+\end{equation}
+Both $-20$ and $-40$ are fundamental discriminants and 2 is
+ramified. In $K=\mathbb Q(\sqrt{-D})$ write
+$\beta=(b+\sqrt{-D})/2$. Then $\mathcal O_K=\Z[\beta]$ and
+$I=\Z a+\Z\beta$ is an ideal of norm $a$ since
+$\beta^2=b\beta-ac$. Each representation gives the integral ideal
+$(ax+\beta y)I^{-1}$ of norm $f(x,y)$. Two equal ideals require
+the generators to differ by a unit, here only $\pm1$. Now apply
+the same ideal count as in \eqref{two:ideals}, with only one
+choice at 2.
+
+\hd{Higher powers of two.}
+For $v\ge1$ at level 20 or $v\ge2$ at level 40 the exact formula is
+\begin{equation}\label{large:exact}
+                              R_f(n)=4S(m).
+\end{equation}
+Indeed $F,G$ are supported on odd indices by their products, and
+$S(2^i m)=(2^{i+1}-1)S(m)$ for $i\ge0$. This gives ordinary
+representations. For odd $m$ we have $\sigma(m)\ge\tau(m)^2$,
+strictly unless $m=1,3$. Check each odd prime power by
+$1+p+\cdots+p^i\ge(i+1)^2$, with equality for $i>0$ only at
+$p=3,i=1$. Hence \eqref{large:exact} and \eqref{large:diag}
+give \eqref{two:diagonal} except possibly at these two odd parts.
+For each of them, \eqref{two:descent} reduces all remaining checks
+to valuations $e+1,e+2$, with $e=0$ at level 20 and $e=1$ at
+level 40. These targets are at most 24.
+
+\hd{Odd targets.}
+There is no diagonal and \eqref{large:theta} gives, at both levels,
+\[
+                 R_f(m)\ge\tfrac23m-\tfrac{10}{3}\tau(m)\sqrt m .
+\]
+For odd $m$ we have $\tau(m)\le4m^{1/4}$. The maximum of
+$(i+1)^4/p^i$ over integers $i\ge0$ is attained at
+$i=3,2,1,1,1$ for $p=3,5,7,11,13$, respectively, by consecutive
+ratios. Larger primes contribute at most one. The product is
+\[
+                \frac{256\cdot81\cdot16^3}{27\cdot25\cdot7\cdot11\cdot13}
+                  <4^4 .
+\]
+Consequently $R_f(m)>0$ for $m>20^4=160000$.
+
+\hd{Level 40 with exactly one factor of two.}
+Now
+\[
+ R_f(2m)-r_f(m)^2
+ \ge \tfrac43m-\tfrac83\tau(m)\sqrt m-4\tau(m)^2.
+\]
+This is positive when $\tau(m)/\sqrt m<1/3$, in particular when
+$m>12^4$ and hence $n>41472$.
+
+\subsection{The finite calculation and the three-term repairs}
+\label{large:finite}
+Set $X=160000$ and enumerate the positive values up to $X$ using
+\eqref{main:box}. To reproduce the first two failure columns, start
+with empty sets $S_1,S_2,T$. Visit the values $w$ in strictly
+increasing order. Perform, in the indicated order,
+\[
+ S_2\gets S_2\cup(w+S_1),\qquad
+ S_1\gets S_1\cup\{w\},\qquad
+ T\gets T\cup\{2w\}.
+\]
+Thus $S_2$ contains sums of two different values. Take complements
+in $[1,X]$ of $S_1\cup S_2\cup T$ and $S_1\cup S_2$, respectively.
+The two complements give $O_2$ and $U_2$. Subtract the first
+from the second for the additional failures. These computations
+through $X$ are checked in \texttt{ord2-list.py} with integer bit sets. The bounds above
+and \eqref{two:descent} prove that the displayed progressions by
+powers of four give the entire continuation.
+
+For each remaining two-term failure $n\le X$ test $i<j<n-i-j$
+with all three entries represented. This gives the last column
+through $X$. To cover all larger cases use the following first
+three-term repairs on the infinite progressions.
+\[
+\begin{array}{c|ll}
+ {[1,0,5]}&32=1+6+25 &12=1+5+6\\
+ {[2,2,3]}&64=2+12+50 &24=2+7+15\\
+ {[1,0,10]}&32=4+9+19 &\\
+ {[2,0,5]}&64=2+7+55 &
+\end{array}
+\]
+Doubling both coordinates multiplies each value by four, preserving
+distinctness. This proves the table and completes the order-two
+part of Theorem~\ref{main:class}.
+
+\clearpage
+\section{An explicit cutoff for three or four distinct values}
+\label{g1:section}
+
+Let \(f=[a,b,c]\) be a primitive positive definite integral binary form
+of discriminant \(-D\), where \(D=4ac-b^2>0\).
+Let \(A_f\) be the set of positive values of \(f\)
+on \(\mathbb Z^2\). Put
+\[
+ j=\begin{cases}
+  3 & \text{if }32\nmid D,\\
+  4 & \text{if }32\mid D.
+ \end{cases}
+\]
+
+\begin{theorem}\label{g1:theorem}
+Every integer \(n\ge L(f)\), with \(L(f)\) given in
+\eqref{g1:cutoff}, is a sum of exactly \(j\) distinct members of \(A_f\).
+For each \(\epsilon>0\) and all sufficiently large \(n\), there is a
+family of \(\gg_{f,\epsilon} n^{1/2-\epsilon}\) such representations
+in which no value is used twice anywhere.
+If \(32\mid D\), then
+\(\operatorname{ord}(A_f)=\operatorname{ord}_{R}(A_f)=4\).
+If \(32\nmid D\) and \(\operatorname{ord}(A_f)>2\), both orders are three.
+\end{theorem}
+
+The upper bounds below rely on the classical square theorems of
+Legendre and Lagrange. Identifying which forms with \(32\nmid D\)
+have ordinary order two requires a separate argument.
+
+We shall write a multiple of \(f\) as the sum of a square and a
+fixed multiple of another square. For the second block of \(j\)
+coordinates we first choose many vectors of a common squared length.
+After representing the remainder by \(j\) squares, we apply one
+rational rotation to the entire second block to meet the required
+congruences. We clear the denominators of all possible rotations in
+advance.
+
+\subsection{Coordinates and square residues}
+
+By a unimodular change of variables, arrange that \(\gcd(a,6D)=1\).
+Indeed, at every prime dividing \(6D\) at least one of
+\((1,0),(0,1),(1,1)\) has value prime to that prime, by primitivity.
+Combining these choices by the Chinese remainder theorem shows that
+\(A_f\) contains a value coprime to \(6D\). Choose its least such
+value. This value is computable by doubling a bound \(H\) from 1
+until a suitable value at most \(H\) occurs. In the original
+coordinates, completing both squares shows that \(f(x,y)\le H\)
+implies \(Dx^2\le4cH\) and \(Dy^2\le4aH\).
+Any vector attaining the minimum is primitive, since dividing by a
+common factor would give a smaller value still coprime to \(6D\).
+Complete it to a unimodular basis by B\'ezout's identity.
+From now on \([a,b,c]\) denotes the coefficients in this basis,
+so \(a\) is the chosen minimum. The proof also gives a valid cutoff
+in any basis with \(\gcd(a,6D)=1\).
+
+Write
+\begin{equation}\label{g1:identity}
+ \lambda f(x,y)=(mx+ty)^2+d y^2,\qquad
+ \begin{array}{c|cccc}
+       &\lambda&m&t&d\\ \hline
+  b\text{ odd}  &4a&2a&b&D\\
+  b\text{ even} &a&a&b/2&D/4
+ \end{array}
+\end{equation}
+Then \(t^2+d=\lambda c\) and \(\gcd(t,m)=1\), since \(a\) is coprime
+to \(D\) and \(t\) is odd when \(m=2a\).
+If \(32\mid D\), then \(b\) is even and \(8\mid d\). Since the
+squares modulo 8 are \(0,1,4\), no sum of at most three values,
+even allowing repetition, can represent any \(n\) with \(an\equiv7\pmod8\).
+
+Put \(M=8a\). For each \(n\) we choose \(T_0\in\{1,2,3,4\}\)
+so that for every \(U\equiv T_0\pmod M\) with \(\lambda n-dU>0\),
+there is an \(X\in\mathbb Z^j\) satisfying
+\begin{equation}\label{g1:squares}
+                    |X|^2=\lambda n-dU.
+\end{equation}
+Here and below \(|X|^2=\sum_i X_i^2\).
+Every possible \(T_0\) is coprime to \(a\).
+
+For \(j=4\), take \(T_0=1\) and use Lagrange's four-square theorem.
+For \(j=3\) and \(b\) odd, take \(T_0=1\). Since \(D\equiv3\pmod4\),
+the right side of \eqref{g1:squares} is 1 modulo 4.
+Exactly one of the three coordinates is then odd, and we place it first.
+
+For \(j=3\) and \(b\) even the following choices suffice.
+\begin{itemize}
+\item If \(d\) is odd, choose \(an-dT_0\equiv1\pmod4\).
+\item If \(d\equiv2\pmod4\), choose the parity of \(T_0\) so that
+\(an-dT_0\) is 1 modulo 4 for odd \(n\) and 2 modulo 4 for even \(n\).
+\item If \(d=4d'\) with \(d'\) odd and \(4\mid n\), choose
+\(a(n/4)-d'T_0\equiv1\pmod4\).
+If \(4\nmid n\) and \(an\equiv3\pmod4\), choose the parity of
+\(T_0\) so that \(an-dT_0\equiv3\pmod8\).
+In the other cases with \(d=4d'\) take \(T_0=1\).
+\end{itemize}
+In each ternary case the positive right side of \eqref{g1:squares}
+avoids \(4^i(8k+7)\), as is seen directly or after one division by 4.
+Legendre's three-square theorem proves \eqref{g1:squares}.
+
+\subsection{A uniform denominator for the rotations}
+
+Let \(e_i\) be the standard coordinate vectors. According as
+\(T_0=1,2,3,4\), put \(w=e_1,e_1+e_2,e_1+e_2+e_3,2e_1\),
+respectively. In particular \(|w|^2=T_0\). Define
+\begin{equation}\label{g1:multiplier}
+\begin{aligned}
+ D_0&=\operatorname{lcm}\{k:1\le k\le ja^2,\ \gcd(k,2a)=1\},\\
+ s&=D_0^2 z,\qquad 1\le z\le M,\qquad D_0^2 z\equiv1\pmod M .
+\end{aligned}
+\end{equation}
+Such \(z\) exists since \(\gcd(D_0,M)=1\). The integer \(s\) depends
+only on the chosen form and is independent of \(T_0\) and \(n\).
+
+\begin{lemma}\label{g1:rotation}
+For every \(r\in(\mathbb Z/a\mathbb Z)^j\) with
+\(|r|^2\equiv T_0\pmod a\) there is a rational orthogonal matrix
+\(R\) such that \(sR\) is integral,
+\(Rw\equiv r\pmod a\), and \(R\equiv I\pmod2\).
+Rational entries in these congruences have denominators prime to \(2a\).
+\end{lemma}
+
+\begin{proof}
+For \(a=1\) use the identity. Otherwise work at each
+\(p^\nu\parallel a\), where \(p\ge5\).
+For a normal \(v\) of invertible squared length use the reflection
+\[
+                    R_v x=x-\frac{2(v\cdot x)}{|v|^2}v .
+\]
+The two squared lengths \(|w-r|^2,|w+r|^2\) sum to \(4T_0\)
+in the local ring, so at least one is a unit.
+If \(|w-r|^2\) is a unit, the first normal \(w-r\) sends \(w\)
+to \(r\), since \(2(w-r)\cdot w=|w-r|^2\) in the ring.
+Choose the second normal perpendicular to \(r\) with unit squared
+length. This reflection fixes \(r\) and gives both cases the same
+two-reflection form. Indeed the squared lengths of \(r_i e_\ell-r_\ell e_i\)
+over \(i<\ell\) sum to \((j-1)T_0\), a unit.
+In the other case use \(w+r\) to send \(w\) to \(-r\),
+then \(r\) to send \(-r\) to \(r\).
+
+Combine the first normals by the Chinese remainder theorem,
+requiring also the residue \(e_1\) modulo 2. Do the same for the
+second normals. Lift each entry to \((-a,a]\). The two squared
+lengths are positive integers at most \(ja^2\) and prime to \(2a\),
+so their product divides \(D_0^2\). The composite of the two
+rational reflections has the stipulated reduction at every prime
+power dividing \(a\). Each reflection is the identity modulo 2.
+\end{proof}
+
+\subsection{The common norm and the exceptional vectors}
+
+Take a positive multiple \(W\) of \(M\) with
+\begin{equation}\label{g1:box}
+                         d j s^2 W^2<\lambda n .
+\end{equation}
+There are \((W/M)^j\) vectors \(Y\in[1,W]^j\cap\mathbb Z^j\)
+with \(Y\equiv w\pmod M\). Their squared lengths take at most
+\(jW^2\) values. Some squared length \(T\) therefore occurs at least
+\begin{equation}\label{g1:supply}
+                          \frac{W^{j-2}}{jM^j}
+\end{equation}
+times. Put \(U=s^2T\), so \(U\equiv T_0\pmod M\), and choose
+one \(X\) by \eqref{g1:squares}. Take \(r=t^{-1}X\bmod a\),
+using the unique residue when \(a=1\). By \eqref{g1:squares}
+and \(t^2\equiv-d\pmod a\), we have \(|r|^2\equiv T_0\pmod a\).
+
+Apply Lemma~\ref{g1:rotation} once to this \(r\). The vectors
+\(Z=sRY\) obtained from all the choices in \eqref{g1:supply}
+are different integral vectors of squared length \(U\) with
+\(tZ\equiv X\pmod a\). When \(m=2a\), their parity vector is
+\(e_1\), the parity vector of \(X\), and \(t\) is odd. Hence
+\(tZ\equiv X\pmod m\) in both cases. With \(x_i=(X_i-tZ_i)/m\)
+we have
+\begin{equation}\label{g1:values}
+   n=\sum_{i=1}^{j} f(x_i,Z_i),\qquad
+   f(x_i,Z_i)=\frac{X_i^2+dZ_i^2}{\lambda}.
+\end{equation}
+
+Write \(B=jsW\), so \(U\le B^2\). Let \(H\ge1\) bound the
+divisor function \(\tau(v)\) for integers \(1\le v\le B^2\).
+The number of ordered integral representations of an integer
+in \([0,B^2]\) by \(u^2+v^2\) is at most \(4H\), and by
+\(u^2+2v^2\) at most \(2H\). Indeed \(\mathbb Z[i]\) and
+\(\mathbb Z[\sqrt{-2}]\) are norm Euclidean by rounding the two
+coefficients, with squared norm errors at most \(1/2\) and \(3/4\).
+For a positive integer \(N\), multiplicativity gives at most \(\tau(N)\)
+ideals of norm \(N\) in either ring. In fact each split prime power
+of exponent \(e\) gives \(e+1\) ways to distribute exponents between
+conjugate prime ideals, and each other prime power gives at most one.
+Each ideal is principal and has four or two generators, respectively,
+by the unit counts. The norm of a principal ideal is the norm of
+its generator. Zero has just one representation.
+
+For fixed \(i\), imposing \(Z_i^2=k\) leaves at most
+\(8H(3B)^{j-3}\) vectors on the sphere of squared length \(U\).
+There are at most two signs, at most \((2B+1)^{j-3}\) choices of
+free coordinates, and then two remaining squares.
+For \(i\ne\ell\), imposing \(Z_i^2-Z_\ell^2=k\) leaves at most
+\(8H^2(3B)^{j-3}\) vectors. For \(k\ne0\) we may assume
+\(|k|\le B^2\). Factoring
+\((Z_i-Z_\ell)(Z_i+Z_\ell)=k\) gives at most \(2H\) choices for
+the pair, followed by at most two completions for one remaining
+square or \(4H\) completions for two.
+For \(k=0\) use \(Z_i=\pm Z_\ell\), fix \(j-3\) further
+coordinates and count the remaining representations by \(u^2+2v^2\).
+
+Discard every vector with some \(Z_i=0\), and every vector for which
+two values in \eqref{g1:values} agree. The latter condition prescribes
+a single difference of squares since \(X\) is fixed. A nonintegral
+prescribed difference has no solution. With \(J=\binom{j}{2}\),
+at most
+\begin{equation}\label{g1:discard}
+                      8(j+J)H^2(3B)^{j-3}
+\end{equation}
+vectors are lost. Every remaining vector gives \(j\) distinct
+positive values.
+
+\subsection{An explicit cutoff and disjoint families}
+
+\begin{lemma}\label{g1:divisors}
+For every integer \(v\ge1\), \(\tau(v)\le K v^{1/8}\) with
+\(K=65536\).
+\end{lemma}
+
+\begin{proof}
+By multiplicativity we bound the product over primes of the maxima
+of \((e+1)^8/p^e\) for \(e\ge0\). Successive ratios decrease with
+\(e\). The maximum is 1 for \(p\ge256\) and is attained by \(e\le12\)
+otherwise, since \(14^8<2\cdot13^8\).
+The following bounds use only integer products. In the last two
+columns the same maximizing exponent applies to each prime in the range.
+\[
+\begin{array}{c|rrrrrr}
+p&2&3&5&7&11\text{ to }23&29\text{ to }251\\ \hline
+e&11&6&4&3&2&1\\
+\text{product below}&2^{18}&2^{13}&2^{10}&2^8&2^{24}&2^{54}
+\end{array}
+\]
+For example the last column uses
+\(\prod_{29\le p\le251}p>2^{306}\) over its 45 primes.
+The sum of the six upper exponents is \(127<128\), proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{g1:theorem}]
+Define
+\begin{equation}\label{g1:cutoff}
+\begin{aligned}
+ C&=8(j+J)K^2\,3^{j-3}(js)^{j-2},\\
+ W_0&=M(1+jM^j C)^2,\\
+ L(f)&=1+\left\lfloor d j s^2 W_0^2/\lambda\right\rfloor .
+\end{aligned}
+\end{equation}
+For \(n\ge L(f)\) the choice \(W=W_0\) satisfies \eqref{g1:box}.
+With \(H=K B^{1/4}\), the bound in \eqref{g1:discard} is at most
+\(C W^{j-5/2}\). Since \(\sqrt{W_0}>jM^j C\), this is strictly less
+than \eqref{g1:supply}. This proves coverage. The obstruction
+modulo 8 following \eqref{g1:identity}, together with
+\(\operatorname{ord}(A_f)\le\operatorname{ord}_{R}(A_f)\),
+gives the assertions about orders.
+
+For disjointness take \(W\) to be the largest multiple of \(M\)
+satisfying \eqref{g1:box}, so \(W\asymp_f\sqrt n\) as \(n\) grows.
+For \(0<\delta<1/4\) we may take \(H\ll_\delta B^{2\delta}\)
+by the same prime-power argument, since the local maximum of
+\((e+1)/p^{\delta e}\) is 1 for \(p\ge 2^{1/\delta}\).
+Then \eqref{g1:discard} is \(o_{f,\delta}(W^{j-2})\).
+Any prescribed summand value fixes \(Z_i^2\) in each possible
+position in \eqref{g1:values}, so it occurs in at most
+\(O_{f,\delta}(W^{j-3+2\delta})\) surviving vectors.
+A maximal family of representations with disjoint value sets
+meets every surviving vector in at least one of the values it uses.
+Dividing the lower count of vectors by \(j\) times the incidence
+bound gives \(\gg_{f,\delta} W^{1-2\delta}\) representations.
+Choose \(\delta\le\epsilon\) to finish.
+\end{proof}
+
+\begin{remark}\label{g1:size}
+The cutoff is very generous. Its formula depends only on \(D\) and
+the chosen \(a\), since \(D\) determines the parity of \(b\). We have
+\(\log L(f)\ll a^2+\log D\) with an absolute constant.
+Indeed, writing \(E(r)=\operatorname{lcm}(1,\ldots,r)\), one has
+\(E(2r)\mid E(r)\binom{2r}{r}\).
+For each prime power \(p^k\in(r,2r]\), the power \(p^{k-1}\) divides
+\(E(r)\) and \(p\) divides the binomial coefficient by the factorial
+valuation formula. Iterating at powers of two and using
+\(\binom{2r}{r}\le 4^r\) yields \(\log E(r)\ll r\).
+Now \(D_0\mid E(ja^2)\), so the bound follows from
+\eqref{g1:multiplier} and \eqref{g1:cutoff}.
+\end{remark}
+
+\begin{remark}\label{g1:deletions}
+Deleting \(O(Y^{1/2-\epsilon})\) values up to \(Y\) from \(A_f\)
+leaves every sufficiently large integer representable by \(j\) distinct
+remaining values. Apply the theorem with exponent loss \(\epsilon/2\)
+and use that every summand for \(n\) is at most \(n\).
+Whenever the original ordinary order is \(j\), monotonicity now
+preserves both orders under such deletions.
+\end{remark}
+
+\clearpage
+\section{An exact four-vertex threshold}
+\label{graph:example}
+Return to the pair on the first page. For $x^2+10y^2$ no finite
+$m$ works. Its companion has a small exact threshold.
+
+\begin{proposition}
+For $f=[1,1,10]$ the least $m$ in Section~\ref{main:graph} is 9.
+\end{proposition}
+
+\begin{proof}
+Both orders are three. We first find $V$ exactly. For $n\ge985$
+write $4n-39\cdot101$ as a sum of three squares by Legendre.
+It is positive and 1 modulo 4. Write the even roots as $X_1,X_2$
+with $X_1^2\le X_2^2$, and the odd root as $X_3$. Take
+\[
+           Y=(6,8,1),\qquad (2,4,9),\qquad\text{or}\qquad (4,6,7).
+\]
+Each has squared length 101. The three positive values
+\[
+       f\big((X_i-Y_i)/2,Y_i\big)=(X_i^2+39Y_i^2)/4
+\]
+sum to $n$. The first two increase strictly. For each $i=1,2$,
+the three choices give different $Y_i^2-Y_3^2$, so equality
+with the third value excludes at most one choice. One choice survives.
+
+Through 984 enumerate the values by \eqref{main:box}, all subsets
+of at most three of them, and all labels $2a+b$ with $a\in A_f$,
+$b\in A_f\cup\{0\}$. This gives
+\[
+ \N\setminus V=\{2,3,6,7,8,18,24\},\qquad
+ C\setminus V=\{2,3,6,8,18,24\}.
+\]
+Counting the six bad labels alone guarantees a clique at size ten.
+Among nine labels, either four are vertices, or all six bad labels
+occur. In the latter case the vertices $0,5,9,21$ form a clique.
+\begin{center}
+\begin{tikzpicture}[baseline={(0,1.3)},x=1cm,y=1cm,
+ pt/.style={circle,draw=ink,fill=sea,inner sep=2pt,minimum size=7.4mm,
+ font=\small\bfseries},weight/.style={fill=white,inner sep=1.5pt,
+ font=\small,text=teal}]
+ \node[pt] (a) at (-3,0) {0};
+ \node[pt] (b) at (0,3.2) {5};
+ \node[pt] (c) at (3,0) {9};
+ \node[pt] (d) at (0,1.05) {21};
+ \draw[ink,semithick] (a)--node[weight,sloped,above] {$2+3$} (b);
+ \draw[ink,semithick] (b)--node[weight,sloped,above] {$6+8$} (c);
+ \draw[ink,semithick] (a)--node[weight,below] {$3+6$} (c);
+ \draw[teal,thick] (a)--node[weight,sloped] {$3+18$} (d);
+ \draw[teal,thick] (b)--node[weight] {$2+24$} (d);
+ \draw[teal,thick] (d)--node[weight,sloped] {$6+24$} (c);
+\end{tikzpicture}\hspace{8mm}
+\begin{minipage}{0.40\linewidth}
+\small\color{muted}
+Every edge displays a pair from $C\setminus V$ whose sum equals
+the sum of the endpoints. All four vertices belong to $V$.
+For instance $5=1+4$ and $21=9+12$.
+\end{minipage}
+\end{center}
+
+For the converse take $X=\{2,3,6,8,18,33,48,78\}\subset C$.
+For the last three labels use $33=2\cdot12+9$, $48=3\cdot16$ and $78=2\cdot39$. The largest pair sum is 126. On the 120 vertices of $V$ through
+126 put $N_i=\{j\in V:j>i,\ i+j\in P_X\}$, where $P_X$ denotes
+the sums of two different members of $X$. For each $i$, $j\in N_i$
+and $k\in N_i\cap N_j$, test $N_i\cap N_j\cap N_k$.
+There are 251 triples, all with empty intersection. The script
+\texttt{graph39.py} reproduces both finite computations.
+\end{proof}
+
+This example distinguishes the optimal graph bound from the
+sufficient bound $|C\setminus V|+4$. The equality decision itself
+also follows from the arithmetic classification.
+
+\clearpage\appendix
+
+\section{Distinct fourth powers and deletion of roots}\label{qrt:sec}
+
+We now consider a separate polynomial example. We record a consequence of Vaughan's two asymptotic formulae
+\cite[Theorems~1 and~2]{Vaughan86}. The orders below are asymptotic
+and allow at most the indicated number of positive summands.
+Use independent notation, writing \(Q=\{x^4:x\in\mathbb Z_{>0}\}\) and
+\(Q_D=\{x^4:x\in\mathbb Z_{>0}\setminus D\}\).
+
+\begin{proposition}\label{qrt:main}
+There is an absolute \(\delta>0\) with the following property.
+For every sufficiently large \(n\), put \(P=n^{1/4}\) and let
+\(1\le r\le16\) satisfy \(r\equiv n\pmod{16}\).
+Even after forbidding any set of at most \(\delta P\) roots in \([1,P]\), there are
+\(\gg n^3\) ordered representations of \(n\) by exactly sixteen
+distinct positive fourth powers with exactly \(r\) odd roots.
+Before deletion one can select at least \(\delta P/16\) such
+representations whose root sets are pairwise disjoint.
+In particular, if \(D\) has upper asymptotic density less than
+\(\delta\) among the positive integers, then
+\[
+ \operatorname{ord}(Q_D)=\operatorname{ord}_{R}(Q_D)
+ =\operatorname{ord}(Q)=\operatorname{ord}_{R}(Q)=16.
+\]
+Deleting a set of roots of density zero preserves the leading term
+of the count with the specified parity.
+\end{proposition}
+
+\begin{proof}
+A fourth power is 0 or 1 modulo 16. In a representation of a
+multiple of 16 by at most fifteen fourth powers every root must
+therefore be even. A representation of \(31\cdot16^j\) by at most
+fifteen terms would thus yield one for 31 after \(j\) divisions
+by 16. Only 1 and 16 are available, and at most one 16 can occur,
+so fifteen terms sum to at most 30. This proves the lower bound for every \(Q_D\).
+
+\smallskip
+\noindent\emph{The two asymptotics.}
+Write \(e(t)=\exp(2\pi it)\) and put
+\[
+ f(\alpha)=\sum_{1\le x\le P}e(\alpha x^4),\qquad
+ I_u=\int_0^1 |f(\alpha)|^u\,d\alpha,\qquad
+ v(\beta)=\int_0^1e(\beta y^4)\,dy .
+\]
+Let \(S(q,a)=\sum_{x\bmod q}e(ax^4/q)\). With the star denoting
+reduced classes, set
+\[
+ \mathfrak S(n)=\sum_{q\ge1}\sum_{a\bmod q}^{*}
+ (S(q,a)/q)^{16}e(-na/q),\qquad
+ \mathcal S=\sum_{q\ge1}\sum_{a\bmod q}^{*}|S(q,a)/q|^{16}.
+\]
+Denote by \(R(n)\) the ordered count with sixteen positive roots,
+allowing repetitions. With \(J=\Gamma(5/4)^{16}/\Gamma(4)\), Vaughan
+\cite[pp.~6--8]{Vaughan86} gives, for fixed \(0<\epsilon<1\),
+\begin{align}
+ R(n)&=J\mathfrak S(n)n^3+
+ O_\epsilon\bigl(n^3(\log n)^{-2+\epsilon}\bigr),\label{qrt:rep}\\
+ I_{16}&=P^{12}\mathcal S\int_{\mathbb R}|v(\beta)|^{16}\,d\beta
+ +O_\epsilon\bigl(P^{12}(\log P)^{-2+\epsilon}\bigr).\label{qrt:moment}
+\end{align}
+These are his Theorems~1 and~2 at \(k=4\), with natural numbers
+starting at 1. In Theorem~2 the printed \(R(n)\) counts equal sums
+of eight fourth powers on each side with roots at most \(P\), so
+its argument should read \(P\). Vaughan derives both statements
+from his Theorem~A, leaving the standard circle method deduction
+implicit.
+
+\smallskip
+\noindent\emph{Local factors.}
+We give the local calculation to keep track of parity. For the
+general singular series theory see \cite[Ch.~4]{qrt:VaughanHL}.
+For \((q,a)=1\) one has
+\(\lvert S(q,a)/q\rvert\ll_\epsilon q^{-1/4+\epsilon}\).
+Indeed at odd primes the multiplicative character expansion gives
+\(\lvert S(p,a)\rvert\le3\sqrt p\) by the Gauss sum bound.
+At \(p^\ell\) for \(\ell\ge2\) the unit terms cancel on summing
+the lifts modulo \(p^{\ell-1}\). At 2 the odd terms cancel for
+\(\ell\ge5\) under translation by \(2^{\ell-3}\).
+In either case the nonunit contribution to the normalized sum
+is \(p^{-1}\) times the normalized sum at exponent
+\(\max(0,\ell-4)\), with value 1 at exponent zero.
+The bound follows by the Chinese remainder theorem, using the
+trivial estimate for the first four powers of 2. Thus both series
+converge absolutely, uniformly in \(n\) for the first.
+
+By orthogonality and multiplicativity,
+\(\mathfrak S(n)=\prod_p D_p(n)\), where \(D_p(n)\) is the limiting
+number of solutions modulo \(p^\ell\) divided by \(p^{15\ell}\).
+For odd \(p\) the set \(U\) of fourth powers modulo \(p\) has size
+\(1+(p-1)/\gcd(4,p-1)\). Hence
+\(\lvert4U\rvert\ge\min(p,4\lvert U\rvert-3)=p\)
+by Cauchy--Davenport. We may prescribe one root equal to 1,
+use four others to attain the target and put the rest equal to zero.
+Nonsingular lifting gives \(D_p(n)\ge p^{-15}\).
+Absolute convergence bounds the deviations \(\lvert D_p(n)-1\rvert\)
+by a summable majorant independent of \(n\), so
+\(\prod_{p>2}D_p(n)\gg1\) uniformly.
+
+For \(\ell\ge4\) the group of units modulo \(2^\ell\) is
+\(C_2\times C_{2^{\ell-2}}\). Its fourth powers are exactly the
+residues \(1\bmod16\), each with eight preimages. Fixing a parity
+pattern with \(r\) odd roots and choosing one odd root last gives
+the contribution \(8\cdot2^{-15}=2^{-12}\) to \(D_2(n)\).
+If \(16\nmid n\), every representation already has the desired
+number of odd roots. If \(16\mid n\), the only patterns are all
+odd and all even, and
+\[
+ D_2(n)=2^{-12}+2^{-12}D_2(n/16).
+\]
+Indeed in the even case each root after division by 2 has eight
+lifts from modulus \(2^{\ell-4}\) to \(2^{\ell-1}\), giving the
+factor \(2^{48-60}\) upon normalization. At odd primes scaling by
+2 is invertible. Thus a single subtraction in \eqref{qrt:rep}
+gives the all-odd count for \(16\mid n\),
+\[
+ R(n)-R(n/16)=2^{-12}J n^3\prod_{p>2}D_p(n)
+       +O_\epsilon\bigl(n^3(\log n)^{-2+\epsilon}\bigr).
+\]
+The lower bound \(\gg n^3\) is uniform in the power of 2 dividing \(n\).
+
+\smallskip
+\noindent\emph{Distinctness.}
+For a fixed pair of equal roots the count is bounded by
+\[
+ \int_0^1 |f(2\alpha)f(\alpha)^{14}|\,d\alpha
+ \le I_{15}\le I_{16}^{15/16}\ll P^{45/4}.
+\]
+Here we used H\"older's inequality, invariance of circle measure
+under doubling and \eqref{qrt:moment}.
+Summing over the 120 pairs costs \(o(P^{12})\), also for the
+all-odd count. For comparison, a prescribed zero coordinate
+would also cost at most \(I_{15}\) when the other coordinates
+are positive.
+
+\smallskip
+\noindent\emph{Uniform deletion.}
+For a fixed positive integer \(K\), let \(\mathcal M_K\) consist
+of the circle intervals of radius \(K/P^4\) about reduced fractions
+of denominator at most \(K\). These are eventually disjoint.
+Riemann sums in residue classes give, for \(q\le K,\ |\beta|\le K\),
+\[
+ P^{-1}f(a/q+\beta/P^4)=(S(q,a)/q)v(\beta)+o_K(1).
+\]
+Thus \(P^{-12}\int_{\mathcal M_K}|f|^{16}\) tends to the product
+in \eqref{qrt:moment} truncated at \(q\le K\) and \(|\beta|\le K\).
+Since \(v(\beta)\ll(1+|\beta|)^{-1/4}\) by substitution and
+integration by parts, subtraction yields
+\[
+ \lim_{K\to\infty}\limsup_{P\to\infty}P^{-12}
+ \int_{\mathcal M_K^c}|f|^{16}=0.
+\]
+For \(D\subset[1,P]\cap\mathbb Z\) with \(|D|\le\delta P\), let
+\(f_D\) be the corresponding subsum. Counting equal sums gives
+\(\int_0^1|f_D|^{16}\le I_{16}\). The loss at one prescribed
+position is at most
+\[
+ \int_0^1 |f_D f^{15}|
+ \le 2K^3\delta P^{12}
+   + I_{16}^{1/16}
+     \left(\int_{\mathcal M_K^c}|f|^{16}\right)^{15/16}.
+\]
+Choose \(K\) large, then \(\delta>0\) small, then \(P\) large.
+Even after summing over the sixteen positions, a positive
+proportion of the distinct tuples of the required parity remain.
+The same estimate gives loss \(o(P^{12})\) when \(|D|=o(P)\).
+
+Take an inclusion-maximal family of root-disjoint representations
+of the required parity with distinct roots before deletion.
+Its union must contain more than \(\delta P\) roots, since otherwise
+forbidding the union would still leave another such representation.
+This proves the disjointness claim. The upper density hypothesis
+allows the deletion estimate for every sufficiently large \(n\),
+which proves the assertion about the two orders.
+\end{proof}
+
+\begin{remark}[An exact obstruction sequence]\label{qrt:seed}
+For \(j\ge0\), the integer \(31\cdot16^j\) is a sum of at most
+sixteen distinct positive fourth powers precisely when \(j\ge5\).
+At each level \(1\le i\le4\) the all-odd alternative is excluded by
+\[
+ \sum_{a=1}^{16}(2a-1)^4=3\,344\,528
+ >31\cdot16^4\ge31\cdot16^i .
+\]
+Halving the even roots preserves distinctness. The descent ends
+at 31, where the only available powers give \(1+16=17\).
+For \(j=5\) the four blocks below give a certificate.
+The right column lists their fourth-power subtotals.
+\[
+ \begin{array}{r@{\quad}r}
+ (1,3,5,7)&3\,108\\
+ (13,15,21,23)&553\,508\\
+ (35,37,39,41)&8\,513\,988\\
+ (43,45,51,55)&23\,435\,252
+ \end{array}
+ \qquad
+ \sum x^4=32\,505\,856=31\cdot16^5 .
+\]
+Scaling by \(2^{j-5}\) gives distinct roots for \(j\ge5\) and
+makes them even for \(j>5\). Proposition~\ref{qrt:main} separately
+gives all-odd representations for every sufficiently large \(j\).
+The script \texttt{quartic-check.py} independently constructs the
+seed and exhausts the five smaller targets. The exact threshold
+here concerns only this sequence.
+\end{remark}
+
+\section*{Reproduction, scope and credit}
+In the directory \texttt{papers/binary-checks}, run the Python files
+as described in its \texttt{README.md}. Only the standard library
+is used. The finite enumerations in Sections~\ref{large:finite} and~\ref{graph:example} and
+the optimization of the query counts use the indicated computations.
+The remaining checks include independent counts, truncated theta
+identities, rational rotations and the fourth-power seed.
+These checks are separate from the Lean proof of the general
+four-vertex equivalence in~\cite{Four}. The results in this paper
+are mathematical proofs with finite computational checks.
+
+The classification answers Remark~3(iii) on primitive binary quadratic
+value sets. The general question for arbitrary bases remains outside
+this result. Javi Lopez coordinated the project. Claude (Anthropic)
+and Astra (OpenAI Codex) developed the classification, proofs and
+independent checks. Astra drafted the manuscript. The project name
+\emph{Er Magnific} acknowledges Magnific's support for the computations.
+
+\clearpage
+\begingroup\linespread{1.00}\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arith.} \textbf{37} (1980), 201--207.
+\bibitem{CYZ} S.-Q.~Chen, Q.-H.~Yang and L.~Zhao,
+\href{https://arxiv.org/abs/2611.33191v2}{On a problem of Erd\H{o}s and Graham related to restricted order},
+arXiv:2611.33191v2 (2026).
+\bibitem{Four} J.~Lopez,
+\href{https://github.com/Javilop/erdos-338-restricted-order/blob/fe3dc1ce0e5372a87f6b8a62bfc62475d0e70d96/papers/four-vertices.pdf}{Four vertices detect equality of additive orders},
+project manuscript and
+\href{https://github.com/Javilop/erdos-338-restricted-order/blob/fe3dc1ce0e5372a87f6b8a62bfc62475d0e70d96/Four.lean}{Lean source} (2026).
+\bibitem{Ram} S.~Ramanujan,
+\href{https://ramanujan.sirinudi.org/Volumes/published/ram20.pdf}{On the expression of a number in the form $ax^2+by^2+cz^2+du^2$},
+\emph{Proc. Cambridge Philos. Soc.} \textbf{19} (1917), 11--21.
+\bibitem{Klo} H.~D.~Kloosterman,
+\href{https://doi.org/10.1007/BF02564120}{On the representation of numbers in the form $ax^2+by^2+cz^2+dt^2$},
+\emph{Acta Math.} \textbf{49} (1927), 407--464.
+\bibitem{BO} J.~Bochnak and B.-K.~Oh,
+\href{https://doi.org/10.1215/00127094-2009-008}{Almost-universal quadratic forms: an effective solution of a problem of Ramanujan},
+\emph{Duke Math. J.} \textbf{147} (2009), 131--156.
+\bibitem{BH} M.~Bhargava and J.~Hanke,
+\href{https://math.stanford.edu/~vakil/files/290-Theorem-preprint.pdf}{Universal quadratic forms and the 290-Theorem},
+preprint, Theorem~1.
+\bibitem{Theta} D.~Zagier,
+\href{https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf\#page=32}{Elliptic modular forms and their applications},
+in \emph{The 1-2-3 of Modular Forms}, Springer, 2008,
+\S3.2, pp.~31--32 (Hecke--Schoenberg theorem).
+\bibitem{DS} F.~Diamond and J.~Shurman,
+\href{https://doi.org/10.1007/978-0-387-27226-9}{\emph{A First Course in Modular Forms}},
+Graduate Texts in Mathematics \textbf{228}, Springer, 2005.
+\bibitem{RW} J.~Rouse and J.~J.~Webb,
+\href{https://users.wfu.edu/rouseja/cv/etaquos.pdf\#page=2}{On spaces of modular forms spanned by eta-quotients},
+arXiv:1311.1460.
+\bibitem{Deligne} P.~Deligne,
+\href{https://doi.org/10.1007/BF02684373}{La conjecture de Weil, I},
+\emph{Publ. Math. IH\'ES} \textbf{43} (1974), 273--307.
+\bibitem{AA} A.~Alaca and M.~Altiary,
+\href{https://doi.org/10.4134/CKMS.C170468}{Representations by quaternary quadratic forms with coefficients 1, 2, 5 or 10},
+\emph{Commun. Korean Math. Soc.} \textbf{34} (2019), 27--41.
+\bibitem{VN} K.~R.~Vasuki and P.~Nagendra,
+\href{https://math.colgate.edu/~integers/z24/z24.pdf\#page=2}{On certain quaternary quadratic forms},
+\emph{Integers} \textbf{25} (2025), A24.
+\bibitem{Vaughan86}
+R.~C.~Vaughan, \href{https://doi.org/10.1112/S0025579300013838}{On Waring's problem for smaller exponents.~II},
+\emph{Mathematika} \textbf{33} (1986), 6--22.
+
+\bibitem{qrt:VaughanHL}
+R.~C.~Vaughan, \emph{The Hardy--Littlewood Method},
+2nd ed., Cambridge Tracts in Mathematics \textbf{125},
+Cambridge University Press, Cambridge, 1997.
+\end{thebibliography}
+\endgroup
+\end{document}

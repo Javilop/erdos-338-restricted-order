@@ -13,4 +13,8 @@ done
   python3 -IB quadratics-check.py
   python3 -IB overlap-check.py
 )
+for name in prefix11 ord2-list identity-check loeschian-check d11-check g1-check graph39 quartic-check; do
+  echo "Checking papers/binary-checks/$name.py"
+  python3 -IB "papers/binary-checks/$name.py"
+done
 echo 'PASS all finite checks'
