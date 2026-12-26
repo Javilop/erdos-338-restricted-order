@@ -1,0 +1,508 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs,tikz,array}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Four vertices detect equality of additive orders},
+ pdfauthor={Javi Lopez},pdfsubject={Erdos and Graham, Remark 3(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Four vertices}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 26 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rh}{\widehat h}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/0c3e6e9a635d9f6437283308ef049705f4496586/#1}{\texttt{#2}}}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\medskip}
+\linespread{1.085}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Four vertices detect equality\\[3pt] of additive orders\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 26 December 2026}
+\end{center}
+\begin{abstract}
+Given a basis of order $h$, select distinct totals, each made with a
+repetition in at most $h$ places. Keep just the set of sums of two
+different totals. On the values representable using at most $h$ distinct
+summands, join two vertices when their sum belongs to this set.
+The orders agree exactly when every selection of sufficiently many
+such totals forces a four-clique. Four is optimal even at order two. A finite
+selection of $m$ totals that all lack distinct representations within
+budget can nevertheless give a clique of size proportional to $m^2$.
+\end{abstract}
+
+\section{The criterion}
+Take $0\in\N$. Let $h(A)$ be the least $h$ for which every sufficiently
+large integer is a sum of at most $h$ elements of $A\subseteq\N$, with
+repetition allowed. Define $\rh(A)$ by requiring distinct summands.
+Use $\infty$ when an order does not exist. We address the question
+of \EG~\cite[p.~206, Remark 3(iii)]{EG} for a basis, so $h=h(A)<\infty$.
+Deleting zero changes neither order.
+
+From the elements of $A$ form two sets of values.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item $C$ consists of sums of at most $h$ \emph{positive} elements
+of $A$ in which some summand occurs at least twice.
+\item $V$ consists of sums of at most $h$ distinct elements of $A$,
+including the empty sum.
+\end{itemize}
+These sets can overlap. For any finite $X\subseteq\N$, put
+\[
+ P_X=\{x+x' : x,x'\in X,\ x\ne x'\}.
+\]
+Let $G_X$ be the simple graph on $V$ in which $u,v$ are adjacent if
+$u\ne v$ and $u+v\in P_X$. Different edges may use the same pair.
+A clique is a set of pairwise adjacent vertices.
+
+\panel{\begin{theorem}\label{th:main}
+For every basis $A$ of ordinary order $h$,
+\[
+ \rh(A)=h\quad\Longleftrightarrow\quad
+ \exists m\in\N\ \ \forall X\in\binom{C}{m},\quad K_4\subseteq G_X .
+\]
+Among positive clique sizes, four is the least that works for all bases.
+\end{theorem}}
+
+Here $\binom{C}{m}$ denotes all $m$-element subsets of $C$. Inclusion of
+$K_4$ means that four different vertices realize all six edges. If a size
+$m$ works, every larger size works by taking a subset. This convention
+also covers the case of finite $C$.
+
+For one selection this is a finite test. All nonisolated vertices are at
+most $\max P_X$ if $P_X$ is nonempty, and their representations use
+only that prefix of $A$. The quantifier over selections remains infinite.
+We give no algorithm for finding $m$ from a program for an arbitrary basis.
+
+\clearpage
+\section{Recovery on a sparse selection}
+The key fact concerns nonnegative integers. Write $X=\{x_1<\cdots<x_n\}$
+and suppose $4x_i<x_j$ for $i<j$. Every sum of three members of $X$,
+allowing repetition, determines the three indices as a multiset.
+Indeed, cancel the common terms of two expressions. If any terms
+remain, the largest one exceeds the sum of all the terms on the
+other side.
+
+\begin{lemma}\label{lem:recover}
+Let $X=\{x_1<\cdots<x_n\}\subseteq\N$ with $4x_i<x_j$ for $i<j$.
+Suppose $a<b<c<d$ are nonnegative integers and all six pair sums
+belong to $P_X$. Then $d\in X$.
+\end{lemma}
+
+\begin{proof}
+Choose $t<M$ with $c+d=x_t+x_M$. Since $d>x_M/2$, each edge at $d$
+uses $x_M$. A pair entirely below $M$ totals less than $x_M/2$.
+An index above $M$ alone exceeds $c+d$. Thus for some distinct
+$r,s,t<M$ we have
+\begin{equation}\label{eq:star}
+ a+d=x_r+x_M,\qquad b+d=x_s+x_M,\qquad c+d=x_t+x_M .
+\end{equation}
+Choose $p<q$ with $a+c=x_p+x_q$. Subtracting equations
+in~\eqref{eq:star} gives
+\[
+ (a+b)+x_t=(a+c)+x_s=(b+c)+x_r .
+\]
+Every bracket is a pair sum from $X$. By uniqueness of triples,
+$t$ occurs among $p,q,s$ and so does $r$. Since neither is $s$,
+$\{p,q\}=\{r,t\}$. This gives $a+c=x_r+x_t$.
+Adding the first and last equations of~\eqref{eq:star} yields $2d=2x_M$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[baseline={(0,1.1)},x=1cm,y=1cm,pt/.style={circle,draw=ink,fill=white,inner sep=2pt,minimum size=6mm},
+ lab/.style={fill=white,inner sep=1.5pt,font=\small,text=teal}]
+ \node[pt] (a) at (-3,0) {$a$};
+ \node[pt] (b) at (0,2.4) {$b$};
+ \node[pt] (c) at (3,0) {$c$};
+ \node[pt,fill=sea] (d) at (0,.75) {$d$};
+ \draw[muted] (a)--(b)--(c);
+ \draw[rust,thick] (a)--(c);
+ \draw[teal,very thick] (a)--node[lab,sloped,above] {$x_r+x_M$}(d)
+   --node[lab,right] {$x_s+x_M$}(b);
+ \draw[teal,very thick] (d)--node[lab,sloped,above] {$x_t+x_M$}(c);
+ \path (a)--node[below,text=rust,font=\small] {$x_r+x_t$}(c);
+\end{tikzpicture}\qquad
+\begin{minipage}{.43\linewidth}
+\small\color{muted}
+The three edges at the largest vertex share one input label.
+The two other edges at $b$ determine the labels of the bottom edge.
+The resulting equality recovers $d$.
+\end{minipage}
+\end{center}
+
+\begin{proof}[Proof of the equivalence in Theorem~\ref{th:main}]
+If every integer from $N$ onward belongs to $V$, any $N+4$ distinct
+inputs include four elements of $V$. They form a clique.
+
+Conversely, if $\rh(A)>h$, arbitrarily large integers lie outside $V$.
+For each sufficiently large such integer take an ordinary representation
+of length at most $h$ and delete zeros. A repetition must remain.
+Thus $C\setminus V$ is unbounded. For any proposed $m$ choose $m$
+of its elements with the gaps of Lemma~\ref{lem:recover}. A four-clique
+would have largest vertex in $X\cap V$, which is empty.
+\end{proof}
+
+\hd{What is recovered.}
+Substituting $d=x_M$ into~\eqref{eq:star} also recovers
+$a=x_r,b=x_s,c=x_t$. Thus on a selection with these gaps the
+four-cliques are precisely the four-element subsets of $X\cap V$.
+The test itself imposes no gaps.
+
+In fact, for arbitrary $C,V\subseteq\N$ the same graph test detects
+finiteness of $C\setminus V$. The basis hypothesis is used to capture
+every sufficiently large missing value by a repeated sum.
+
+\clearpage
+\section{Why triangles fail}
+The three equations at $d$ are essential to the preceding argument.
+To see that no uniform triangle test of this form works, take
+\[
+ s_j=8^{j+1}\quad(j\ge0),\qquad
+ B=\N_{>0}\setminus\bigcup_{j\ge0}(s_j,2s_j].
+\]
+Here and below intervals in sets of integers contain only integers.
+
+\begin{proposition}\label{prop:three}
+The basis $B$ has $h(B)=2<\rh(B)$. At budget two, the graph $G_X$
+contains a triangle for \emph{every} choice of six distinct positive
+integers $X$, even without the condition $X\subseteq C$.
+\end{proposition}
+\begin{proof}
+Fix a scale $s=s_j$. The interval $(s/4,s]$ lies in $B$, since the
+preceding deleted interval, if present, ends at $s/4$. For $s<n<2s$ put
+\[
+ u=\left\lfloor\frac{n-1}{2}\right\rfloor,\qquad v=n-u .
+\]
+Then $s/2\le u<v\le s$. At $n=2s$ every available summand is at most
+$s$, so $s+s$ is the only expression of length at most two.
+The integers outside the deleted intervals represent themselves.
+Consequently the positive values missing from $V$ are exactly the
+endpoints $2s_j$. Infinitely many deletions exclude ordinary order
+one. The asserted inequalities follow. In fact $\rh(B)=3$, since
+$2s=s+(s-1)+1$ uses distinct elements of $B$ at every scale.
+
+Now take six distinct positive inputs. If at least three belong to $V$,
+they already form a triangle. Otherwise at least four are missing
+endpoints. Write these as $2p<2q<2r<2s$, with $p,q,r,s$ scales.
+Consider
+\[
+ u=s+p+q-r,\qquad v=s+p+r-q,\qquad w=s+q+r-p .
+\]
+The consecutive differences are $2(r-q)$ and $2(q-p)$, both positive.
+As $r\le s/8$, we have $s/2<u$ and $w<2s$. The previous missing
+endpoint is at most $s/4$ and the next one is $2s$. Hence all three
+values lie in $V$. Finally,
+\[
+ u+v=2s+2p,\qquad u+w=2s+2q,\qquad v+w=2s+2r .
+\]
+These are input pair sums, as required.
+\end{proof}
+
+The same basis passes the tests for cliques of size one and two.
+This proves the minimality assertion of Theorem~\ref{th:main}.
+The assertion concerns this family of clique tests only.
+
+\hd{One instance.}
+Take $(p,q,r,s)=(8,64,512,4096)$. Even if all six inputs
+are missing endpoints, the first four can already supply a triangle.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Values & First & Second & Third\\
+\midrule
+New vertices $u,v,w$ & 3656 & 4552 & 4664\\
+Their sums $u+v,u+w,v+w$ & 8208 & 8320 & 9216\\
+Input witnesses & $8192+16$ & $8192+128$ & $8192+1024$\\
+\bottomrule
+\end{tabular}
+\end{center}
+None of the new vertices needs to be one of the inputs.
+\clearpage
+\section{Large cliques from entirely missing inputs}\label{sec:quadratic}
+One might try to replace the graph calculation on $X$ by counting
+how many inputs have a distinct representation. The two statistics
+can give very different information on the same finite selection.
+
+\begin{proposition}\label{prop:quadratic}
+There is a single basis of ordinary order three such that for every
+$d\ge1$ a selection of $4d$ elements of $C\setminus V$ produces a clique
+of size $2d^2+1$. The exponent two is optimal.
+\end{proposition}
+
+\begin{proof}
+Use $A=6\N_{>0}\cup\{1,3,4\}$. Every target greater than $12$
+represented with at most three terms uses a multiple of six.
+The table gives representatives of the residues using the three
+small elements. A dash denotes the empty sum.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Residue modulo six & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Repetition allowed & --- & 1 & $1+1$ & 3 & 4 & $1+4$\\
+Distinct only & --- & 1 & $1+3+4$ & 3 & 4 & $1+4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding one sufficiently large positive multiple of six proves the
+upper bounds $3,4$. A single small element cannot give residue two,
+and no pair of distinct small elements gives it. This proves both
+lower bounds and shows $6i+2\in C\setminus V$ for every $i\ge2$,
+using $6i+1+1$.
+
+Put $k=2d$. Take $X=\{6i+2:i\in L\cup R\}$ with
+\[
+ L=\{2,\ldots,k+1\},\qquad R=\{2+kt:1\le t\le k\}.
+\]
+The two index sets are disjoint, each of size $k$. Their cross sums
+cover the interval $[k+4,k^2+k+3]$, since the $k$ translates of
+$L$ start exactly $k$ apart. Now take
+\[
+ Y=\{6j+5:d+1\le j\le 2d^2+d+1\}.
+\]
+These values belong to $V$ by $6j+5=6j+1+4$. For two indices $j<j'$
+in this range we have
+\[
+ k+4\le j+j'+1\le k^2+k+2 .
+\]
+Choose $i\in L$, $i'\in R$ with $i+i'=j+j'+1$. Then
+$(6j+5)+(6j'+5)=(6i+2)+(6i'+2)$, proving the clique assertion.
+
+Finally, any clique $v_1<\cdots<v_r$, $r\ge2$, gives at least $2r-3$
+different pair sums. List $v_1+v_j$ for $j=2,\ldots,r$, then
+$v_i+v_r$ for $i=2,\ldots,r-1$. Thus $2r-3\le\binom{|X|}{2}$,
+which proves optimality of the exponent.
+\end{proof}
+
+\panel{\textbf{\color{teal}Eight inputs, nine vertices.}\enspace At $d=2$,
+\[
+\begin{aligned}
+ X&=\{14,20,26,32,38,62,86,110\},\\
+ Y&=\{23,29,35,41,47,53,59,65,71\}.
+\end{aligned}
+\]
+Every pair sum from $Y$ occurs among the pair sums from $X$,
+although none of the eight inputs is a vertex.}
+
+\clearpage
+\section{The two examples of \EG}
+The original question singles out squares and triangular numbers.
+Here are certificates in terms of the graph. The arithmetic needed to
+obtain them also gives direct information about individual values.
+
+\subsection*{Positive squares}
+Let $A=\{n^2:n\ge1\}$. Lagrange's four-square theorem, with zeros
+discarded, gives $h(A)\le4$. Squares modulo eight belong to
+$\{0,1,4\}$, so three slots cannot give residue seven. Thus $h(A)=4$.
+
+\hd{Rigidity.}
+For each $k\ge0$, any expression of $2\cdot4^k$ in four square slots,
+allowing zeros, has multiset of values
+\[
+ \{4^k,4^k,0,0\}.
+\]
+At $k=0$ this is immediate. Otherwise the sum is divisible by eight.
+If any roots are odd, reducing modulo four shows there must be four
+odd roots, giving residue four modulo eight. All roots are therefore
+even. Divide each square by four and apply induction.
+
+\hd{A failed selection of every size.}
+Take initial segments of $x_i=2\cdot4^{2i}$ for $i\ge0$.
+Every input is twice a positive square. Rigidity excludes it from $V$,
+and $x_{i+1}=16x_i$. Lemma~\ref{lem:recover} excludes a four-clique
+on every segment. This proves $\rh(A)>4$. The proof rules out an
+infinite family of specific values by a single divisibility argument.
+Pall's value $\rh(A)=5$ is recorded in~\cite[p.~206]{EG}.
+Only the strict inequality is needed or proved here.
+
+\subsection*{Positive triangular numbers}
+Let $A=\{j(j+1)/2:j\ge1\}$. We state the outside input explicitly.
+In the class $3$ modulo eight the exception list of
+Halter-Koch~\cite[p.~13, Cor.~1(c) and n.~2]{HK} ends at $627$, with
+at most one further exception. His representations by distinct squares
+are primitive. We may drop primitivity, and all roots in this class
+are odd, hence nonzero. We use only the following consequence.
+
+\panel{\textbf{\color{teal}Pair hypothesis.}\enspace
+Of any two distinct integers greater than $627$ and congruent to
+$3$ modulo $8$, at least one is a sum of three distinct positive squares.}
+
+Take any distinct $u,v\ge79$. Apply the hypothesis to $8u+3$ and
+$8v+3$. Since all three roots are odd, each root $2j+1$ contributes
+$((2j+1)^2-1)/8=j(j+1)/2$. The three triangular numbers are
+distinct and a possible zero can be dropped. Thus at least one of
+$u,v$ lies in $V$ for budget three. It follows already that at most
+one integer from $79$ onward is missing. Triangular residues modulo
+nine are $0,1,3,6$, and two slots miss residue five. Both orders are
+therefore three under the hypothesis.
+
+\hd{A uniform selection size.}
+Among the five largest of $84$ distinct nonnegative integers, each
+is at least $79$. At least four belong to $V$, so their own pair sums
+supply the six edges. This proves the graph test with $m=84$.
+We claim no optimality for $84$. The pair hypothesis is explicit in the Lean
+statement and itself implies eventual distinct representability.
+
+Neither certificate eliminates the arithmetic input to the example.
+The graph contributes a common criterion and explicit selections
+witnessing its success or failure.
+\clearpage
+\section{Comparison with earlier criteria and bounds}
+\hd{The sunflower criterion (A).}
+The earlier characterization~\cite[Thm.~4]{A} uses ordinary
+representations sharing a common multiset of summands. Outside
+this root, their nonempty petals have disjoint supports, also disjoint
+from the root. A petal is active if it cannot be left in place while
+replacing the root by a set of equal sum to give a distinct representation
+within budget. For $k=h+1$, consider $(2h+1)(2k+1)+1$ active petals
+at a time. When the family fails a specified pattern of comparisons
+between groups of $k$ representations, record the union of the petal
+supports. Criterion (A) asks for a finite subset of $A$ meeting every
+recorded union.
+
+The comparisons in (A) retain at least $k$ different input summands
+in surplus after cancellation. The graph test has no such safeguard.
+It uses only six equalities of pair sums for a witness, at any order
+$h$. It drops the root, the marked output and the injection of
+witnesses. The number of available input pairs still depends on $m$.
+Proposition~\ref{prop:quadratic} concerns this new finite test only.
+
+\hd{Fixed order.}
+View subsets of $\N$ as points of $T=2^\N$ with the product topology.
+An $F_\sigma$ set is a countable union of closed sets, and a $G_\delta$
+set is a countable intersection of open sets. Among bases of a specified
+order $h$, equality is $F_\sigma$. For each $n$ the question $n\in V$
+depends on only finitely many bits, and equality asks for this to hold
+eventually. Iqbal~\cite{Iq} proves that equality is not $G_\delta$ in
+this subspace for every $h\ge2$.
+
+\hd{Variable order.}
+Write $D_\omega$ for the sets obtained from an increasing sequence of
+$F_\sigma$ sets by accepting precisely the points whose first entry has
+odd index, starting at zero. Points that never enter are rejected. With nonbases excluded from the positive
+answers, equality is $D_\omega$-complete under continuous preimages
+on $T$~\cite{R}. With only basis-valued continuous maps allowed, the
+preimages are exactly the sets $D$ such that $D,D^c\in D_\omega$.
+
+\hd{A direct consequence.}
+No fixed finite Boolean combination of $F_\sigma$ tests works on all
+bases. Every such rule $P$ on $n$ bits and its negation
+give sets in $D_\omega$. To see this, assign a set $S$ of true indices
+the stamp $2(n-|S|)+{\bf1}_{P(S)}$. At stage $j$ take the union, over
+stamps at most $j$, of the intersections of the tests in $S$. The
+earliest stamp at each point is that of its full set of true indices.
+
+Fix an injection $b$ coding tuples $(i,l,s,w)$ of three naturals and
+a binary word into $\N$. Use the $F_\sigma$ tests
+\[
+ Q_i(z)\ \Longleftrightarrow\ \exists l\ \forall s\quad
+ z\bigl(b(i,l,s,z\!\upharpoonright s)\bigr)=1 .
+\]
+Each bit condition is clopen. For arbitrary $F_\sigma$ sets
+$G_i=\bigcup_l C_{il}$ with closed pieces, one sequence $z$ satisfies
+$Q_i(z)\iff z\in G_i$ for all $i$. Set the coded bit to one precisely
+when the cylinder of $w$ meets $C_{il}$. Closedness gives the claim.
+
+Apply the basis-valued result to $D=\{z:\neg P((Q_i(z))_i)\}$,
+obtaining a continuous reduction $f$. Code the preimages under $f$
+of the proposed tests as $G_i$. Continuity keeps them $F_\sigma$. At their common code $z$, the proposed
+rule gives the wrong answer on $f(z)$. This excludes that class of
+rules while leaving room for simpler criteria with an order parameter.
+
+\clearpage
+\section{Formal statements and dependencies}
+The linked Lean files use the four order definitions shared with
+\emph{Formal Conjectures}~\cite{FC}. A strictly increasing sequence
+specifies a finite input by its first $m$ entries. Each such list extends
+to an infinite increasing sequence. The definition
+\src{Four.lean}{Four.answer} includes minimality of the ordinary
+budget as well as the graph test. Its equivalence has the quantifiers
+of part (iii). The existing answer in \src{Decision.lean}{Decision.lean}
+uses (A). The two right-hand sides agree on bases by their theorems.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.44\linewidth}>{\raggedright\arraybackslash}p{.515\linewidth}@{}}
+\toprule
+Claim & Status and Lean declaration after \texttt{Erdos338.}\\
+\midrule
+Recovery and equivalence
+ & \src{Four.lean}{Four.recover}, \src{Four.lean}{Four.at\_budget},
+   \src{Four.lean}{Four.eq\_order}\\
+Triangle counterexample
+ & \src{Three.lean}{Four.Sharp.six}, \src{Three.lean}{Four.Sharp.sharp}\\
+Quadratic separation in \S\ref{sec:quadratic}
+ & Written proof in this article\\
+Squares, order four and failed graph
+ & \src{FourExamples.lean}{Four.no\_four}, \src{FourExamples.lean}{Four.squares\_verdict}\\
+Triangular numbers, conditional
+ & \src{FourExamples.lean}{Four.triangles\_84}, \src{FourExamples.lean}{Four.triangles\_verdict}\\
+Outside three-square assertion
+ & \src{TrianglePair.lean}{Overlap.halterKochPair} is a hypothesis\\
+Sunflower characterization (A)
+ & \src{FixedLaw.lean}{Overlap.fixed\_characterization} at $0$\\
+Fixed-order obstruction
+ & \texttt{eq\_order\_not\_isG}$\delta$ in Iqbal's repository~\cite{Iq}\\
+Completeness and basis-valued maps
+ & \src{Difference.lean}{Rank.exact\_global\_rank}, \src{Ambiguous.lean}{Rank.exact\_promise\_rank}\\
+Finite Boolean obstruction
+ & \texttt{Rank.Diagonal.no\_boolean} in the separate Lean supplement
+ \texttt{NoBoolean.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The short deductions recovering all four labels and giving $\rh(B)=3$
+are included here separately from the original Lean files.
+The graph equivalence and sharpness use neither the three-square
+hypothesis nor the rank theorems. The arithmetic examples and
+topological bounds are applications and context, respectively.
+
+\hd{Acknowledgments.}
+Javi Lopez coordinated the project. Astra (OpenAI Codex) developed
+the four-vertex argument, the quadratic construction and the direct
+diagonal proof,
+wrote the Lean formalizations of the graph and diagonal results and
+drafted this note. Claude contributed critical readings and coordinated
+the checks. The project name \emph{Er Magnific} acknowledges Magnific's
+support for the computational work.
+
+\begingroup\linespread{1.00}\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{EG} P. Erd\H{o}s and R. L. Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arith.} 37 (1980), 201--207.
+\bibitem{HK} F. Halter-Koch,
+\href{https://doi.org/10.4064/aa-42-1-11-20}{Darstellung nat\"urlicher Zahlen als Summe von Quadraten},
+\emph{Acta Arith.} 42 (1982), 11--20. \href{https://www.impan.pl/shop/en/publication/transaction/download/product/103430\#page=2}{Scan, p.~13}.
+\bibitem{Iq} R. Iqbal,
+\href{https://github.com/abdulrahimiqbal/erdos338-complete/blob/07b506a8eb99095f154b56002b11b180aa406512/Erdos338/EqOrderObstruction.lean\#L1049-L1052}{Equality obstruction for bases of fixed order},
+Lean source, \texttt{EqOrderObstruction.lean}.
+\bibitem{A} J. Lopez,
+\href{https://github.com/Javilop/erdos-338-restricted-order/blob/d27dcf9d15f66d8999b68c7b0cc6495f2695cdaf/paper.tex}{Recognizing equality of additive orders from a fixed pattern of sums},
+project manuscript, 2026.
+\bibitem{R} J. Lopez,
+\href{https://github.com/Javilop/erdos-338-restricted-order/blob/d27dcf9d15f66d8999b68c7b0cc6495f2695cdaf/papers/rank.tex}{The difference hierarchy for equality of ordinary and restricted additive orders},
+project manuscript, 2026.
+\bibitem{FC} Google DeepMind, \emph{Formal Conjectures},
+\href{https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean\#L105-L118}{Erd\H{o}s 338, equality of orders},
+Lean statement.
+\end{thebibliography}
+\endgroup
+\end{document}

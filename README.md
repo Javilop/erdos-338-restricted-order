@@ -22,6 +22,8 @@ The four-vertex criterion, its proofs and its Lean files were developed by Astra
 
 [Proof and scope](SEPARATION.md) · [No finite Boolean rule for Fσ tests](NoBoolean.lean) · [Finite levels](FiniteStrict.lean) · [The limit level](LimitStrict.lean) · [Bounded orders](BudgetStrict.lean) · [Explicit counterexample](ExplicitBasis.lean) · [Graph statement bridge](FCGraph.lean)
 
+Note: [Four vertices detect equality of additive orders](papers/four-vertices.pdf) ([TeX](papers/four-vertices.tex), 7 pages) · Lean supplement: commit [`681ed60`](https://github.com/Javilop/erdos-338-restricted-order/commit/681ed602dd3016a4548f9e700a32c9a2b469e683), [`Erdos338.Rank.Diagonal.no_boolean`](https://github.com/Javilop/erdos-338-restricted-order/blob/681ed602dd3016a4548f9e700a32c9a2b469e683/NoBoolean.lean#L109), [Universal.lean](https://github.com/Javilop/erdos-338-restricted-order/blob/681ed602dd3016a4548f9e700a32c9a2b469e683/Universal.lean). Developed by Astra (OpenAI Codex).
+
 **Javi Lopez · 25 December 2026 · Research manuscripts for review**
 
 **Nickname: “Er Magnific”.** The name honours [Magnific](https://magnific.ai), which provided part of the extensive Claude and ChatGPT tokens used to develop this work.

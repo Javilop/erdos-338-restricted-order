@@ -64,3 +64,16 @@ jobs:
         with:
           name: paper-pdf
           path: build/paper.pdf
+      - name: Build the four-vertex note
+        run: |
+          set -euo pipefail
+          for i in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error -output-directory build papers/four-vertices.tex > build/four-vertices-pass$i.txt; done
+          grep -E 'Overfull|Missing character|LaTeX Warning:' build/four-vertices.log || true
+          pdfinfo build/four-vertices.pdf | grep '^Pages:'
+          pdftotext -layout build/four-vertices.pdf build/four-vertices.txt
+          if grep -F '??' build/four-vertices.txt; then exit 1; fi
+      - name: Upload the four-vertex note
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
+        with:
+          name: four-vertices-pdf
+          path: build/four-vertices.pdf
