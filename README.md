@@ -8,6 +8,8 @@
 
 A second answer to part (iii), as a graph on pair sums. `Erdos338.Four.eq_order` ([Four.lean](Four.lean#L126-L136)) proves the Formal Conjectures statement [`erdos_338.variants.eq_order`](https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean#L105-L118) with only the answer slot filled, by `Four.answer`. [Review4.lean](Review4.lean) restates its full quantifiers. `Erdos338.Four.Sharp.sharp` ([Three.lean](Three.lean#L219-L222)) shows that triangles do not suffice: removing $(s,2s]$ for $s=8,64,512,\ldots$ from the positive integers gives a basis of order two whose orders differ, although any six inputs give a triangle. The [existing answer](Decision.lean#L122-L131) is unchanged.
 
+Public verification: commit [`0c3e6e9`](https://github.com/Javilop/erdos-338-restricted-order/commit/0c3e6e9a635d9f6437283308ef049705f4496586), [run 51938989022](https://github.com/Javilop/erdos-338-restricted-order/actions/runs/51938989022), all jobs green. It compiles 133 modules, checks 627 axiom reports against `propext`, `Classical.choice` and `Quot.sound`, checks 307 altered statements, and replays Audit with all imports using `leanchecker --fresh`. The [replay log](https://github.com/Javilop/erdos-338-restricted-order/actions/runs/51938989022/job/160584974916#step:4:490) prints the reports for `Four.eq_order`, `Four.Sharp.sharp`, `Four.squares_fail` and `Four.triangles_84`.
+
 Limits:
 
 - [`halterKochPair`](TrianglePair.lean#L20-L25) is a hypothesis, not a proved lemma. `Four.triangles_84` and `Four.triangles_verdict` take it as an argument. It is an external consequence of Halter-Koch's three-square theorem.
