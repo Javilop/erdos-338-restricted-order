@@ -18,6 +18,10 @@ Limits:
 
 The four-vertex criterion, its proofs and its Lean files were developed by Astra (OpenAI Codex).
 
+## A diagonal obstruction and an explicit graph example
+
+[Proof and scope](SEPARATION.md) · [No finite Boolean rule for Fσ tests](NoBoolean.lean) · [Finite levels](FiniteStrict.lean) · [The limit level](LimitStrict.lean) · [Bounded orders](BudgetStrict.lean) · [Explicit counterexample](ExplicitBasis.lean) · [Graph statement bridge](FCGraph.lean)
+
 **Javi Lopez · 25 December 2026 · Research manuscripts for review**
 
 **Nickname: “Er Magnific”.** The name honours [Magnific](https://magnific.ai), which provided part of the extensive Claude and ChatGPT tokens used to develop this work.

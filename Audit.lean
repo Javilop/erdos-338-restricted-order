@@ -1,3 +1,4 @@
+import ReviewRanks
 import Review4
 import TopologyTest
 import Limits
@@ -290,6 +291,58 @@ theorem audit_complete :
       (restrictedOrder A = basisOrder A ↔ erdos_338.variants.eq_order.answer A)) :=
   three_questions
 
+#print axioms Erdos338.Rank.Diagonal.closed_live
+#print axioms Erdos338.Rank.Diagonal.question_F
+#print axioms Erdos338.Rank.Diagonal.simultaneous
+#print axioms Erdos338.Rank.Diagonal.level_F
+#print axioms Erdos338.Rank.Diagonal.first
+#print axioms Erdos338.Rank.Diagonal.boolean_rank
+#print axioms Erdos338.Rank.Diagonal.boolean_ambiguous
+#print axioms Erdos338.Rank.Diagonal.no_boolean
+#print axioms Erdos338.Rank.Diagonal.finite_and_dual
+#print axioms Erdos338.Rank.Diagonal.eventual_F
+#print axioms Erdos338.Rank.Diagonal.no_tail_rule
+#print axioms audit_boolean_impossible
+#print axioms audit_both_parities
+#print axioms Erdos338.Rank.Diagonal.universal_mono
+#print axioms Erdos338.Rank.Diagonal.universal_F
+#print axioms Erdos338.Rank.Diagonal.match_chain
+#print axioms Erdos338.Rank.Diagonal.limit_positive
+#print axioms Erdos338.Rank.Diagonal.limit_nondual
+#print axioms Erdos338.Rank.Diagonal.omega_preimage
+#print axioms Erdos338.Rank.Diagonal.sharp_global
+#print axioms Erdos338.Rank.Diagonal.finite_formula
+#print axioms Erdos338.Rank.Diagonal.front_positive
+#print axioms Erdos338.Rank.Diagonal.front_nondual
+#print axioms Erdos338.Rank.Diagonal.finite_preimage
+#print axioms Erdos338.Rank.Diagonal.front_lag
+#print axioms Erdos338.Rank.Diagonal.front_cap
+#print axioms Erdos338.Rank.Diagonal.successor
+#print axioms Erdos338.Rank.Diagonal.level_nondual
+#print axioms Erdos338.Rank.Diagonal.strict_successor
+#print axioms Erdos338.Rank.Diagonal.finite_ambiguous
+#print axioms Erdos338.Rank.Diagonal.strict_limit
+#print axioms Erdos338.Rank.Diagonal.odd_length
+#print axioms Erdos338.Rank.Diagonal.even_length
+#print axioms Erdos338.Rank.Diagonal.bounded_strict
+#print axioms Erdos338.Rank.Diagonal.ordinary_promise_strict
+#print axioms Erdos338.Rank.Diagonal.restricted_promise_strict
+#print axioms Erdos338.Four.Sharp.triple
+#print axioms Erdos338.Four.Sharp.exact_orders
+#print axioms Erdos338.Four.Sharp.explicit_counterexample
+#print axioms CrossRead338.isRepeatedSum_one_two
+#print axioms CrossRead338.isDistinctSum_zero
+#print axioms CrossRead338.same_HasOrder
+#print axioms CrossRead338.same_HasRestrictedOrder
+#print axioms CrossRead338.same_basisOrder
+#print axioms CrossRead338.same_restrictedOrder
+#print axioms CrossRead338.same_answer
+#print axioms CrossRead338.erdos_338.variants.eq_order
+#print axioms audit_strict_successor
+#print axioms audit_limit_polarity
+#print axioms audit_sharp_budget
+#print axioms audit_explicit_interval_basis
+#print axioms audit_fc_graph
 #print axioms Erdos338.Four.recover
 #print axioms Erdos338.Four.forward
 #print axioms Erdos338.Four.backward
@@ -2912,4 +2965,45 @@ example : True := by
     ∀ x : ℕ → ℕ, StrictMono x → Four.tetrahedron A 3 x 84
   fail_if_success
     have _changed : _target := Four.triangles_84
+  trivial
+
+example : True := by
+  let _target : Prop := ∀ (n : ℕ) (P : Finset (Fin n) → Prop) (F : Fin n → Set Rank.Tape),
+    (∀ i, Rank.Fsigma (F i)) → ∃ x : Rank.Tape, HasOrder (Erdos338.toSet x) 2 ∧
+      ¬ (restrictedOrder (Erdos338.toSet x) = basisOrder (Erdos338.toSet x) ↔ P (Rank.Diagonal.yes F x))
+  fail_if_success
+    have _changed : _target := audit_boolean_impossible
+  let _target : Prop := ∀ (n : ℕ) (F : Fin n → Set Rank.Tape), ∀ b : Bool,
+    ∃ x : Rank.Tape, (∃ h, HasOrder (Erdos338.toSet x) h) ∧
+      ¬ (restrictedOrder (Erdos338.toSet x) = basisOrder (Erdos338.toSet x) ↔
+        x ∈ (if b then (Rank.Diagonal.finiteDifference F)ᶜ else Rank.Diagonal.finiteDifference F))
+  fail_if_success
+    have _changed : _target := audit_both_parities
+  let _target : Prop := ∀ n : ℕ,
+    (∀ A, Rank.Diagonal.D n A → Rank.Diagonal.D n A ∧ Rank.Diagonal.D n Aᶜ) ∧
+      ∃ B, Rank.Diagonal.D (n+1) B ∧ ¬ Rank.Diagonal.D n B ∧ ¬ Rank.Diagonal.D n Bᶜ
+  fail_if_success
+    have _changed : _target := audit_strict_successor
+  let _target : Prop := Rank.DifferenceOmega Rank.equalOrder ∧ Rank.DifferenceOmega Rank.equalOrderᶜ ∧
+    ∀ n : ℕ, ¬ Rank.Diagonal.D n Rank.equalOrder ∧ ¬ Rank.Diagonal.D n Rank.equalOrderᶜ
+  fail_if_success
+    have _changed : _target := audit_limit_polarity
+  let _target : Prop := ∀ h : ℕ, 2 ≤ h →
+    Rank.Diagonal.D (2*h-4) (Rank.boundedEqual h) ∧
+    ¬ Rank.Diagonal.D (2*h-3) (Rank.boundedEqual h)ᶜ
+  fail_if_success
+    have _changed : _target := audit_sharp_budget
+  let _target : Prop :=
+    let A : Set ℕ := {n | 0<n ∧ ∀ j : ℕ, n ≤ 8^(j+1) ∨ 2*8^(j+1)<n}
+    basisOrder A = 2 ∧ restrictedOrder A = 2 ∧
+    (∀ i : ℕ, 2*8^(i+1) ∉ resSumset A 2) ∧
+    (∀ x : ℕ → ℕ, StrictMono x → (∀ i < 6, 0<x i) → Four.triangle A 2 x 6) ∧
+    Four.threeTest A 2 ∧ ¬ Four.test A 2
+  fail_if_success
+    have _changed : _target := audit_explicit_interval_basis
+  let _target : Prop := ∀ A : Set ℕ, (∃ h, CrossRead338.HasOrder A h) →
+    (CrossRead338.restrictedOrder A ≠ CrossRead338.basisOrder A ↔
+      CrossRead338.erdos_338.variants.eq_order.answer A)
+  fail_if_success
+    have _changed : _target := audit_fc_graph
   trivial

@@ -11,3 +11,10 @@ The existing Decision.lean equivalence remains available at its original name.
 New modules: Four Three Cliques FourExamples Review4
 See project.json for the ordered source list, expected axiom reports and count of altered targets.
 Use python3 -u verify.py in a clean checkout after installing the specified toolchain.
+
+Strictness supplement based on f5c7e87e000cfc99524b47696b660060d33a0c69
+Extra modules: Universal NoBoolean LimitStrict FiniteStrict BudgetStrict ExplicitBasis FCGraph ReviewRanks
+Proposal: https://github.com/Javilop/formal-conjectures/blob/1ee2cce4629e2c6152d62e4788f38af396ea4539/FormalConjectures/ErdosProblems/338.lean
+Proposal file SHA-256: b8dddf45d2a7457299ed6e2282e93b6b2ba8c2d1dd22df6ad5518c5fedc939f4
+In that file take the bytes from the first def IsDistinctSum up to the blank line after the answer, without trailing newlines. Remove the two category test attribute lines, retaining their declarations. SHA-256 of this block: 27bd13af3171760cfb38ea75a8844aba8202077f0baebb4e332f496b8369ae8c
+The extended verifier adds comparisons for Four.eq_order and the graph proposal. Workflow, toolchain and remote dependency pins unchanged.

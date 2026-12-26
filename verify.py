@@ -112,7 +112,7 @@ def compact(text):
     return "".join(text.split())
 
 
-def compare(fc, defs, part1, main, decision):
+def compare(fc, defs, part1, main, decision, four, bridge):
     def definition(src, name):
         return compact(src.split("def " + name + " ", 1)[1].split("\n\n", 1)[0])
     for name in ("HasOrder", "HasRestrictedOrder", "basisOrder", "restrictedOrder"):
@@ -122,6 +122,27 @@ def compare(fc, defs, part1, main, decision):
                       (part1, "erdos_338.variants.same_order_after_finite_removal"),
                       (decision, "erdos_338.variants.eq_order")]:
         require(compact(signature(fc, name + " ")) == compact(signature(src, name + " ")), name)
+
+    # Compare Four.eq_order directly after changing only the single catalogue
+    # answer reference to the local answer. The Lean bridge below the source
+    # checks independently proves definitional equality of that answer.
+    slot = "erdos_338.variants.eq_order.answer"
+    eq = signature(fc, "erdos_338.variants.eq_order ")
+    require(eq.count(slot) == 1, "Ambiguous catalogue answer")
+    require(four.count("theorem eq_order :") == 1, "Ambiguous Four.eq_order")
+    require(compact(signature(four, "eq_order ")) == compact(eq.replace(slot, "answer")),
+            "Four.eq_order differs after the one permitted answer substitution")
+    require(compact(signature(bridge, "erdos_338.variants.eq_order ")) == compact(eq),
+            "FCGraph.eq_order differs")
+    for name in ("HasOrder", "HasRestrictedOrder", "basisOrder", "restrictedOrder"):
+        require(definition(fc, name) == definition(bridge, name), "Bridge definition " + name)
+    # Pin the local proposal as a proposal. It is not part of upstream FC.
+    start = bridge.find("def IsDistinctSum ")
+    stop = bridge.find("\n\ntheorem same_HasOrder", start)
+    require(0 < start < stop, "Missing bridge answer block")
+    require(digest(bridge[start:stop].encode()) ==
+            "27bd13af3171760cfb38ea75a8844aba8202077f0baebb4e332f496b8369ae8c",
+            "Changed graph proposal in FCGraph.lean")
 
 
 def prepare(repo):
@@ -166,6 +187,7 @@ def prepare(repo):
     fc = download(url + "FormalConjectures/ErdosProblems/338.lean", PROJECT["fc_digest"]).decode()
     data = [(repo / ("Erdos338/" + name + ".lean")).read_text() for name in ["Defs", "Part1", "Main"]]
     data.append((ROOT / "Decision.lean").read_text())
+    data.extend((ROOT / f).read_text() for f in ("Four.lean", "FCGraph.lean"))
     compare(fc, *data)
     checks = [(0,"S.card ≤ h","S.card < h"), (0,"S.card ≤ t","S.card = t"),
               (0,"⨅ (h : ℕ)", "⨆ (h : ℕ)"), (0,"⨅ (t : ℕ)", "⨆ (t : ℕ)"),
@@ -176,7 +198,17 @@ def prepare(repo):
               (1, "theorem erdos_338.variants.same_order_after_finite_removal :\n    ∀ A",
                "theorem erdos_338.variants.same_order_after_finite_removal :\n    ∃ A"),
               (3, "↔ erdos_338.variants.eq_order.answer", "→ erdos_338.variants.eq_order.answer")]
+    checks += [
+        (4, "↔ answer A", "→ answer A"),
+        (4, "restrictedOrder A = basisOrder A", "restrictedOrder A ≠ basisOrder A"),
+        (4, "∀ A : Set ℕ, (∃ h, HasOrder A h)", "∀ A : Set ℕ, (∀ h, HasOrder A h)"),
+        (5, "S.card ≤ h", "S.card < h"),
+        (5, "a ∈ A ∧ 0 < a", "a ∈ A ∧ 0 ≤ a"),
+        (5, "i < j ∧ j < m", "i ≤ j ∧ j < m"),
+        (5, "↔ erdos_338.variants.eq_order.answer", "→ erdos_338.variants.eq_order.answer"),
+    ]
     for index, first, second in checks:
+        require(first in data[index], "Missing text control " + first)
         changed = list(data)
         changed[index] = changed[index].replace(first, second)
         try:
@@ -184,7 +216,7 @@ def prepare(repo):
         except RuntimeError:
             continue
         raise RuntimeError("Missed altered relation or proposition " + first)
-    print("PASS 16 pinned files, 11 upstream modules, four shared definitions, five targets, nine text controls")
+    print("PASS 16 pinned files, 11 upstream modules, four shared definitions, five FC targets plus Four.eq_order and FCGraph, 16 text controls")
     return sorted(modules)
 
 
