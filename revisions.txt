@@ -1,0 +1,13 @@
+Graph supplement, 26 December 2026
+Basis project: https://github.com/Javilop/erdos-338-restricted-order/tree/d27dcf9d15f66d8999b68c7b0cc6495f2695cdaf
+Part (iii): https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean#L105-L118
+FC file SHA-256: 0ff1b15f146e4f8aaffba862f0b2b0e2c47d18596d0a41b362a5fab64e703729
+Definitions and upstream: https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512
+Lean 4.36.0: 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Unchanged verifier and workflow. The import graph still ends in Audit.
+Four.eq_order has the FC quantifiers for equality with Four.answer.
+The existing Decision.lean equivalence remains available at its original name.
+New modules: Four Three Cliques FourExamples Review4
+See project.json for the ordered source list, expected axiom reports and count of altered targets.
+Use python3 -u verify.py in a clean checkout after installing the specified toolchain.

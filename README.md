@@ -2,6 +2,20 @@
 
 [Main paper](paper.pdf) · [Lean statement](Decision.lean#L122-L131) · [Verification guide](CHECKING.md) · [Public runs](https://github.com/Javilop/erdos-338-restricted-order/actions/workflows/verify.yml) · [Bibliography and credit](#earlier-work-and-credit)
 
+## Four-vertex criterion (26 Dec 2026)
+
+[Four vertices detect equality](K4-NOTE.md) · [Proof and examples](FOUR.md) · [Lean criterion](Four.lean) · [Why three fail](Three.lean) · [Squares and triangular numbers](FourExamples.lean) · [Pins](revisions.txt)
+
+A second answer to part (iii), as a graph on pair sums. `Erdos338.Four.eq_order` ([Four.lean](Four.lean#L126-L136)) proves the Formal Conjectures statement [`erdos_338.variants.eq_order`](https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean#L105-L118) with only the answer slot filled, by `Four.answer`. [Review4.lean](Review4.lean) restates its full quantifiers. `Erdos338.Four.Sharp.sharp` ([Three.lean](Three.lean#L219-L222)) shows that triangles do not suffice: removing $(s,2s]$ for $s=8,64,512,\ldots$ from the positive integers gives a basis of order two whose orders differ, although any six inputs give a triangle. The [existing answer](Decision.lean#L122-L131) is unchanged.
+
+Limits:
+
+- [`halterKochPair`](TrianglePair.lean#L20-L25) is a hypothesis, not a proved lemma. `Four.triangles_84` and `Four.triangles_verdict` take it as an argument. It is an external consequence of Halter-Koch's three-square theorem.
+- The graph certificates do not replace the arithmetic of the examples. `Four.squares_fail` exhibits a list with no four-clique at order four for the positive squares. It relies on a 2-adic lemma at the totals $2\cdot 4^{2i}$.
+- No decision procedure for arbitrary infinite bases is asserted.
+
+The four-vertex criterion, its proofs and its Lean files were developed by Astra (OpenAI Codex).
+
 **Javi Lopez · 25 December 2026 · Research manuscripts for review**
 
 **Nickname: “Er Magnific”.** The name honours [Magnific](https://magnific.ai), which provided part of the extensive Claude and ChatGPT tokens used to develop this work.
@@ -66,6 +80,6 @@ bash checks/check.sh
 - [Shi-Qiang Chen, Quan-Hui Yang and Lilu Zhao](https://arxiv.org/abs/2611.33191v2) give the existence criterion. [Rahim Iqbal](https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512) gives formal proofs for the first two questions and finite-deletion variants, an order-two criterion and a topological obstruction. The verification script fetches his original files unchanged, including the four order definitions. His proof for the uniform bound is [registered at Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000018&version=1).
 - [Leo Gao and collaborators](https://github.com/Leo66Gao/solved-conjectures/tree/97eb6c82709c928553559851cf8a5d99a5afb332/erdos-338) gave an earlier Lean proof of the uniform bound in the second question and studied the order-two case, completions at one weight, and constructions with prescribed failures. See the [earlier submissions](https://erdosproblemaday.com/submission/npeqxy) and [completion-core review](https://erdosproblemaday.com/submission/u3e8a2). The manuscripts cite more specific contributions where used.
 - [Halter-Koch, Corollary 1(c) and footnote 2](https://matwbn.icm.edu.pl/ksiazki/aa/aa42/aa4212.pdf#page=2) supply the outside three-square result. The application allows one further unlocated exception. The original paper is authoritative for the hypotheses.
-- Javi Lopez coordinated this project. OpenAI Codex (GPT-6) developed proofs, drafted the manuscripts and wrote the Lean and computational checks. Claude contributed ideas, adversarial readings and independent tests. Further acknowledgment appears in the individual papers.
+- Javi Lopez coordinated this project. OpenAI Codex (GPT-6) developed proofs, drafted the manuscripts and wrote the Lean and computational checks. Claude contributed ideas, adversarial readings and independent tests. Astra (OpenAI Codex) developed the four-vertex criterion of 26 December, its sharpness example and the corresponding Lean files. Further acknowledgment appears in the individual papers.
 
 Original code is distributed under [Apache-2.0](LICENSE). Original papers, explanatory text and data are covered by [CC BY 4.0](LICENSE-DATA). Upstream sources retain their authorship and licenses. Please cite the version used and the applicable upstream results.

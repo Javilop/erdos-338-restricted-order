@@ -1,3 +1,4 @@
+import Review4
 import TopologyTest
 import Limits
 import FiniteTest
@@ -289,6 +290,30 @@ theorem audit_complete :
       (restrictedOrder A = basisOrder A ↔ erdos_338.variants.eq_order.answer A)) :=
   three_questions
 
+#print axioms Erdos338.Four.recover
+#print axioms Erdos338.Four.forward
+#print axioms Erdos338.Four.backward
+#print axioms Erdos338.Four.at_budget
+#print axioms Erdos338.Four.eq_order
+#print axioms Erdos338.Four.Sharp.good
+#print axioms Erdos338.Four.Sharp.bad
+#print axioms Erdos338.Four.Sharp.six
+#print axioms Erdos338.Four.Sharp.sharp
+#print axioms Erdos338.Clique.automatic_injection
+#print axioms Erdos338.Clique.equivalence
+#print axioms Erdos338.Clique.eq_order
+#print axioms audit_four_answer
+#print axioms audit_no_three
+#print axioms audit_clique_criterion
+#print axioms Erdos338.Four.tower_gap
+#print axioms Erdos338.Four.tower_repeated
+#print axioms Erdos338.Four.tower_missing
+#print axioms Erdos338.Four.no_four
+#print axioms Erdos338.Four.squares_fail
+#print axioms Erdos338.Four.triangles_84
+#print axioms Erdos338.Four.triangles_pass_test
+#print axioms Erdos338.Four.squares_verdict
+#print axioms Erdos338.Four.triangles_verdict
 #print axioms Erdos338.erdos_338
 #print axioms Erdos338.erdos_338.variants.bounded_by_order
 #print axioms Erdos338.erdos_338.variants.basis_after_finite_removal
@@ -2859,4 +2884,32 @@ example : True := by
   let _target : Prop := ∀ k : ℕ, 0 < k → ¬ fixedLaw {a : ℕ | ∃ n : ℕ, 0 < n ∧ a = n^2} 3 k
   fail_if_success
     have _changed : _target := audit_fixed_negative
+  trivial
+
+example : True := by
+  let _target : Prop := ∀ A : Set ℕ, (∃ h, HasOrder A h) →
+    (restrictedOrder A = basisOrder A ↔
+      ∃ h, HasOrder A h ∧ (∀ t, HasOrder A t → h ≤ t) ∧
+        ∃ m : ℕ, ∀ x : ℕ → ℕ, StrictMono x →
+          (∀ i < m, Four.collision A h (x i)) → Four.triangle A h x m)
+  fail_if_success
+    have _changed : _target := audit_four_answer
+  let _target : Prop := ∃ B : Set ℕ, HasOrder B 2 ∧ (∀ t, HasOrder B t → 2 ≤ t) ∧
+    Four.threeTest B 2 ∧ ¬ Four.test B 2 ∧ restrictedOrder B = basisOrder B
+  fail_if_success
+    have _changed : _target := audit_no_three
+  let _target : Prop := ∀ (A : Set ℕ) (h k : ℕ), HasOrder A h → 1 ≤ k →
+    (HasRestrictedOrder A h ↔ Clique.criterion A h k)
+  fail_if_success
+    have _changed : _target := audit_clique_criterion
+  trivial
+
+example : True := by
+  let _target : Prop := ∀ m : ℕ, Four.tetrahedron Shadow.squares 4 Four.tower m
+  fail_if_success
+    have _changed : _target := Four.no_four
+  let _target : Prop := ∀ A : Set ℕ, positiveTriangles ⊆ A →
+    ∀ x : ℕ → ℕ, StrictMono x → Four.tetrahedron A 3 x 84
+  fail_if_success
+    have _changed : _target := Four.triangles_84
   trivial
