@@ -1,3 +1,4 @@
+import BinaryComplete
 import BinaryFour
 import BinaryProbes
 import BinaryDepth
@@ -3158,4 +3159,289 @@ example : True := by
       (basisOrder V ≠ restrictedOrder V ↔ Binary.initial V 11 ∈ Binary.rows)
   fail_if_success
     have _changed : _target := @Erdos338.Binary.prefix_remaining
+  trivial
+
+#print axioms ThreeSquares.sum_three_sq_of_not
+#print axioms Erdos338.Binary.universal101
+#print axioms Erdos338.Binary.universal102
+#print axioms Erdos338.Binary.orders101
+#print axioms Erdos338.Binary.orders102
+#print axioms Erdos338.Binary.Seven.universal
+#print axioms Erdos338.Binary.Seven.orders112
+#print axioms Erdos338.Binary.orders_two
+#print axioms Erdos338.Binary.classification_two
+#print axioms Erdos338.Binary.recognize_two
+#print axioms Erdos338.Binary.testTwo_orders
+#print axioms Erdos338.Binary.testFour_iff_disc
+#print axioms Erdos338.Binary.testFour_iff_cutoff
+#print axioms Erdos338.Binary.testFour_orders
+#print axioms Erdos338.Binary.classification_iff_rowsWithThree
+#print axioms Erdos338.Binary.odd_descent
+#print axioms Erdos338.Binary.even_descent
+#print axioms Erdos338.Binary.ten_candidates
+#print axioms Erdos338.Binary.lower_three
+#print axioms Erdos338.Binary.three_chart
+#print axioms Erdos338.Binary.three_select_short
+#print axioms Erdos338.Binary.three_odd
+#print axioms Erdos338.Binary.Sphere.integral_spin
+#print axioms Erdos338.Binary.Sphere.plane_lift
+#print axioms Erdos338.Binary.exact_three
+#print axioms Erdos338.Binary.upper_three
+#print axioms Erdos338.Binary.classification_three
+#print axioms Erdos338.Binary.classification_outside_seven
+#print axioms Erdos338.Binary.classification_iff_seven
+#print axioms Erdos338.Binary.lower_seven
+#print axioms Erdos338.Binary.Eisen.round_small3
+#print axioms Erdos338.Binary.Eisen.prime_rep
+#print axioms Erdos338.Binary.Eisen.universal
+#print axioms Erdos338.Binary.Eisen.universal103
+#print axioms Erdos338.Binary.five_f_except
+#print axioms Erdos338.Binary.five_g_except
+#print axioms Erdos338.Binary.five_pair
+#print axioms Erdos338.Binary.two_pair
+#print axioms Erdos338.Binary.ten_pair
+#print axioms Erdos338.Binary.seven_of_cover
+#print axioms Erdos338.Binary.classification_outside_two
+#print axioms Erdos338.Binary.even_ten
+#print axioms Erdos338.Binary.classification_iff_odd
+#print axioms Erdos338.Binary.Sphere.odd_primitive_four
+#print axioms Erdos338.Binary.ten_A
+#print axioms Erdos338.Binary.ten_B19
+#print axioms Erdos338.Binary.ten_B
+#print axioms Erdos338.Binary.odd_ten
+#print axioms Erdos338.Binary.odd_covers
+#print axioms Erdos338.Binary.classification
+#print axioms Erdos338.Binary.orders_from_set
+#print axioms Erdos338.Binary.prefix_unconditional
+#print axioms Erdos338.Binary.equality_unconditional
+#print axioms Erdos338.Binary.exceptional_unconditional
+#print axioms Erdos338.Binary.sharp_orders
+#print axioms Erdos338.Binary.sharp_prefix
+#print axioms Erdos338.Binary.smaller_unconditional
+#print axioms Erdos338.Binary.sharp_fixed
+#print axioms Erdos338.Binary.sharp_adaptive
+
+/- The theorem now proves the four rows. Check both the full table and its uses. -/
+example : True := by
+  let _target : Prop :=
+    ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        if (a,b,c) ∈ Binary.seven then (3,3) else
+        if (a,b,c) ∈ Binary.three then (2,2) else
+        if 32 ∣ 4*a*c-b^2 then (4,4) else (3,3)
+  have _positive : ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        if (a,b,c) ∈ Binary.seven then (2,3) else
+        if (a,b,c) ∈ Binary.three then (2,2) else
+        if 32 ∣ 4*a*c-b^2 then (4,4) else (3,3) :=
+    @Erdos338.Binary.classification
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.classification
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        if (a,b,c) ∈ Binary.seven then (2,3) else
+        if (a,b,c) ∈ Binary.three then (2,3) else
+        if 32 ∣ 4*a*c-b^2 then (4,4) else (3,3)
+  have _positive : ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        if (a,b,c) ∈ Binary.seven then (2,3) else
+        if (a,b,c) ∈ Binary.three then (2,2) else
+        if 32 ∣ 4*a*c-b^2 then (4,4) else (3,3) :=
+    @Erdos338.Binary.classification
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.classification
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        if (a,b,c) ∈ Binary.seven then (2,3) else
+        if (a,b,c) ∈ Binary.three then (2,2) else
+        if 16 ∣ 4*a*c-b^2 then (4,4) else (3,3)
+  have _positive : ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        if (a,b,c) ∈ Binary.seven then (2,3) else
+        if (a,b,c) ∈ Binary.three then (2,2) else
+        if 32 ∣ 4*a*c-b^2 then (4,4) else (3,3) :=
+    @Erdos338.Binary.classification
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.classification
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        if (a,b,c) ∈ Binary.seven then (2,3) else
+        if (a,b,c) ∈ Binary.three then (2,2) else
+        if 32 ∣ 4*a*c-b^2 then (4,4) else (4,4)
+  have _positive : ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        if (a,b,c) ∈ Binary.seven then (2,3) else
+        if (a,b,c) ∈ Binary.three then (2,2) else
+        if 32 ∣ 4*a*c-b^2 then (4,4) else (3,3) :=
+    @Erdos338.Binary.classification
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.classification
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ a b c : ℤ, Binary.Reduced a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        Binary.table a b c
+  have _positive : ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        Binary.table a b c :=
+    @Erdos338.Binary.classification
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.classification
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ {a b c : ℤ}, Binary.Positive a b c → Binary.Primitive a b c →
+      ¬32 ∣ 4*a*c-b^2 → ∀ᶠ n : ℕ in atTop, ∃ F : Finset ℕ,
+      (∀ z ∈ F, z ∈ Binary.values a b c) ∧ F.card = 2 ∧ ∑ z ∈ F, z = n
+  have _positive : ∀ {a b c : ℤ}, Binary.Positive a b c → Binary.Primitive a b c →
+      ¬32 ∣ 4*a*c-b^2 → ∀ᶠ n : ℕ in atTop, ∃ F : Finset ℕ,
+      (∀ z ∈ F, z ∈ Binary.values a b c) ∧ F.card = 3 ∧ ∑ z ∈ F, z = n :=
+    @Erdos338.Binary.exact_three
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.exact_three
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ {a b c : ℤ}, (a,b,c) ∈ Binary.seven → 3 ≤ basisOrder (Binary.values a b c)
+  have _positive : ∀ {a b c : ℤ}, (a,b,c) ∈ Binary.seven → 3 ≤ restrictedOrder (Binary.values a b c) :=
+    @Erdos338.Binary.lower_seven
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.lower_seven
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ {V : Set ℕ}, Binary.Family V →
+      1 ∈ V → 3 ∈ V → (basisOrder V, restrictedOrder V) = (2,2)
+  have _positive : ∀ {V : Set ℕ}, Binary.Family V →
+      1 ∈ V → 2 ∈ V → (basisOrder V, restrictedOrder V) = (2,2) :=
+    @Erdos338.Binary.testTwo_orders
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.testTwo_orders
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ {V : Set ℕ}, Binary.Family V →
+      Binary.TestFour V → (basisOrder V, restrictedOrder V) = (3,4)
+  have _positive : ∀ {V : Set ℕ}, Binary.Family V →
+      Binary.TestFour V → (basisOrder V, restrictedOrder V) = (4,4) :=
+    @Erdos338.Binary.testFour_orders
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.testFour_orders
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ n : ℕ, 42 < n → Odd n → Binary.RepresentsTwo 1 0 10 n ∧ Binary.RepresentsTwo 2 0 5 n
+  have _positive : ∀ n : ℕ, 43 < n → Odd n → Binary.RepresentsTwo 1 0 10 n ∧ Binary.RepresentsTwo 2 0 5 n :=
+    @Erdos338.Binary.odd_ten
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.odd_ten
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ n : ℕ, 43 < n → Odd n → Binary.RepresentsTwo 1 0 10 n ∧ Binary.RepresentsTwo 2 0 7 n
+  have _positive : ∀ n : ℕ, 43 < n → Odd n → Binary.RepresentsTwo 1 0 10 n ∧ Binary.RepresentsTwo 2 0 5 n :=
+    @Erdos338.Binary.odd_ten
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.odd_ten
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ {V : Set ℕ}, Binary.Family V →
+      (basisOrder V ≠ restrictedOrder V ↔ Binary.initial V 10 ∈ Binary.rows)
+  have _positive : ∀ {V : Set ℕ}, Binary.Family V →
+      (basisOrder V ≠ restrictedOrder V ↔ Binary.initial V 11 ∈ Binary.rows) :=
+    @Erdos338.Binary.prefix_unconditional
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.prefix_unconditional
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ {V : Set ℕ}, Binary.Family V →
+      (basisOrder V = restrictedOrder V ↔ Binary.initial V 11 ∈ Binary.rows)
+  have _positive : ∀ {V : Set ℕ}, Binary.Family V →
+      (basisOrder V = restrictedOrder V ↔ Binary.initial V 11 ∉ Binary.rows) :=
+    @Erdos338.Binary.equality_unconditional
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.equality_unconditional
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ {V : Set ℕ},
+      (basisOrder V ≠ restrictedOrder V ↔ Binary.initial V 11 ∈ Binary.rows)
+  have _positive : ∀ {V : Set ℕ}, Binary.Family V →
+      (basisOrder V ≠ restrictedOrder V ↔ Binary.initial V 11 ∈ Binary.rows) :=
+    @Erdos338.Binary.prefix_unconditional
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.prefix_unconditional
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ {V : Set ℕ}, Binary.Family V →
+      Binary.initial V 11 ∈ Binary.rows → basisOrder V = 2 ∧ restrictedOrder V = 2
+  have _positive : ∀ {V : Set ℕ}, Binary.Family V →
+      Binary.initial V 11 ∈ Binary.rows → basisOrder V = 2 ∧ restrictedOrder V = 3 :=
+    @Erdos338.Binary.exceptional_unconditional
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.exceptional_unconditional
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ m : ℕ, m < 12 → ¬ ∃ P : List ℕ → Prop, ∀ V : Set ℕ, Binary.Family V →
+      (basisOrder V ≠ restrictedOrder V ↔ P (Binary.initial V m))
+  have _positive : ∀ m : ℕ, m < 11 → ¬ ∃ P : List ℕ → Prop, ∀ V : Set ℕ, Binary.Family V →
+      (basisOrder V ≠ restrictedOrder V ↔ P (Binary.initial V m)) :=
+    @Erdos338.Binary.sharp_prefix
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.sharp_prefix
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ {V : Set ℕ}, Binary.Family V →
+      (basisOrder V ≠ restrictedOrder V ↔ Binary.Eight V) ∧
+      (basisOrder V ≠ restrictedOrder V ↔ ¬Binary.Five V)
+  have _positive : ∀ {V : Set ℕ}, Binary.Family V →
+      (basisOrder V ≠ restrictedOrder V ↔ Binary.Eight V) ∧
+      (basisOrder V ≠ restrictedOrder V ↔ Binary.Five V) :=
+    @Erdos338.Binary.smaller_unconditional
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.smaller_unconditional
+  trivial
+
+example : True := by
+  let _target : Prop :=
+    ∀ k : ℕ, (∃ q : List ℕ, q.length ≤ k ∧ (∀ i ∈ q, 1 ≤ i ∧ i ≤ 11) ∧
+      ∃ P : List Bool → Prop, ∀ V : Set ℕ, Binary.Family V →
+        (basisOrder V ≠ restrictedOrder V ↔ P (Binary.replies q V))) ↔ 7 ≤ k
+  have _positive : ∀ k : ℕ, (∃ q : List ℕ, q.length ≤ k ∧ (∀ i ∈ q, 1 ≤ i ∧ i ≤ 11) ∧
+      ∃ P : List Bool → Prop, ∀ V : Set ℕ, Binary.Family V →
+        (basisOrder V ≠ restrictedOrder V ↔ P (Binary.replies q V))) ↔ 8 ≤ k :=
+    @Erdos338.Binary.sharp_fixed
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.sharp_fixed
   trivial
