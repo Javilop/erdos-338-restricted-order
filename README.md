@@ -4,7 +4,9 @@
 
 [Binary quadratic forms](papers/binary.pdf) · [TeX](papers/binary.tex) · [Reproduce the finite checks](papers/binary-checks/README.md) — For primitive positive definite integral binary value sets, membership through 11 decides equality, with sharp endpoint. The paper also computes both orders and a sufficient four-vertex bound on equality. This classification is specific to the stated family.
 
-[Lean proof of the sharp prefix theorem](BinaryPrefix.lean) · [Classification assumed](BinaryPrefix.lean#L19-L28) · [Verification guide](CHECKING.md#binary-prefix-theorem) — Assuming the arithmetic order table for reduced forms, Lean proves the test on the set alone, the sharp endpoint 11, and the optimal costs of eight fixed or five adaptive questions within that interval. Reduction, finite recognition and the 148-prefix enumeration use no order table.
+[Unconditional Lean proof of the (4,4) row](BinaryFour.lean) · [Proof guide](CHECKING.md#the-unconditional-44-branch) — For every primitive positive definite integral binary form with 32 dividing 4ac − b², both orders are four. The proof gives exactly four distinct positive values for every sufficiently large integer.
+
+[Lean proof of the sharp prefix theorem](BinaryPrefix.lean) · [Original table hypothesis](BinaryPrefix.lean#L19-L28) · [Verification guide](CHECKING.md#binary-prefix-theorem) — Assuming the remaining rows of the arithmetic order table for reduced forms, Lean proves the test on the set alone, the sharp endpoint 11, and the optimal costs of eight fixed or five adaptive questions within that interval. Reduction, finite recognition and the 148-prefix enumeration use no order table.
 
 [Quadratic forms of every rank](papers/all-ranks.pdf) · [TeX](papers/all-ranks.tex) · [Finite checks](papers/all-ranks-checks/README.md) — In rank at least three, positive definite integral quadratic value sets of content one have equal orders. Together with the binary paper and the classical case of squares, this gives exactly seven exceptional sets across all ranks on the full integer lattice.
 

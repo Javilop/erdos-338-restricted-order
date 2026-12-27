@@ -152,6 +152,10 @@
     "BinaryQueriesCount",
     "BinaryDepth",
     "BinaryProbes",
+    "BinaryChart",
+    "BinarySphere",
+    "BinarySeparate",
+    "BinaryFour",
     "Audit"
   ],
   "reports": [
@@ -870,9 +874,22 @@
     "Erdos338.Binary.no_four",
     "Erdos338.Binary.fixed_rows_lower",
     "Erdos338.Binary.fixed_lower",
-    "Erdos338.Binary.fixed_minimum"
+    "Erdos338.Binary.fixed_minimum",
+    "Erdos338.Binary.chart_four",
+    "Erdos338.Binary.lower_four",
+    "Erdos338.Binary.Sphere.power_idem",
+    "Erdos338.Binary.Sphere.sign",
+    "Erdos338.Binary.Sphere.common_radius",
+    "Erdos338.Binary.Sphere.prepare",
+    "Erdos338.Binary.Sphere.separate",
+    "Erdos338.Binary.chart_exact_four",
+    "Erdos338.Binary.exact_four",
+    "Erdos338.Binary.orders_four",
+    "Erdos338.Binary.classification_four",
+    "Erdos338.Binary.classification_iff_remaining",
+    "Erdos338.Binary.prefix_remaining"
   ],
-  "controls": 322,
+  "controls": 328,
   "number": 338,
   "repo": "abdulrahimiqbal/erdos338-complete",
   "commit": "07b506a8eb99095f154b56002b11b180aa406512",
@@ -880,5 +897,5 @@
   "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
   "fc_commit": "1076d77b36b87e3b467fa87052a97951773191e9",
   "fc_digest": "0ff1b15f146e4f8aaffba862f0b2b0e2c47d18596d0a41b362a5fab64e703729",
-  "modules": 76
+  "modules": 85
 }

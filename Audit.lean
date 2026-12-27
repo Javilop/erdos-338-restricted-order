@@ -1,3 +1,4 @@
+import BinaryFour
 import BinaryProbes
 import BinaryDepth
 import BinaryQueriesCount
@@ -3094,4 +3095,67 @@ example : True := by
       (Binary.allPrefixes.filter Binary.rows.contains).length = 6
   fail_if_success
     have _changed : _target := @Erdos338.Binary.prefix_count
+  trivial
+
+#print axioms Erdos338.Binary.chart_four
+#print axioms Erdos338.Binary.lower_four
+#print axioms Erdos338.Binary.Sphere.power_idem
+#print axioms Erdos338.Binary.Sphere.sign
+#print axioms Erdos338.Binary.Sphere.common_radius
+#print axioms Erdos338.Binary.Sphere.prepare
+#print axioms Erdos338.Binary.Sphere.separate
+#print axioms Erdos338.Binary.chart_exact_four
+#print axioms Erdos338.Binary.exact_four
+#print axioms Erdos338.Binary.orders_four
+#print axioms Erdos338.Binary.classification_four
+#print axioms Erdos338.Binary.classification_iff_remaining
+#print axioms Erdos338.Binary.prefix_remaining
+
+/- Check the exact shape of the new statements, including the absence of a classification argument, alongside nearby changes. -/
+example : True := by
+  let _target : Prop :=
+    ∀ {a b c : ℤ}, Binary.Positive a b c → Binary.Primitive a b c →
+      16 ∣ 4*a*c-b^2 →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) = (4,4)
+  have _positive₁ : ∀ {a b c : ℤ}, Binary.Positive a b c → Binary.Primitive a b c →
+      32 ∣ 4*a*c-b^2 →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) = (4,4) :=
+    @Erdos338.Binary.orders_four
+  have _positive₂ : ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      32 ∣ 4*a*c-b^2 →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) =
+        Binary.table a b c := @Erdos338.Binary.classification_four
+  have _positive₃ : ∀ {a b c : ℤ}, Binary.Positive a b c → Binary.Primitive a b c →
+      32 ∣ 4*a*c-b^2 → ∀ᶠ n : ℕ in atTop, ∃ B : Finset ℕ,
+      (∀ z ∈ B, z ∈ Binary.values a b c) ∧ B.card = 4 ∧ ∑ z ∈ B, z = n :=
+    @Erdos338.Binary.exact_four
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.orders_four
+  let _target : Prop :=
+    ∀ {a b c : ℤ}, Binary.Positive a b c → 32 ∣ 4*a*c-b^2 →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) = (4,4)
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.orders_four
+  let _target : Prop :=
+    ∀ {a b c : ℤ}, Binary.Positive a b c → Binary.Primitive a b c →
+      32 ∣ 4*a*c-b^2 →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) = (4,5)
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.orders_four
+  let _target : Prop :=
+    ∀ a b c : ℤ, Binary.Reduced a b c → Binary.Primitive a b c →
+      (basisOrder (Binary.values a b c), restrictedOrder (Binary.values a b c)) = Binary.table a b c
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.classification_four
+  let _target : Prop :=
+    ∀ {a b c : ℤ}, Binary.Positive a b c → Binary.Primitive a b c →
+      32 ∣ 4*a*c-b^2 → ∀ᶠ n : ℕ in atTop, ∃ B : Finset ℕ,
+      (∀ z ∈ B, z ∈ Binary.values a b c) ∧ B.card = 3 ∧ ∑ z ∈ B, z = n
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.exact_four
+  let _target : Prop :=
+    ∀ {V : Set ℕ}, Binary.Family V →
+      (basisOrder V ≠ restrictedOrder V ↔ Binary.initial V 11 ∈ Binary.rows)
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.prefix_remaining
   trivial
