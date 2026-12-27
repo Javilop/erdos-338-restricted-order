@@ -1,3 +1,6 @@
+import BinaryProbes
+import BinaryDepth
+import BinaryQueriesCount
 import ReviewRanks
 import Review4
 import TopologyTest
@@ -3006,4 +3009,89 @@ example : True := by
       CrossRead338.erdos_338.variants.eq_order.answer A)
   fail_if_success
     have _changed : _target := audit_fc_graph
+  trivial
+
+#print axioms Erdos338.Binary.reduction
+#print axioms Erdos338.Binary.finite_test
+#print axioms Erdos338.Binary.finite_sharp
+#print axioms Erdos338.Binary.box_bound
+#print axioms Erdos338.Binary.square_one
+#print axioms Erdos338.Binary.height
+#print axioms Erdos338.Binary.coord
+#print axioms Erdos338.Binary.samples_iff
+#print axioms Erdos338.Binary.mem_initial
+#print axioms Erdos338.Binary.read_box
+#print axioms Erdos338.Binary.first_bound
+#print axioms Erdos338.Binary.second_bound
+#print axioms Erdos338.Binary.small_tests
+#print axioms Erdos338.Binary.necessary
+#print axioms Erdos338.Binary.recognize
+#print axioms Erdos338.Binary.query_card
+#print axioms Erdos338.Binary.prefix_representative
+#print axioms Erdos338.Binary.queries
+#print axioms Erdos338.Binary.eight_correct
+#print axioms Erdos338.Binary.five_correct
+#print axioms Erdos338.Binary.reduced_rep
+#print axioms Erdos338.Binary.two_ne_three
+#print axioms Erdos338.Binary.prefix_iff
+#print axioms Erdos338.Binary.exceptional_orders
+#print axioms Erdos338.Binary.primitive_one
+#print axioms Erdos338.Binary.sharp_witnesses
+#print axioms Erdos338.Binary.witness_orders
+#print axioms Erdos338.Binary.shorter_agree
+#print axioms Erdos338.Binary.smaller_tests
+#print axioms Erdos338.Binary.no_shorter
+#print axioms Erdos338.Binary.prefix_count
+#print axioms Erdos338.Binary.prefix_universe
+#print axioms Erdos338.Binary.no_four_rows
+#print axioms Erdos338.Binary.no_four
+#print axioms Erdos338.Binary.fixed_rows_lower
+#print axioms Erdos338.Binary.fixed_lower
+#print axioms Erdos338.Binary.fixed_minimum
+
+example : True := by
+  let _target : Prop :=
+    Binary.Classification → ∀ {A : Set ℕ}, Binary.Family A →
+      (basisOrder A ≠ restrictedOrder A ↔ Binary.initial A 10 ∈ Binary.rows)
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.prefix_iff
+  let _target : Prop :=
+    Binary.Classification → ∀ m : ℕ, m ≤ 11 →
+      ¬ ∃ P : List ℕ → Prop, ∀ A : Set ℕ, Binary.Family A →
+        (basisOrder A ≠ restrictedOrder A ↔ P (Binary.initial A m))
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.no_shorter
+  let _target : Prop :=
+    ∀ {a b c : ℤ}, Binary.Reduced a b c →
+      (Binary.initial (Binary.values a b c) 11 ∈ Binary.rows ↔ (a,b,c) ∈ Binary.three)
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.recognize
+  let _target : Prop :=
+    Binary.Classification → ∀ {A : Set ℕ}, Binary.Family A →
+      Binary.initial A 11 ∈ Binary.rows → basisOrder A = 2 ∧ restrictedOrder A = 2
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.exceptional_orders
+  let _target : Prop :=
+    Binary.Classification → ∀ {A : Set ℕ}, Binary.Family A →
+      (basisOrder A ≠ restrictedOrder A ↔ Binary.Eight A) ∧
+      (basisOrder A = restrictedOrder A ↔ Binary.Five A)
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.smaller_tests
+  let _target : Prop :=
+    ∀ {A : Set ℕ}, Binary.Family A →
+      (basisOrder A ≠ restrictedOrder A ↔ Binary.initial A 11 ∈ Binary.rows)
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.prefix_iff
+  let _target : Prop :=
+    Binary.Classification → ∀ k : ℕ,
+      (∃ q : List ℕ, q.length ≤ k ∧ (∀ i ∈ q, 1 ≤ i ∧ i ≤ 11) ∧
+        ∃ P : List Bool → Prop, ∀ A : Set ℕ, Binary.Family A →
+          (basisOrder A ≠ restrictedOrder A ↔ P (Binary.replies q A))) ↔ 7 ≤ k
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.fixed_minimum
+  let _target : Prop :=
+    Binary.allPrefixes.length = 147 ∧ Binary.allPrefixes.Nodup ∧
+      (Binary.allPrefixes.filter Binary.rows.contains).length = 6
+  fail_if_success
+    have _changed : _target := @Erdos338.Binary.prefix_count
   trivial
