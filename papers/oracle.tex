@@ -1,0 +1,695 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs,array}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Computing the four-vertex threshold from membership},
+  pdfauthor={Javi Lopez},pdfsubject={Erdos and Graham, Remark 3(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}An unknown quadratic form}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 26 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rh}{\widehat h}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\medskip}
+\linespread{1.045}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\V}{\mathcal V}
+\newcommand{\Q}{\mathbb Q}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Computing the four-vertex threshold\\[3pt]
+from membership in a quadratic value set\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 26 December 2026}
+\end{center}
+\begin{abstract}
+Suppose a set consists of the positive values of an unknown
+primitive positive definite integral quadratic form. Even its
+rank is hidden. At a supplied ordinary order, a procedure reading
+membership bits stops exactly in the cases of equality with the
+restricted order. A successful prefix gives a polynomial upper
+bound for the four-vertex threshold. A separate transport argument
+recovers its least value. Without the ordinary order, even a
+sufficient bound cannot always be returned, already in ranks
+two and three and even under the promise of equality.
+\end{abstract}
+
+\section{What can be read from the set}
+
+Let $A$ be the positive values of a primitive positive definite integral quadratic form
+$F$ of arbitrary positive rank on the full integer lattice. Mixed coefficients may be odd.
+Primitivity means that the coefficients have greatest common divisor one.
+Write $h$ for the least number of positive terms sufficient to express every
+large enough integer, allowing repetitions. Write $\widehat h$ for the analogous
+order when terms must be distinct. In both cases fewer terms are allowed.
+These orders occur in the question of Erd\H{o}s and Graham~\cite[Remark~3(iii)]{EG}. At
+order $h$, let $V$ be the totals of distinct values, including the empty total, and $C$
+the totals with a repetition. A finite selection $X\subset C$ defines a graph on $V$ by
+joining different vertices whose sum is a sum of two different elements of $X$. Write
+$\mu$ for the least positive size forcing a four-clique for every selection of that size,
+with value infinity when there is no such size.
+
+\begin{theorem}\label{main}
+Given the ordinary order $h$ and membership queries to $A$, without knowing $F$ or its
+rank, there is a uniform algorithm with the following guarantees.
+
+\begin{enumerate}
+\item It halts precisely when $\widehat h=h$. In each such case it returns a sufficient
+four-vertex size. At $h\ge2$ there is an explicit stopping test on the first $T$ bits. If
+the test succeeds then every integer at least $L=(16T)^{80}$ belongs to $V$, so $m=L+3$
+works. Testing a specified prefix and computing this sufficient size takes polynomial time
+in $T$.
+\item On the same domain the \emph{least} size $\mu$ is computable as well, by reading at
+most $64L$ membership bits. This further assertion is about computability. No polynomial
+running time for the minimum is asserted.
+\item Every finite membership transcript on any of the seven exceptional sets
+is also realized by an equality instance with the same ordinary order $h$.
+Without $h$, no procedure reading finitely many bits can
+return even a sufficient size on \emph{every positive instance}, even with the promise of
+equality and rank at most three.
+\end{enumerate}
+
+\end{theorem}
+The hypotheses about information are important. Finiteness of $\mu$ alone is always
+recognizable on positive instances of this family from one differing bit against each of
+the seven exceptional sets in the classification~\cite[Theorem~1]{All}, without knowing
+$h$. Producing a numerical bound is strictly more demanding. On the other hand, with $h$
+supplied, even the exact minimum can be recovered.
+
+The distinction between counting and the graph is useful here.
+The cutoff alone supplies a sufficient size. To compute the
+\emph{minimum} one must also account for collision labels that
+are themselves vertices and may lie arbitrarily far beyond the cutoff.
+Section~\ref{transport} shows why a finite search still suffices.
+
+\section{A stopping test on the values alone}
+
+If $h=1$, $C$ is empty and $\mu=1$ by vacuity. Otherwise $h\in\{2,3,4\}$.
+In rank one this follows from the four-square theorem. In higher
+rank the two values $a,b$ found below give a primitive binary
+subform, and the four-value bound of Section~3 applies. For $T\ge2$ inspect
+$E=A\cap[1,T]$. Write $S_q$ for the set of squares modulo $q$, including zero. All
+conditions below use only $E$ and $h$.
+
+\begin{itemize}
+\item Require $a=\min E$ and the least $b\in E$ coprime to $a$ outside $\{at^2:t\in\mathbb
+Z\}$. For $a>1$ the coprimality condition alone puts $b$ outside that set. At each prime
+$p$, choose $u_p$ to be $a$ if $p\nmid a$, otherwise $b$.
+\item If $h=2$ and $\{1,2\}\not\subseteq E$, require some $s\in E$ outside the union of
+the positive value sets of the binary forms $[a,l,c]=ax^2+lxy+cy^2$ with $0\le l\le a\le
+c\le b$. Include forms of any content.
+\item For $h=2$, require a member of $E$ outside $u_2 S_4$ modulo 4. For every odd
+$p\equiv3\bmod4$ with $p^2\le4ab$, require a member outside $u_p S_{p^2}$ modulo $p^2$.
+\item For $h=3$, require a member outside $u_2S_8$ modulo 8. For $h=4$ no further test is required.
+\end{itemize}
+
+All loops are polynomial in $T$. To enumerate one binary value set through $T$, use
+$ax^2+cy^2\le 2T$ by reduction. The algorithm tries increasing $T$. At $h=2$ an input
+containing 1 and 2 can use the shortcut in Section~3.
+
+\hd{Why these data become available.}
+In every rank at least two the minimum is attained by a primitive vector $v$. If $a>1$,
+primitivity of the form gives a unit value at each prime dividing $a$. Combining the
+vectors by CRT gives a value coprime to $a$. If $a=1$, a nonsquare is represented. Indeed
+restrict to a binary lattice containing $v$, complete to a basis and write the values at
+$(x,1)$ as $x^2+l x+c$. Since $4c-l^2>0$, for all large $x$ the integer
+$(2x+l)^2+(4c-l^2)$ lies strictly between consecutive squares. Thus $b$ exists.
+
+If $h=2$ and equality holds while 1 or 2 is absent, the rank must be at least three, by
+the binary classification. Then $A$ has positive density and each of the finitely many
+binary sets has density zero by Clark, Pollack, Rouse and Thompson~\cite[Theorems~1.6(a)
+and 1.7]{CPRT}, with a harmless rescaling by content. This supplies $s$.
+
+Ordinary coverage forces all the required non-square residues. Modulo 4 the sum of two
+squares misses 3. Modulo 8 the sum of three misses 7. Modulo $p^2$ for $p\equiv3\bmod4$,
+the sum of two squares cannot have valuation one. Multiplication by a unit just permutes
+the missing classes, and zero can always be used for padding. These are finitely many
+tests once $a,b$ are known.
+
+\section{Compression to at most three vectors}
+
+Choose vectors $v,w$ of values $a,b$ in the unknown lattice. This is for the proof only.
+The algorithm never needs the vectors. They are linearly independent since $v$ is
+primitive and $b$ is not $a$ times a square. Let $d$ be the determinant of their binary
+Hessian. Thus $1\le d=4ab-\langle v,w\rangle^2\le 4ab$, with pairing from the Hessian. The
+binary subform is primitive since $(a,b)=1$.
+
+When $h=4$ this subform alone suffices. By~\cite[Appendix~B]{Binary}, every
+$n\ge10^{11}d^3(1+\lceil\log_2 d\rceil)^2$ is a sum of three or four different positive
+values of this subform. This onset is below $L$, since $1+\lceil\log_2 d\rceil\le d$ for
+positive integers $d$. For $h=2$ with 1 and 2 present, $a=1,b=2$ and the binary subform
+represents both. Every positive integer is then a sum of at most two different values by
+\cite[Theorem~2]{Binary}. Here $V=\mathbb N_0$ and $\mu=4$.
+Indeed $C$ is infinite. At most three input labels give at most three pair sums,
+whereas four different vertex values give at least five different pair sums.
+
+Suppose $h=3$. Take a vector $z$ giving the required dyadic witness. If $v,w,z$ span a
+rational plane, take the lattice they generate in it. The determinant of its binary
+Hessian divides $d$ by the index formula. It is primitive and the dyadic witness excludes
+the order-four obstruction in the binary paper, so the same bound
+in~\cite[Appendix~B]{Binary} gives a distinct three-value representation above the same
+bound. Otherwise use the ternary lattice generated by $v,w,z$. Its residues modulo eight
+include a unit $u_2$ and an element outside $u_2S_8$. Thus it is contained in no unit
+multiple of $S_8$, since any two such multiples sharing a unit are equal.
+By~\cite[Theorems~3 and 7]{All} it has ordinary order at most three, and three copies are
+locally universal.
+
+It remains to consider $h=2$ without both 1 and 2. Let $z_s$ represent the witness $s$. It
+lies outside the rational span of $v,w$. Otherwise the intersection of that plane with the
+original lattice has a reduced form $[a,l,c]$ with $c\le b$. Its minimum is $a$, and in
+reduced coordinates a vector giving $b$ has nonzero second coordinate, so its value is at
+least $c$. This contradicts the choice of $s$.
+
+Use the modulus
+\[
+ Q=4\prod_{\substack{p\equiv3\bmod4\\p^2\mid d}}p^2\le4d\le16T^2 .
+\]
+For each prime power here (including 4), choose a witnessing vector of the corresponding
+value in $E$. Use the CRT idempotents between 0 and $Q-1$ as coefficients and sum these
+vectors. Call the result $z_0$. At least one of $z_0,z_0+Qz_s$ is independent of $v,w$.
+Use it as $z$. The value of $z$ retains each selected congruence. The new ternary lattice
+generated by $v,w,z$ is primitive and locally universal in two copies. Indeed the only
+possible odd obstructions in~\cite[Theorem~7]{All} must have $p^2$ dividing every two-row,
+two-column minor, in particular $d$. Each such obstruction is excluded by a unit and a
+witness outside its dilated squares. The same applies to the dyadic test modulo four.
+
+In both ternary cases let $H$ be the Hessian in this basis, $P=\operatorname{tr}H$,
+$\delta=\det H$. There are at most $1+\omega(d)$ prime powers in $Q$,
+where $\omega$ counts distinct prime factors. Each odd prime in the
+product is at most $\sqrt d\le 2T$. Including one correction vector,
+we use at most $2T+2\le3T$ vectors. The triangle inequality for $\sqrt F$ gives $F(z)\le(3T\cdot16T^2)^2
+T<2^{12}T^7$. The determinant is at most $2d F(z)$ by the Schur complement. We have proved
+\[
+\begin{array}{c|cc}
+ & P & \delta\\ \hline
+ h=2 & \le 2^{14}T^7 & \le 2^{15}T^9\\
+ h=3 & \le 8T & \le8T^3 .
+\end{array}
+\tag{1}
+\]
+In the second row there was no CRT step. In what follows denote the ternary subform by
+$B$. Every positive value of $B$ belongs to $A$.
+
+\section{A uniform ternary estimate}
+
+Let $j=h\in\{2,3\}$. Let $D_*=3j$ denote the dimension of $B^{\oplus j}$, and write
+$\kappa=D_*/2$. Suppose this direct sum is locally universal. With the local densities
+normalized as in~\cite[Appendix~B]{Binary} we have, for $n\ge36$,
+\[
+ \left|r_{B^{\oplus j}}(n)
+ -\frac{(2\pi)^\kappa}{\Gamma(\kappa)}
+ \frac{n^{\kappa-1}}{\delta^{j/2}}\mathfrak S(n)\right|
+ \le 2^{30}P^\kappa n^{\kappa/2},
+ \qquad
+ \mathfrak S(n)\ge\frac{2^{-18}}{\delta}.
+ \tag{2}
+\]
+\subsection{Fourier estimate}
+
+Write $Q_*=B^{\oplus j}$, $H_*=H^{\oplus j}$, $e(x)=\exp(2\pi i x)$.
+We give details for both $\kappa=3$ and $\kappa=9/2$.
+Take $t=1/4$. The $n$th Fourier coefficient of
+\[
+  \Theta(\alpha)=\sum_{x\in\Z^{D_*}}
+  e(\alpha Q_*(x))\exp(-2\pi tQ_*(x)/n)
+\]
+is $\exp(-\pi/2)r_{Q_*}(n)$.
+Cut the Farey arcs of order $J=\lfloor2\sqrt n\rfloor$
+at mediants as in~\cite[Appendix~B.1]{Binary}. On the arc of $s/q$ put
+$v=n(\alpha-s/q)$, $z=t-iv$, $R=\sqrt n/q$.
+For either neighbouring denominator $q'$ the endpoint has
+$|v|=n/(q(q+q'))$, between $R/4$ and $R/2$.
+Thus $R\ge1/2$ and $u=|z|/(\sqrt t R)\le3/2$.
+
+Let $G(s,\ell)=\sum_{x\bmod q}e((sQ_*(x)+\ell\cdot x)/q)$.
+Splitting into residue classes and applying Poisson gives
+\[
+ \Theta(\alpha)=\frac{n^\kappa}{q^{2\kappa}\delta^{j/2}z^\kappa}
+ \sum_{\ell\in\Z^{D_*}}G(s,\ell)
+ \exp\left(-\frac{\pi n\,\ell^t H_*^{-1}\ell}{q^2z}\right)
+\]
+with the branch positive on the positive real axis. In $|G|^2$
+group terms by the difference $w$ of the two arguments. Summation
+in the second argument vanishes unless $H_*w=0\bmod q$, since
+$(s,q)=1$. Smith normal form bounds this kernel by
+$\det H_*=\delta^j$. Thus $|G|^2\le q^{2\kappa}\delta^j$.
+The sum of the absolute Gaussian weights for $\ell\ne0$ is bounded by
+\[
+ \exp(-\pi/(2Pu^2))(1+\sqrt{2P}\,u)^{D_*}
+ \le (4\sqrt P)^{D_*}u^\kappa.
+\]
+Indeed $H^{-1}\ge P^{-1}I$, so set aside half the exponent and bound the ordinary product
+Gaussian by integrals. For $x=\sqrt P\,u\le1$ use $x^{-\kappa}\exp(-\pi/(2x^2))\le1$,
+since its maximum over all $x>0$ is $(\kappa/(\pi e))^{\kappa/2}\le1$. For $x\ge1$ use
+$u^\kappa\le(3/2)^\kappa$.
+
+Since $u^\kappa|z|^{-\kappa}=2^\kappa R^{-\kappa}$, the nonzero
+frequencies, integrated with $d\alpha=dv/n$ over at most $q$ arcs
+of length at most $11R/10$ in $v$, cost at most
+\[
+ \frac{11}{10}\,2^\kappa 4^{D_*}P^\kappa n^{\kappa-1}
+ \sum_{q\le J} q^{1-\kappa} R^{1-\kappa}
+ \le \frac{11}{5}\,2^\kappa 4^{D_*}P^\kappa n^{\kappa/2}.
+\]
+For $\ell=0$ put
+$A_q=q^{-2\kappa}\sum_{s\bmod q}^*e(-ns/q)G(s,0)$.
+Even summing absolute values, $\delta^{-j/2}|A_q|\le q^{1-\kappa}$.
+Extending each integral to the line adds at most
+\[
+ n^{\kappa-1}\sum_{q\le J}q^{1-\kappa}
+ \frac{2\cdot4^{\kappa-1}R^{1-\kappa}}{\kappa-1}
+ \le\frac{4\cdot4^{\kappa-1}}{\kappa-1}n^{\kappa/2},
+\]
+using $|v|\ge R/4$ on the omitted part. For either exponent,
+\[
+ \int_\mathbb R e(-v)z^{-\kappa}\,dv
+ =\frac{(2\pi)^\kappa}{\Gamma(\kappa)}\exp(-2\pi t).
+\]
+Indeed $z^{-\kappa}$ is the integral of
+$(2\pi)^\kappa x^{\kappa-1}\exp(-2\pi t x)e(vx)/\Gamma(\kappa)$
+over $x>0$. Fourier inversion at $x=1$ applies since $\kappa>1$.
+Also $\int_\mathbb R|z|^{-\kappa}dv\le3\cdot4^{\kappa-1}$
+by scaling by $t$ and comparing with exponent $3$.
+Thus the tail $q>J$ costs at most
+$3\cdot4^{\kappa-1} n^{\kappa-1} J^{2-\kappa}/(\kappa-2)$.
+Here $J\ge\sqrt n$. Multiplying all three errors by
+$\exp(\pi/2)<5$ gives the first bound of (2).
+The series $\sum_q A_q$ converges absolutely. CRT gives
+multiplicativity, and character orthogonality identifies
+$\sum_{i=0}^a A_{p^i}$ with the normalized count modulo $p^a$.
+
+\subsection{Odd primes}
+
+At good primes the product is at least $1/4$ by the geometric series
+in~\cite[Appendix~B]{Binary}, as $\kappa\ge3$. For odd $p\mid\delta$ put $e=v_p(\delta)$.
+We claim $\sigma_p\ge p^{-e}$. At least one unit coefficient is available after
+diagonalization over $\mathbb Z_p$. If $j=3$, or $j=2$ and $B$ has rank at least two
+modulo $p$, the direct sum contains a nonsingular ternary form modulo $p$. As
+in~\cite[Appendix~B]{Binary} its density is at least $1-1/p$. At $p\equiv1\bmod4$, a
+duplicated unit already gives this bound via a split plane.
+
+In the remaining case $p\equiv3\bmod4$, $j=2$ and the reduction has rank one. Local
+universality forces the second diagonal coefficient to have valuation one, since a sum of
+two squares cannot have valuation one. Thus over $\mathbb Z_p$ write
+\[
+ B=\alpha x^2+p\beta y^2+p^w\gamma z^2,\qquad
+ \alpha,\beta,\gamma\in\mathbb Z_p^\times,\quad 1\le w=e-1 .
+\]
+Choose $z_1,z_2$ so that $N=n-p^w\gamma(z_1^2+z_2^2)$ has valuation at most $w$. At least
+a fraction $1/p$ of pairs work. If $v_p(n)<w$ all work, and otherwise only one norm
+residue is forbidden modulo $p$, with at most $p+1$ pairs.
+
+The remaining quaternary form $\alpha(x_1^2+x_2^2)+p\beta(y_1^2+y_2^2)$ has local density
+at least $p^{-v_p(N)}$. For a unit target the first norm has $p+1$ nonsingular solutions
+modulo $p$ for any fixed $y$-pair. For a target divisible by $p$ restrict the $x$-pair to
+multiples of $p$, divide by $p$ and interchange the pairs and the units. The density
+factor is $p^{-2}p=p^{-1}$ at each step. This argument applies uniformly at all
+sufficiently high levels for the selected $N$. The product of the two lower bounds is $p^{-e}$.
+
+\subsection{The dyadic factor}
+
+We show $\sigma_2\ge2^{-16}2^{-v_2(\delta)}$. If a mixed coefficient is odd, $B$ takes an
+odd value with a unit derivative modulo two on the corresponding binary pair. Use one or
+two such blocks for the two parities. Lifting a nonsingular solution gives density at
+least $2^{-(D_*-1)}$. Otherwise split off a unit coefficient from the integral symmetric
+Gram matrix. Divide the form and target by that unit, writing $B=x^2+G(y,z)$ in the new
+coordinates.
+
+For $j=3$ a primitive vector of $G$ has value $d_0$ of valuation at most two, by local
+universality modulo eight. Put that vector first in its binary basis. Restrict each of the
+three complementary $z$ coordinates to multiples of 16 at cost $2^{-12}$. Then
+$G(y,z)\equiv d_0y^2\bmod16$. Prescribe the three parities of $y$ as
+in~\cite[Appendix~B.2]{Binary} at cost $1/8$. The remaining target for the three $x$
+squares is either in a good class $1,2,3,5,6\bmod8$ or four times a number equal to
+$1\bmod4$. Its density is at least $1/2$. This gives the stated bound.
+
+For $j=2$ the minimum valuation of a nonzero value of $G$ is at most one by local
+universality modulo four. If $G$ has a unit value, split it off. If all values are even,
+examine $G/2$. When that integral polynomial has an odd mixed coefficient, its two copies
+have density at least $1/8$ at both parities by nonsingular lifting. Pick $x_1,x_2$ of the
+required combined parity at cost $1/2$ and divide the remaining target by two, gaining a
+factor two back. Otherwise $G/2$ admits a unit diagonal pivot.
+
+In the two diagonal cases we thus have
+\[
+ B=x^2+v y^2+w z^2,\qquad v_2(v)\le1,\quad \nu=v_2(w)\le v_2(\delta).
+\]
+This last inequality uses the determinant of the Hessian, whose valuation is unchanged by
+the invertible change and unit scaling. A fraction at least $1/2$ of the $z$-pairs leave a
+target $N$ of valuation at most $\nu$, by choosing their combined parity when needed.
+
+For $x_1^2+x_2^2+v(y_1^2+y_2^2)$ the density at $N$ is at least $2^{-4-v_2(N)}$. Remove
+powers of four as in~\cite[Appendix~B]{Binary}, paying a factor $1/4$ per step. If $v$ is
+odd and $4\nmid N$, the dyadic table in~\cite[Section~6]{All} gives a solution modulo
+eight with an odd root at a unit coefficient. The same holds for $v$ twice a unit and $N$
+odd. Fix the other three coordinates modulo four, at cost $1/64$. The remaining equation
+has four square roots at every level from eight onwards, giving $1/16$. For $v$ twice a
+unit and $N$ twice a unit restrict both $x$ coordinates to be even, divide by two and
+exchange the pairs. After scaling by a unit this is the odd-target case at an extra cost
+$1/2$. This proves the claimed density. Multiplication over the primes proves (2).
+
+\section{Removing repeated or zero values}
+
+For $0\le t\le n$, first fix the last coordinate of a vector of $B$-value $t$. By the
+Schur complement its absolute value is at most $\sqrt{2dn/\delta}$. Completing the square
+in the first two variables and clearing their Hessian determinant $d$ leaves a binary
+target of size at most $d^2 n$. The targeted binary form is primitive by $(a,b)=1$.
+By~\cite[Appendix~B.3]{Binary} the number of possibilities, also at target zero, is at
+most $840(d^2 n)^{1/6}$. Thus
+\[
+ \max_{0\le t\le n} r_B(t)\le 3360 d^{5/6} n^{2/3}.
+\]
+The vector count in zero or equal slots is therefore at most
+\[
+ c_j (2n)^{j-2} (3360d^{5/6}n^{2/3})^j,\qquad c_j=j+\binom j2 ,
+ \tag{3}
+\]
+by fixing the other $j-2$ values in each type of bad composition. By (2) and
+$(2\pi)^\kappa/\Gamma(\kappa)>1$, the main term is at least $2^{-18}\delta^{-1-j/2}
+n^{\kappa-1}$. To dominate twice the error and twice (3) it suffices to have
+\[
+\begin{aligned}
+ n^{\kappa/2-1}&>2^{49}\delta^{1+j/2}P^\kappa,\\
+ n^{1-j/6}&>2^{19}c_j 2^{j-2}3360^j \delta^{1+j/2}d^{5j/6}.
+\end{aligned}
+\tag{4}
+\]
+Using (1), $d\le4T^2$ and $3360<2^{12}$, the respective right sides are bounded above by
+\[
+\begin{array}{c|cc}
+ j&\text{first}&\text{second}\\ \hline
+ 2 & 2^{121}T^{39} & 2^{79}T^{22}\\
+ 3 & 2^{70}T^{12} & 2^{72}T^{13}.
+\end{array}
+\]
+For $n\ge(16T)^{80}$ both inequalities hold strictly. Thus every such $n$ has a
+representation by $j$ distinct positive values of $B$, proving the sufficient size in
+Theorem~\ref{main}. The displayed constants are deliberately large. The point is the
+polynomial bound in the length of the observed prefix, uniform in the unknown rank.
+
+\section{The minimum, termination and sharp information limits}
+
+By the four-vertex criterion~\cite[Theorem~1]{Four}, the existence of a sufficient size is
+equivalent to equality at the ordinary order. More directly, success of the stopping test
+gives a cofinite $V$ and thus equality. Section 2 proves eventual success in every
+equality case. A negative binary set at $h=2$ misses 1 or 2 and admits no $s$, and the
+negative unary set admits no $b$.
+
+\hd{Computing the minimum.}
+Lemma~\ref{transport:lemma} applies with this $L$. For $h\ge2$ in an equality case the
+rank is at least two. The collision labels are exactly the values of
+\[
+ Q(x,y_1,\ldots,y_{h-2})=2F(x)+\sum_i F(y_i),\quad x\ne0 .
+\]
+For $h\ge3$ both starting parities occur unboundedly, by taking $2a'$ and $2a'+b'$ for
+$a'\in A$ with a fixed odd $b'\in A$. Only the even parity occurs at $h=2$. Any pair of
+labels occurs arbitrarily far out with its difference and initial parity unchanged.
+Indeed, choose representing vectors $X,Y$ for $Q$ and a nonzero integral vector $w$
+supported on the first two coordinates of the first block, satisfying $(X-Y)^TH_Qw=0$ for
+the Hessian $H_Q$. Then adding $2tw$ to both vectors preserves their difference of values
+and their parities. The values go to infinity and each first block vanishes at most once.
+
+Thus $V$ below $L$ and $C$ through $64L$ determine $\mu$ by Lemma~\ref{transport:lemma}.
+The former are finite distinct sums and the latter ordinary sums with a repetition. Both
+lists are available from the indicated membership queries alone. The graph step uses the
+geometry of the six edge sums to compute a minimum, whereas Section~5 would already give a
+sufficient upper bound by counting.
+
+\hd{Hidden rank and negative inputs.}
+At any of the six negative binary sets, append $Mz^2$ to its generating form, with $M$
+exceeding every queried position and divisible by $(3\cdot5\cdot7\cdot11)^2$.
+The new form has ordinary order at most two by inclusion.
+For binary parameters $D=3,12,11,20,40$ take respectively $p=5,5,7,11,3$.
+In each case $-D$ is a nonsquare modulo $p$, so the binary reduction is
+anisotropic. A multiple of $p$ represented by the new form is necessarily
+a multiple of $p^2$. Thus the ordinary order remains two. It has equal orders by the
+all-ranks theorem. At the squares append $M(z^2+w^2)$ with $8\mid M$ beyond the queries.
+The obstruction modulo eight still gives ordinary order four, and again the new orders
+agree. Thus no finite membership transcript can certify inequality on a negative input
+even with the ordinary order given.
+
+\hd{The necessity of the order for computing a bound.}
+Write $\V(F)$ for the set of positive values of $F$. Consider
+\[
+ A_0=\mathcal V(x^2+27y^2),\qquad
+ A_M=\mathcal V(x^2+27y^2+Mz^2),\quad M\equiv1\bmod6,\ M>1 .
+\]
+By the binary classification $A_0$ has orders $(3,3)$. For $A_M$ the order pair is
+$(2,2)$. In fact $3\bmod9$ is excluded for one value because $x^2+z^2\equiv0\bmod3$ forces
+$3\mid x,z$. For two copies, at 3 the $x,z$ block is unimodular, at every other odd prime
+the $x,y$ block is, and the residues 1 and 3 occur modulo four. The all-ranks theorem
+gives the assertion.
+
+If $k\ge1$ and $2\cdot9^k<M$, the collision label $2\cdot9^k$ is outside $V(A_M,2)$.
+Indeed any padded two-value representation has zero $z$ coordinates. In
+\[
+ (x_1^2+x_2^2)+27(y_1^2+y_2^2)=2\cdot9^k
+\]
+the finite 3-adic valuations of the two terms have opposite parity, so neither term can
+have valuation below $2k$. Hence $3^k\mid x_i$ and $3^{k-1}\mid y_i$. Dividing by $9^k$
+gives a sum of two squares and three times two squares equal to 2, forcing precisely
+$9^k+9^k$ in the original representation. No finite selection of
+these labels below $M$ gives a four-clique. Indeed the ratio is
+$9>4$. Apply the coefficient argument of Section~\ref{transport}
+with $E=\varnothing$, keeping all the selected labels as variables.
+This part uses only separation and nonnegative vertices. Each edge
+uses two variables. A full graph or a triangle together with a star
+leaves some edge short of two labels, so only four stars remain.
+Their pairwise shifts sum to zero, forcing every shift to vanish.
+The four vertices would therefore be the labels themselves, all
+outside $V$. See also~\cite[Section~2]{Four}.
+
+Suppose an algorithm could return a sufficient positive $m$ on every equality case without
+$h$. Run it on $A_0$. Choose $M\equiv1\bmod6$ greater than every query position and
+$2\cdot9^m$. Its transcript is identical on $A_M$, yet the first $m$ labels just exhibited
+refute its output. This proves part~3 of Theorem~\ref{main}.
+
+\hd{Scope.} The length $T$ depends on $A$ and the supplied $h$. No upper bound on the
+waiting time from $h$ alone is asserted. The polynomial estimate describes the size and
+computation of a sufficient threshold once the stopping test passes. The minimum can be
+much smaller. Neither this test nor the all-ranks classification is asserted for arbitrary
+bases.
+
+\section{Transport of the exact threshold}\label{transport}
+We give the combinatorial argument separately. No properties of
+quadratic forms enter this section.
+
+Let \(C,V\subseteq\mathbb N_0\), with \([L,\infty)\cap\mathbb Z\subseteq V\) for a known
+integer \(L\ge1\). For any finite set \(X\) of nonnegative integers let \(P_X=\{x+y:x,y\in
+X,\ x\ne y\}\). In \(G_X\) the vertices are \(V\), and different vertices are adjacent
+exactly when their sum lies in \(P_X\). Write \(\mu\) for the least \(m\) such that
+\(G_X\) contains a four-clique for every \(m\)-element \(X\subset C\). A clique-free
+selection has at most three members of \(V\), since four such labels are already a clique.
+Thus \(\mu\) exists and equals one plus the largest size of a clique-free selection.
+
+\begin{lemma}[Transport]\label{transport:lemma}
+Suppose each parity occurring in \(C\) occurs arbitrarily far out in \(C\), and the list
+of these parities is known. Assume also the following recurrence for pairs. If \(c<c'\)
+belong to \(C\), then arbitrarily large \(u\equiv c\bmod 2\) satisfy \(u,u+c'-c\in C\).
+Then \(\mu\) is computable from
+\[
+                        C\cap[0,64L],\qquad V\cap[0,L).                 \tag{T1}
+\]
+For \(C=2\cdot A=\{2a:a\in A\}\) with \(A\) infinite and \(V\) containing all sums of two
+distinct elements of \(A\), the same conclusion holds without the recurrence hypothesis.
+
+\end{lemma}
+\noindent\textit{Proof.} Fix \(B\ge L\), old labels \(E\subseteq C\cap[0,B]\), and
+\(k\le3\) additional labels \(u_1<\cdots<u_k\) above \(4B\). Call them separated if
+\(u_{i+1}>4u_i\). Synthetic labels used in finite graph tests need not belong to \(C\). In
+any such test only the vertices through \(\max P_X\) matter, and \(P_X=\varnothing\) gives
+no clique.
+
+\subsection{A configuration of old labels}
+
+Call a parity \(\epsilon\) active for \(E\) if there are half-integers \(z_0,z_1,z_2,z_3\) such that
+\[
+       2z_i\equiv\epsilon\pmod2,\qquad z_i+z_j\in E\ (i\ne j),
+                \qquad z_1,z_2,z_3\text{ pairwise distinct}.           \tag{T2}
+\]
+The constants are bounded since \(2z_i=(z_i+z_j)+(z_i+z_l)-(z_j+z_l)\) lies in
+\([-B,2B]\). Thus (T2) is a finite test. If all four are distinct, then \(u/2+z_i\) give a
+clique for any additional label \(u\) of this parity. The vertices are integral and exceed
+\(L\).
+
+Otherwise the constants are \(s,s,s+a,s+b\) after reordering the last three, with \(a,b\)
+distinct nonzero integers. Put \(c=2s\). Then
+\[
+                       c,\ c+a,\ c+b,\ c+a+b\in E .                  \tag{T3}
+\]
+The possibility \(a=-b\) is included. Given \(u<v\) above \(4B\) with \(u\equiv c\bmod 2\), the four integers
+\[
+            u/2+s+(v-u),\quad u/2+s,\quad u/2+s+a,\quad u/2+s+b       \tag{T4}
+\]
+all exceed \(L\). The three edge sums involving the first integer lie in \(v+E\) and the
+other three in \(u+E\). Hence they give a clique unless \(v-u=a\) or \(v-u=b\). In a
+clique-free extension by two such labels, the difference \(d=v-u\) is therefore at most
+\(B\), and some \(c,c+d\in E\) have \(c\equiv u\bmod2\).
+
+If \(u<v<w\) are additional labels with \(u\) of active parity, they force a clique.
+Otherwise (T4) with \(u,v\) and with \(u,w\) gives, after interchanging \(a,b\) if needed,
+\(a=v-u\), \(b=w-u\) with \(0<a<b\). Replace \((c,a,b)\) in (T3) by \((c+a,-a,b)\). This
+is another valid configuration, of parity \(v\), and \(w-v=b-a\) is neither \(-a\) nor
+\(b\). Now (T4) applies to \(v,w\).
+
+\subsection{Separated labels}
+
+We classify the possibilities for a clique on a separated selection. Four of them are
+independent of the spacings and parities of the additional labels.
+
+\begin{enumerate}
+\item An old clique has every edge sum in \(P_E\).
+\item A single star has leaves \(a_i-s\in V\) for three distinct \(a_i\in E\), with their
+pair sums in \(P_E\), and center \(u+s\) for an additional label \(u\). Here \(s\) is
+integral and \(-B\le s\le B\) by nonnegativity and the bounds on the leaf sums. This works
+for every \(u>4B\).
+\item Two stars have leaves \(p\ne q\) in \(V\), with \(p+q\in P_E\) and \(p\pm s,q\pm
+s\in E\) for an integer \(s\). For any two different additional labels \(u,v\) the other
+vertices are \(u+s,v-s\). If they coincide use \(u-s,v+s\). The two choices cannot both
+fail since \(u\ne v\). We have \(0\le p,q\le B\), \(|s|\le B\), so the remaining vertices
+exceed \(L\) and are distinct from the leaves.
+\item Three stars use the three additional labels and one vertex in \(E\cap V\).
+\end{enumerate}
+
+The remaining possibilities require an active parity. They are either four distinct
+constants as in (T2) for the parity of one additional label, or (T2) for the parity of a
+smaller additional label in the presence of a larger one.
+
+To prove completeness, choose an input pair for each edge of a clique. Write \(W_{ij}\)
+for its sum as an affine expression in the additional labels with the old labels treated
+as constants. The three opposite-edge sums agree as integers and hence formally. Indeed
+after cancellation the largest variable with different multiplicities would exceed the sum
+of all at most four smaller labels on the opposite side. Consequently
+\[
+                    v_i=(W_{ij}+W_{il}-W_{jl})/2                     \tag{T5}
+\]
+defines the clique vertices as consistent formal expressions, independent of \(j,l\)
+distinct from \(i\) and each other. For an additional label its coefficients at the four
+vertices have pairwise sums in \(\{0,1\}\). Their doubles lie in \(\{-1,0,1,2\}\) and have
+the same parity. Thus, up to permutation, the only possibilities are
+\[
+    (0,0,0,0),\quad (1,0,0,0),\quad
+    (1/2,1/2,1/2,1/2),\quad (-1/2,1/2,1/2,1/2).
+\]
+The final pattern is impossible for the largest variable actually used. Its negative
+occurrence in \(2v_i\) would dominate the at most four smaller positive contributions in (T5).
+
+The edges using a given variable therefore form a star, the full graph, or a triangle. Two
+variables cannot have two incident edges in common, as both sums would then equal the sum
+of those two labels, forcing equal endpoints. A full graph excludes all other variables,
+yielding a witness (T2) with four distinct constants. If there is a triangle, the largest
+used label must be a star centered at the vertex missed by that triangle. No other star or
+triangle is possible by the incident-edge rule. With smaller label \(u\) on the triangle
+and larger label \(v\) on the star, subtract \(u/2\) at each leaf and \(v-u/2\) at the
+center. The resulting constants satisfy (T2) for the parity of \(u\). In particular the
+leaves are distinct. Finally, if only stars occur, their centers are distinct. One star
+gives case 2. With two centers their shifts sum to zero, giving case 3. With three centers
+all pairwise sums of shifts vanish, so all shifts are zero and the remaining vertex
+belongs to \(E\cap V\). This proves the classification.
+
+In particular, when \(k=1\) the additional label may be replaced
+by any other of its parity above \(4B\). For larger \(k\) this
+replacement is valid between separated configurations with the
+same ordered parities. For \(k\ge2\), if any available parity is inactive, the existence of a clique-free
+choice implies that a separated choice entirely of that inactive parity is clique-free.
+Indeed any clique on the latter would be of types 1--4 and would also hold on the original
+labels. Conversely a separated test at this parity is realizable by actual members of
+\(C\) because the parity occurs unboundedly. The classification shows that the outcome of
+that separated test is independent of the large values chosen.
+
+\subsection{Close pairs and the finite procedure}
+
+When all available parities are active, three additional labels are impossible in a
+clique-free selection. Two must have the form \(u,u+d\) with \(1\le d\le B\), and \(E\)
+must contain a pair \(c,c+d\) with \(c\equiv u\bmod2\), as shown using (T4). Conversely
+each such old pair supplies arbitrarily large labels \(u,u+d\) in \(C\) by the recurrence
+assumption.
+
+For fixed \(d\) the graph test on \(E\cup\{u,u+d\}\) above \(4B\) depends only on the
+parity of \(u\). To check this, each edge sum has form \(\lambda u+b\) with
+\(\lambda\in\{0,1,2\}\) and \(0\le b\le2B\). Agreement of the opposite-edge sums implies
+formal agreement, since their constant terms lie in \([0,4B]\). In (T5) each doubled
+vertex has form \(\alpha u+\beta\) with \(-2B\le\beta\le4B\). A negative coefficient gives
+a negative vertex. A positive coefficient gives a vertex above \(L\) when integral. A
+constant vertex is unchanged. Integrality is determined by parity, and equality of two
+vertices is equivalent to equality of two incident edge sums, also independent of
+\(u>4B\). Thus every clique witness transports in both directions. It suffices to test a
+synthetic pair of each old difference and corresponding initial parity.
+
+For the special case \(C=2\cdot A\), all labels are even. If this parity is active, any
+two additional labels already force a clique. A witness with four distinct constants
+suffices on its own. In case (T3), \(a,b,c\) are even, and the two leaves
+\[
+                   p=c+a/2,\qquad q=c+b+a/2
+\]
+are distinct vertices, as each is the sum of the halves of two distinct old labels.
+Further \(p+q=(c+a)+(c+b)\in P_E\), and \(p\pm a/2,q\pm a/2\in E\). These are two stars,
+valid even when \(a=-b\). Thus no close-pair test or recurrence assumption is needed here.
+
+For \(B=L,4L,16L,64L\), enumerate \(E\subseteq C\cap[0,B]\) with \(|E\cap V|\le3\) and
+\(0\le k\le3-|E\cap V|\) satisfying \(B\le4^{3-k}L\). For \(k=0\) test \(E\) directly. For
+\(k=1\) test one synthetic label of each available parity. For \(k\ge2\) use the
+inactive-parity test whenever available. If all available parities
+are active, use the close-pair rule for \(k=2\). For \(k=3\) in
+this last situation there is no clique-free extension, by the
+three-label argument following (T4). Retain the
+largest \(|E|+k\) admitting a clique-free selection and add one.
+
+To see that every selection is covered, start at \(B=L\) and replace \(B\) by \(4B\) while
+some selected label belongs to \((B,4B]\). Each step absorbs at least one member of \(V\),
+so there are at most three steps. If \(k\) labels remain above \(4B\), there were at most
+\(3-k\) steps. The preceding tests give exactly the existence of a clique-free extension
+of the old part by \(k\) labels. This proves the lemma. \hfill\(\square\)
+
+\hd{Reproduction and credit.}
+The directory {\small\path{papers/oracle-checks}} contains a Python implementation
+of the sufficient-size test, together with independent finite checks.
+It does not attempt to search for the minimum at the large theoretical
+bound. These are written proofs. The general four-vertex equivalence has
+a separate Lean formalization in the repository of~\cite{Four}.
+Javi Lopez coordinated this project. Astra (OpenAI Codex) developed the
+arguments and finite checks, carried out independent reviews and drafted
+the manuscript. The name \emph{Er Magnific} acknowledges Magnific's support
+for the computations.
+
+\begingroup\linespread{1.00}\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arith.} \textbf{37} (1980), 201--207.
+\bibitem{Four} J.~Lopez,
+\href{https://github.com/Javilop/erdos-338-restricted-order/blob/fe3dc1ce0e5372a87f6b8a62bfc62475d0e70d96/papers/four-vertices.pdf}{Four vertices detect equality of additive orders},
+project manuscript, commit \texttt{fe3dc1ce} (2026).
+\bibitem{Binary} J.~Lopez,
+\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/papers/binary.pdf}{The restricted order of value sets of binary quadratic forms},
+second version, especially Appendix~B, distributed as \path{papers/binary.pdf}
+alongside this paper (2026).
+\bibitem{All} J.~Lopez,
+\href{https://github.com/Javilop/erdos-338-restricted-order/blob/4bc6a0030ae3fb7e3e469d856598ffa473fd4788/papers/all-ranks.pdf}{Distinct sums of quadratic values in every rank},
+project manuscript, commit \texttt{4bc6a003} (2026).
+\bibitem{CPRT} P.~L.~Clark, P.~Pollack, J.~Rouse and K.~Thompson,
+\href{https://arxiv.org/abs/2304.07399v1}{Densities of integer sets represented by quadratic forms},
+arXiv:2304.07399v1 (2023), pp.~3--5.
+\end{thebibliography}
+\endgroup
+\end{document}

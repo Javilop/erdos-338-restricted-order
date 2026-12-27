@@ -11,7 +11,7 @@
   pdfauthor={Javi Lopez},pdfsubject={Erdos and Graham, Remark 3(iii)}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
-\fancyhead[R]{\footnotesize\sffamily\color{ink}Binary quadratic forms}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Binary quadratic forms \quad / \quad v2}
 \fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 26 December 2026}
 \fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -43,11 +43,11 @@ Let $A$ be the set of positive values of a primitive positive definite
 integral binary quadratic form on $\Z^2$. Whether distinct summands
 suffice at the ordinary asymptotic order is determined by $A\cap[1,11]$.
 The endpoint 11 is best possible. We give both orders in every case,
-an explicit cutoff for distinct representations by three or four values,
-and a bound for the four-vertex test computable from membership in $A$.
+a cutoff cubic in the absolute discriminant up to logarithms, and
+a bound for the four-vertex test from two initial values of $A$.
 For $x^2+xy+10y^2$ the optimal graph bound is nine, one smaller
 than the bound obtained by counting the failed labels. The seven exceptional classes of forms have ordinary order two and
-restricted order three. An appendix treats positive fourth powers.
+restricted order three. Appendix~A treats positive fourth powers.
 \end{abstract}
 
 \section{The initial segment}
@@ -122,6 +122,7 @@ $(3,3)$ & All remaining forms\\
 In the first row every positive target has a restricted representation.
 In the last two rows Theorem~\ref{g1:theorem} gives an explicit cutoff
 for representations with exactly the indicated number of terms.
+Appendix~\ref{p:appendix} gives a second proof with a polynomial cutoff.
 \end{theorem}
 
 \noindent
@@ -255,23 +256,23 @@ exactly when some $m$ forces a four-clique for every $m$-element $X$.
 
 \begin{corollary}\label{main:budget}
 On the promised family, the first eleven membership bits decide
-whether such an $m$ exists. When it exists, the first $H$ bits of
-Corollary~\ref{main:residues} suffice to compute one.
+whether such an $m$ exists. When it exists, the least positive
+value $a$ and the first value $r$ outside $a$ times the squares
+give the following sufficient size.
+\[
+    m=10^{11}(4ar)^3\big(1+\lceil\log_2(4ar)\rceil\big)^2+3.
+\]
+At $(2,2)$ already $m=4$ works.
 \end{corollary}
 \begin{proof}
-At $(2,2)$ take $m=4$, since $V=\N$. In the other equality cases
-enumerate the reduced primitive forms with first coefficient $a$,
-$c\le r$ and the observed prefix through $H$. This is a finite
-nonempty list under the promise. An empty list certifies a violated promise. Corollary~\ref{main:residues} gives the same order
-$j\in\{3,4\}$ for every candidate. Take $L$ to be the maximum of
-their cutoffs \eqref{g1:cutoff}. The construction there uses only
-finite operations on the coefficients. Then
-\[
-                            m=L+3
-\]
-works. Indeed all labels are positive and distinct, so at most
-$L-1$ can be below $L$. Four of the labels themselves belong to $V$
-and give all six edges.
+At $(2,2)$ every label is a vertex. In the other equality cases,
+the reduced form has $c\le r$, so $D\le4ar$. Theorem~\ref{p:theorem}
+gives a cutoff at most $m-3$ for the required number of distinct
+values. At most $m-4$ different positive labels can lie below
+$m-3$. The remaining four are vertices and give all six edges.
+An alternative computable bound follows by maximizing
+\eqref{g1:cutoff} over the finite list of compatible reduced forms
+with $c\le r$.
 
 In each unequal case the proofs below exhibit an infinite geometric
 sequence in $C\setminus V$. Thin it so that successive ratios exceed
@@ -785,7 +786,7 @@ If \(32\mid D\), then
 If \(32\nmid D\) and \(\operatorname{ord}(A_f)>2\), both orders are three.
 \end{theorem}
 
-The upper bounds below rely on the classical square theorems of
+The upper bounds in this section rely on the classical square theorems of
 Legendre and Lagrange. Identifying which forms with \(32\nmid D\)
 have ordinary order two requires a separate argument.
 
@@ -1036,7 +1037,8 @@ Choose \(\delta\le\epsilon\) to finish.
 \end{proof}
 
 \begin{remark}\label{g1:size}
-The cutoff is very generous. Its formula depends only on \(D\) and
+Appendix~\ref{p:appendix} improves the order of growth of this bound.
+The cutoff here is very generous. Its formula depends only on \(D\) and
 the chosen \(a\), since \(D\) determines the parity of \(b\). We have
 \(\log L(f)\ll a^2+\log D\) with an absolute constant.
 Indeed, writing \(E(r)=\operatorname{lcm}(1,\ldots,r)\), one has
@@ -1337,13 +1339,275 @@ seed and exhausts the five smaller targets. The exact threshold
 here concerns only this sequence.
 \end{remark}
 
+\clearpage
+\section{A cubic cutoff up to logarithms}\label{p:appendix}
+
+We give an independent argument for the covering assertion in
+Section~\ref{g1:section}. Keep the primitive positive definite form
+$f=[a,b,c]$, $D=4ac-b^2$, and write
+\[
+ j=\begin{cases}3&32\nmid D,\\4&32\mid D,\end{cases}
+ \quad
+ \Lambda(B)=1+\lceil\log_2 B\rceil,\qquad
+ \mathcal L(B)=10^{11} B^3\Lambda(B)^2 .
+\]
+\begin{theorem}\label{p:theorem}
+Every integer $n\ge\mathcal L(D)$ is a sum of exactly $j$ distinct
+positive values of $f$. For fixed $f$, each $\epsilon>0$ and all
+sufficiently large $n$, there are $\gg_{f,\epsilon}n^{1-\epsilon}$
+such representations with no value used twice anywhere.
+\end{theorem}
+
+This proves the numerical estimate in Corollary~\ref{main:budget}
+without enumerating forms. We keep the support of the complete
+sums in the Fourier estimate and remove repeated values at the end.
+The argument uses the special structure of a sum of equal binary blocks.
+For a general comparison with a different error term see
+Browning and Dietmann~\cite[Propositions~1--2]{BD}.
+
+\subsection{A uniform estimate for vector representations}\label{p:fourier}
+
+Write $F=f^{\oplus j}$, $H=\left(\begin{smallmatrix}2a&b\\b&2c\end{smallmatrix}\right)$,
+and $e(x)=\exp(2\pi i x)$. For $n\ge36$ and $j\in\{3,4\}$ we prove
+\[
+ \left|r_F(n)-
+ \frac{(2\pi)^j}{(j-1)!}\,\frac{n^{j-1}}{D^{j/2}}\mathfrak S(n)\right|
+ \le 12\cdot14^j n^{j/2}.
+ \tag{B.1}\label{p:1}
+\]
+Here $r_F$ counts all integral vectors, with zeros, signs and repetitions. The product
+$\mathfrak S(n)=\prod_p \sigma_p(n)$ uses
+\[
+ \sigma_p(n)=\lim_{k\to\infty}
+ p^{-k(2j-1)}\#\{X\bmod p^k:F(X)\equiv n\bmod p^k\}.
+\]
+The main point for uniformity is to keep the support of the Gauss sums when estimating the
+dual lattice. Bounding each Gauss sum separately and then summing over \emph{all}
+frequencies would lose powers of $D$.
+
+\hd{Complete sums and their support.}
+
+For $(s,q)=1$, define
+\[
+ G_q(s,\ell)=\sum_{x\in(\mathbb Z/q)^2} e\left((s f(x)+\ell\cdot x)/q\right),\quad
+ L_q=H\mathbb Z^2+q\mathbb Z^2,\quad h_q=[\mathbb Z^2:L_q].
+\]
+Let $g=(q,D)$ and $h=h_q$. The elementary divisors of $H$ are $d_1,d_2$ with $d_1\mid 2$,
+since $f$ is primitive. Thus $h=(d_1,q)(d_2,q)$ divides $D$, and $h\le 2g$. It is also the
+size of the kernel of $H$ modulo $q$. Taking the square of the absolute value and
+differencing in the two copies shows $|G_q(s,\ell)|\le q\sqrt h$. Translation by any
+kernel vector $k$ forces
+\[
+                    s f(k)+\ell\cdot k\equiv0\bmod q
+\]
+whenever the sum is nonzero. As $2f(k)=k^THk\equiv0\bmod q$, we have $2\ell\in L_q$ by the
+annihilator identity for a symmetric matrix modulo $q$. All allowed frequencies lie in one
+coset of $L_q$, since subtracting two conditions removes $sf(k)$. The condition is even
+independent of $s$ among units because $2f(k)=0\bmod q$.
+
+Put $K=H^{-1/2}L_q$, using the real positive square root. Its covolume is $h/\sqrt D$.
+Every nonzero vector has length at least $\sqrt{h/D}$. Indeed for $\ell=Hx+qy$ the integer
+$c\ell_1^2-b\ell_1\ell_2+a\ell_2^2$ is divisible by $g$ by expanding and using $f^*(Hx)=D
+f(x)$ for $f^*=[c,-b,a]$. Thus $\ell^TH^{-1}\ell\ge2g/D\ge h/D$ for nonzero $\ell$. Each
+nonzero allowed frequency, even in a shifted coset, has transformed length at least
+$\sqrt{h/D}/2$.
+
+\hd{The Gaussian bound.}
+
+Take a shortest vector of $K$ of length $\nu_1$ and complete it to a reduced basis. The
+perpendicular component of the second vector has length $\nu_2\ge\sqrt3\,\nu_1/2$ by
+reducing its parallel component. For any translate $K'$ and $w>0$,
+\[
+ \sum_{v\in K'}\exp(-\pi |v|^2/w^2)
+ \le (1+w/\nu_1)(1+w/\nu_2).
+\]
+Sum along the first coordinate and then along the perpendicular direction. Each
+one-dimensional shifted sum is bounded by the unshifted one by Poisson summation, and the
+latter by one plus the Gaussian integral divided by the spacing.
+
+For $0<u\le3/2$, put $x=u\sqrt{D/h}$. In the product of $j$ allowed frequency sets, omit
+the all-zero tuple. For the Gaussian at scale $u$, set aside a quarter of the exponent
+using the minimum for the allowed frequencies above, then estimate the remaining factors
+at $w=2u/\sqrt3$. This bounds the sum by
+\[
+ e^{-\pi/(16x^2)}
+ \left[1+x\left(\frac2{\sqrt3}(1+2/\sqrt3)+\frac{4u}{3\sqrt h}\right)\right]^j
+ \le (7x)^j .
+ \tag{B.2}\label{p:2}
+\]
+Indeed the parenthesis is below $9/2$ and $\sup_{x>0}x^{-1}\exp(-\pi/(16jx^2))=\sqrt{8j/(\pi e)}<2$.
+
+\hd{Farey dissection.}
+
+Set $t=1/4$. The $n$th Fourier coefficient of
+$\big(\sum_{x\in\mathbb Z^2}e(\alpha f(x))\exp(-2\pi t f(x)/n)\big)^j$
+is $\exp(-\pi/2)r_F(n)$. Use the Farey fractions of order $T=\lfloor2\sqrt n\rfloor$ on
+the circle, cutting between neighbours at their mediant. On the arc of $s/q$ write
+$\alpha=s/q+\beta$, $v=n\beta$, $R=\sqrt n/q$, $z=t-iv$. Each half-width in $\beta$ lies
+between $1/(2qT)$ and $1/(qT)$ by the determinant-one neighbour identity. More precisely
+it is $1/(q(q+q'))$ for a neighbour of denominator $q'$, with $q+q'>T$. Hence the arc
+contains $|v|\le R/4$ and lies in $|v|<R/2$, for which we use the looser $11R/20$. Also
+$R\ge1/2$.
+
+Splitting the theta sum into residue classes and applying Poisson to a Gaussian gives the binary factor
+\[
+ \frac{n}{q^2\sqrt D\,z}
+ \sum_{\ell\in\mathbb Z^2} G_q(s,\ell)
+        \exp\left(-\frac{\pi n\,\ell^TH^{-1}\ell}{q^2z}\right).
+\]
+In absolute value the Gaussian scale is $u=|z|/(\sqrt t R)$, with $u^2\le
+1+(11/10)^2<9/4$. Raise the factor to the $j$th power. In the nonzero dual terms insert
+\eqref{p:2} and $|G_q|\le q\sqrt h$. The factors of $D$ and $h$ cancel. Integrating with
+$d\beta=dv/n$ over length at most $11R/10$ in $v$, and using at most $q$ arcs with
+denominator $q$, gives a total error bounded by
+\[
+ \frac{11}{10}\,14^j n^{j-1}\sum_{q\le T}q^{1-j}R^{1-j}
+ \le \frac{11}{5}\,14^j n^{j/2}.
+ \tag{B.3}\label{p:3}
+\]
+For the zero frequency put
+\[
+ A_q=q^{-2j}\sum_{s\bmod q}^{*} e(-ns/q)G_q(s,0)^j .
+\]
+The complete sums give $D^{-j/2}|A_q|\le q^{1-j}$, and the same absolute bound applies
+before summing the phases. Extending each arc integral to all real $v$ costs at most
+\[
+ n^{j-1}\sum_{q\le T}q^{1-j}\frac{2\cdot4^{j-1}}{j-1}R^{1-j}
+ \le 86 n^{j/2}.
+\]
+The integral of $e(-v)z^{-j}$ over the real line equals $(2\pi)^j e^{-\pi/2}/(j-1)!$ by
+Fourier inversion of the gamma density. This number is below 60. The omitted $q>T$ terms
+cost at most $60n^{j-1}T^{2-j}/(j-2)\le60n^{j/2}$. Multiplying all three errors by
+$\exp(\pi/2)<5$ gives \eqref{p:1}.
+
+Finally, at fixed $D$ the series $\sum_q A_q$ converges absolutely. By CRT the
+coefficients are multiplicative, and additive character orthogonality modulo $p^k$
+identifies $\sum_{i=0}^k A_{p^i}$ with the normalized count defining $\sigma_p$. This
+proves the claimed product and the existence of the factors.
+
+\subsection{Lower bounds for the singular series}\label{p:local}
+
+\hd{Good primes.}
+If $p\nmid D$ we have $h_{p^k}=1$ for every $k$, and the complete sum gives
+$\sigma_p\ge1-1/(p^{j-1}-1)$. Their product is at least $1/4$ since $\sum_{k\ge2}1/(k^2-1)=3/4$.
+
+\hd{Odd primes dividing $D$.}
+Modulo $p$ each binary form has rank one by primitivity. In suitable coordinates $F$
+becomes a unit times the sum of $j$ squares with $j$ further variables free. In three
+variables there are at least $p^2-p$ nonsingular solutions per residue. To see it, a
+nondegenerate ternary form over the finite field splits a hyperbolic plane, hence is $xy+d
+z^2$ in some coordinates. Take $x\ne0$, arbitrary $z$ and solve for $y$. For four
+variables fix the fourth coordinate and use the same count. By nonsingular lifting
+$\sigma_p\ge1-1/p$. Thus the product at these primes is at least $1/(2\Lambda(D))$, since
+\[
+ \prod_{p\mid D}(1-1/p)^{-1}
+ \le \zeta(2)\prod_{p\mid D}(1+1/p)
+ \le 2\sum_{d\le D}d^{-1}
+ \le 2(1+\log D).
+\]
+We also use the cruder lower bound $1/D_{\mathrm{odd}}$ where $D_{\mathrm{odd}}$ is the odd part of $D$.
+
+\hd{At two when $2\mid D$.}
+Here $b$ is even. Exchange variables if needed to make $a$ odd. Multiplying the target by
+$a$ and changing variables gives a sum of $j$ squares plus $d=D/4$ times another sum of
+$j$ squares, via $a f=(ax+(b/2)y)^2+d y^2$. The map is invertible over $\mathbb Z_2$.
+
+For $s=3$ or $4$, the local density of a sum of $s$ squares is at least one for every
+target congruent to $1,2,3,5,6$ modulo 8, and for $7$ as well when $s=4$. Here are details
+of this elementary bound. The sums of $s$ uniform squares modulo eight hit each listed
+residue with probability at least $1/8$ by convolution of the probabilities $1/4,1/2,1/4$
+at $0,1,4$. For each of these classes there is an odd root. Partition the tuples by the
+position of their first odd coordinate and hold all other coordinates fixed. At each
+higher power the number of roots in this position remains four, since the residual is
+$1\bmod8$. This proves the normalized bound. For a target multiplied by $4^k$, scaling the
+vectors by $2^k$ gives a lower bound multiplied by $2^{-k(s-2)}$, by counting free lifts.
+
+Write $T=an-dY$ where $Y$ is the sum of the $j$ remaining squares. For $j=3$ we have
+$v_2(d)\le2$. A prescribed parity vector for the three remaining roots has probability
+$1/8$, and it can realize any desired $Y\bmod4$. Choose it as follows.
+
+\begin{itemize}
+\item For odd $d$, take $T\equiv1\bmod4$.
+\item For $v_2(d)=1$, take $T\equiv1$ or $2\bmod4$ according as $an$ is odd or even.
+\item For $v_2(d)=2$ and $4\mid an$, take $T/4\equiv1\bmod4$. For $an\equiv3\bmod4$ take
+$T\equiv3\bmod8$. In the other two classes $T$ already satisfies the bound.
+\end{itemize}
+
+Every such choice gives a ternary density at least $1/2$, uniformly at sufficiently high
+levels. Thus $\sigma_2\ge1/16$.
+
+For $j=4$ set $\nu=v_2(d)\ge3$. At least half the choices of the remaining roots have
+$v_2(T)\le\nu$, by prescribing the parity of $Y$ if $2^\nu\mid an$. Remove powers of four
+from $T$. The residual is odd or twice an odd unit. The four-square bound above gives
+$\sigma_2\ge2^{-\nu-1}=2/2^{v_2(D)}$.
+
+Combining, for the specified choices of $j$ the main term in \eqref{p:1} is at least
+\[
+ \frac{9n^2}{10D^{3/2}\Lambda(D)}\quad(j=3),\qquad
+ \frac{120 n^3}{D^3}\quad(j=4).
+ \tag{B.4}\label{p:4}
+\]
+\subsection{Deleting the diagonals with explicit constants}\label{p:delete}
+
+For every $u>0$ the binary representation count satisfies $r_f(u)\le6\tau(u)$. We give the
+uniform argument because a factor in the divisor bound depending on $a$ would weaken the
+final exponent. Take an equivalent form with leading coefficient $a$ coprime to $2D$. Such
+a vector is obtained by CRT from a unit value at each relevant prime and division by its
+content, then completion to a unimodular basis. In the maximal order of $\mathbb
+Q(\sqrt{-D})$ let $\omega=(b+\sqrt{-D})/2$ and $I=(a,\omega)$. This ideal has norm $a$.
+Indeed $\mathbb Z[\omega]$ has discriminant $-D$, so its index in the maximal order is
+prime to $a$ and reduction modulo $a$ is unchanged. Setting $\omega=0$ gives precisely
+$\mathbb Z/a$, since $\omega^2-b\omega+ac=0$. Each representation gives an integral ideal
+$(ax+\omega y)I^{-1}$ of norm $u$. At most six generators give the same ideal, and there
+are at most $\tau(u)$ integral ideals of norm $u$ by prime ideal factorization. Set $r_f(0)=1$.
+
+For $s=4,6$ we will use $\tau(u)\le C_s u^{1/s}$ with $C_4=9$ and $C_6=140$. These follow
+by multiplying the maxima of $(e+1)^s/p^e$ at the primes $p<2^s$ and comparing with
+$C_s^s$. Exponents through $2s$ suffice since consecutive ratios thereafter are below one.
+The script \path{poisson_checks.py} uses rational arithmetic.
+
+For $n\ge10^4D$, the number of vectors of value at most $n$ is at most $7n/\sqrt D$. In
+reduced coordinates $0\le b\le a\le c$ we have $D\ge3ac$. Surround each lattice point by
+its unit square. By the triangle inequality for $\sqrt f$ the squares lie in the ellipse
+of radius $\sqrt n+\sqrt{3c/4}$, whose area is at most $2\pi n(1+1/100)^2/\sqrt D<7n/\sqrt D$.
+
+For $j=3$ put $R_3=54 n^{1/4}$ and for $j=4$ put $R_4=840 n^{1/6}$. Each bounds the number
+of vectors of any one value through $n$. For an equality of two slots fix the other $j-2$
+vectors. The common value is determined. For a specified zero fix the zero vector and
+$j-2$ other vectors. The remaining value is determined. Thus the number of excluded words
+is at most
+\[
+ \left(\frac{7n}{\sqrt D}\right)^{j-2}
+ \left(\binom j2 R_j^2+jR_j\right)
+ \le
+ \begin{cases}
+  63000n^{3/2}/\sqrt D&j=3,\\
+  2.1\cdot10^8 n^{7/3}/D&j=4 .
+ \end{cases}
+ \tag{B.5}\label{p:5}
+\]
+For $n\ge \mathcal L(D)$, \eqref{p:4} exceeds \eqref{p:5} plus the error in \eqref{p:1}.
+Indeed for $j=3$ divide by $n^{3/2}$. The left side is at least $0.9\cdot10^{11/2}$ and
+the costs total less than $96000$. For $j=4$ divide by $n^{7/3}/D$. The left side is at
+least $120\cdot10^{22/3}$ and the costs total less than $2.11\cdot10^8$, using $D\le
+n^{1/3}$. Thus a positive distinct representation survives in every case.
+
+Finally, at fixed $f$, a family of $\gg_f n^{j-1}$ good vector words survives for large
+$n$. A prescribed value occurs in $O_{f,\varepsilon}(n^{j-2+\varepsilon})$ words, by
+choosing its slot, fixing $j-2$ free vectors, and using the divisor estimate at both
+specified values. Greedy deletion gives the claimed family of disjoint representations
+with no value reused. This also tolerates deletion of $O(n^{1-\delta})$ values through $n$
+for any fixed $\delta>0$ and all sufficiently large $n$, by choosing $\varepsilon<\delta$. \hfill\(\square\)
+
+\clearpage
 \section*{Reproduction, scope and credit}
 In the directory \texttt{papers/binary-checks}, run the Python files
 as described in its \texttt{README.md}. Only the standard library
 is used. The finite enumerations in Sections~\ref{large:finite} and~\ref{graph:example} and
 the optimization of the query counts use the indicated computations.
 The remaining checks include independent counts, truncated theta
-identities, rational rotations and the fourth-power seed.
+identities, rational rotations, the fourth-power seed and the
+Fourier and local calculations in Appendix~\ref{p:appendix}.
 These checks are separate from the Lean proof of the general
 four-vertex equivalence in~\cite{Four}. The results in this paper
 are mathematical proofs with finite computational checks.
@@ -1352,16 +1616,21 @@ The classification answers Remark~3(iii) on primitive binary quadratic
 value sets. The general question for arbitrary bases remains outside
 this result. Javi Lopez coordinated the project. Claude (Anthropic)
 and Astra (OpenAI Codex) developed the classification, proofs and
-independent checks. Astra drafted the manuscript. The project name
+independent checks. Astra drafted the manuscript and
+developed the new argument and checks in Appendix~\ref{p:appendix}
+for this revision. The project name
 \emph{Er Magnific} acknowledges Magnific's support for the computations.
 
-\clearpage
 \begingroup\linespread{1.00}\small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
 \bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
 \href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
 \emph{Acta Arith.} \textbf{37} (1980), 201--207.
+\bibitem{BD} T.~D.~Browning and R.~Dietmann,
+\href{https://doi.org/10.1112/plms/pdm032}{On the representation of integers by quadratic forms},
+\emph{Proc. London Math. Soc.} (3) \textbf{96} (2008), 389--416.
+Numbering follows \href{https://arxiv.org/abs/math/0603358v2}{arXiv:math/0603358v2}.
 \bibitem{CYZ} S.-Q.~Chen, Q.-H.~Yang and L.~Zhao,
 \href{https://arxiv.org/abs/2611.33191v2}{On a problem of Erd\H{o}s and Graham related to restricted order},
 arXiv:2611.33191v2 (2026).

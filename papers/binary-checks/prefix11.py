@@ -1,14 +1,12 @@
 """Membership tests and graph bound for primitive definite binary value sets.
 
-Run python3 -IB prefix11.py. No files are read except the adjacent g1-check.py
-when evaluating a numerical cutoff. The order classification is proved in the
-paper. Enumeration here verifies the reductions and optimizes the probes.
+Run python3 -IB prefix11.py. The order classification and the cubic
+cutoff are proved in the paper. Enumeration here verifies the reductions
+and optimizes the probes.
 """
 from functools import lru_cache
 from itertools import combinations, product
 from math import gcd, isqrt
-from pathlib import Path
-from runpy import run_path
 
 if not __debug__:
     raise RuntimeError("Run without -O.")
@@ -79,8 +77,9 @@ def decision(members, endpoint):
         return 2, 2, 4
     residues = {n % 8 for n in A if n <= 3*r}
     j = 4 if any(residues <= R for R in RESIDUES) else 3
-    cutoff = run_path(str(Path(__file__).with_name("g1-check.py")))["cutoff"]
-    return j, j, 3+max(cutoff(*f) for f in candidates)
+    upper = 4*a*r
+    lam = 1 + (upper-1).bit_length()  # 1 + ceil(log2(upper))
+    return j, j, 10**11 * upper**3 * lam**2 + 3
 
 
 def check_table():
@@ -228,6 +227,13 @@ def examples():
         assert (m is None) == (h != hr)
         if m is not None:
             assert m >= 4
+            if h > 2:
+                upper = 4*min(prefix)*r
+                power, bits = 1, 0
+                while power < upper:
+                    power *= 2
+                    bits += 1
+                assert m == 10**11 * upper**3 * (1+bits)**2 + 3
         print(f, "H", H, "orders", target, "m bits", m and m.bit_length())
     try:
         decision(values((2, 0, 2), 20), 20)

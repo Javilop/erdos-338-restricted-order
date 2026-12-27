@@ -6,6 +6,8 @@
 
 [Quadratic forms of every rank](papers/all-ranks.pdf) · [TeX](papers/all-ranks.tex) · [Finite checks](papers/all-ranks-checks/README.md) — In rank at least three, positive definite integral quadratic value sets of content one have equal orders. Together with the binary paper and the classical case of squares, this gives exactly seven exceptional sets across all ranks on the full integer lattice.
 
+[Computing the exact graph threshold](papers/oracle.pdf) · [TeX](papers/oracle.tex) · [Prefix algorithm and checks](papers/oracle-checks/README.md) — When the ordinary order is supplied, a membership test halts precisely in the equality cases, even with both the form and its rank hidden. A successful prefix gives a polynomial bound. The paper gives a finite procedure for the exact minimum and proves why the extra information about the order matters. Appendix B of the [revised binary paper](papers/binary.pdf) supplies the uniform binary cutoff.
+
 ## Four-vertex criterion (26 Dec 2026)
 
 [Four vertices detect equality](K4-NOTE.md) · [Proof and examples](FOUR.md) · [Lean criterion](Four.lean) · [Why three fail](Three.lean) · [Squares and triangular numbers](FourExamples.lean) · [Pins](revisions.txt)
