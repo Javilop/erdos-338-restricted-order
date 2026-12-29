@@ -1,3 +1,7 @@
+import PairColor
+import PairHidden
+import PairNoBound
+import PairContrast
 import ShellExamples
 import BinaryComplete
 import BinaryFour
@@ -3494,4 +3498,167 @@ example (t i : ℕ) (D : ℕ → Prop) (it : i < t) : True := by
     (Four.Shell.Example.pattern D it).2
   fail_if_success
     have _changed : _target := (Four.Shell.Example.pattern D it).2
+  trivial
+
+#print axioms Erdos338.Four.Pair.uniquePair
+#print axioms Erdos338.Four.Pair.noAP
+#print axioms Erdos338.Four.Pair.align
+#print axioms Erdos338.Four.Pair.Game.step
+#print axioms Erdos338.Four.Pair.Game.clique
+#print axioms Erdos338.Four.Pair.Game.passes
+#print axioms Erdos338.Four.Pair.rows
+#print axioms Erdos338.Four.Pair.primary
+#print axioms Erdos338.Four.Pair.wordRow
+#print axioms Erdos338.Four.Pair.certificate
+#print axioms Erdos338.Four.Pair.force
+#print axioms Erdos338.Four.Pair.ordinary
+#print axioms Erdos338.Four.Pair.coverage
+#print axioms Erdos338.Four.Pair.obstruction
+#print axioms Erdos338.Four.Pair.leastThree
+#print axioms Erdos338.Four.Pair.inverse
+#print axioms Erdos338.Four.Pair.decision
+#print axioms Erdos338.Four.Pair.readBack
+#print axioms Erdos338.Four.Pair.fromSet_iff
+#print axioms Erdos338.Four.Pair.orderValue
+#print axioms Erdos338.Four.Pair.fourTerms
+#print axioms Erdos338.Four.Pair.exactOrders
+#print axioms Erdos338.Four.Pair.powers_low
+#print axioms Erdos338.Four.Pair.powers_unbounded
+#print axioms Erdos338.Four.Pair.privatePowers_low
+#print axioms Erdos338.Four.Pair.privatePowers_unbounded
+#print axioms Erdos338.Four.Pair.powers_b4
+#print axioms Erdos338.Four.Pair.privatePowers_injective
+#print axioms Erdos338.Four.Pair.privatePowers_b4
+#print axioms Erdos338.Four.Pair.readChannel
+#print axioms Erdos338.Four.Pair.basis_injective
+#print axioms Erdos338.Four.Pair.stopByPairs
+#print axioms Erdos338.Four.Pair.blockStop
+#print axioms Erdos338.Four.Pair.plusStop
+#print axioms Erdos338.Four.Pair.shiftedStop
+#print axioms Erdos338.Four.Pair.minusRun
+#print axioms Erdos338.Four.Pair.positiveExamples
+#print axioms Erdos338.Four.Pair.negativeExamples
+#print axioms Erdos338.Four.Pair.maskedStop
+#print axioms Erdos338.Four.Pair.maskedExamples
+#print axioms Erdos338.Four.Pair.both
+#print axioms Erdos338.Four.Pair.Noise.word_iff
+#print axioms Erdos338.Four.Pair.Noise.vertices
+#print axioms Erdos338.Four.Pair.Noise.shadow_iff
+#print axioms Erdos338.Four.Pair.Noise.powers_spaced
+#print axioms Erdos338.Four.Pair.Noise.bothColors
+#print axioms Erdos338.Four.Pair.Noise.allVertices
+#print axioms Erdos338.Four.Pair.Noise.translates
+#print axioms Erdos338.Four.Pair.Noise.repeatedDifference
+#print axioms Erdos338.Four.Pair.Noise.unlinked
+#print axioms Erdos338.Four.Pair.Noise.noRunFour
+#print axioms Erdos338.Four.Pair.blockP_b4
+#print axioms Erdos338.Four.Pair.blockP_low
+#print axioms Erdos338.Four.Pair.blockP_unbounded
+#print axioms Erdos338.Four.Pair.independentFailures
+#print axioms Erdos338.Four.Pair.noBound
+#print axioms Erdos338.Four.Pair.Noise.exactVertices
+#print axioms Erdos338.Four.Pair.Noise.constantEmpty
+#print axioms Erdos338.Four.Pair.Noise.constantStop
+#print axioms Erdos338.Four.Pair.Noise.phaseRun
+#print axioms Erdos338.Four.Pair.Noise.contrast
+#print axioms Erdos338.Four.Pair.Param.separate
+#print axioms Erdos338.Four.Pair.Param.positive
+#print axioms Erdos338.Four.Pair.Param.negative
+#print axioms Erdos338.Four.Pair.Param.decision
+#print axioms Erdos338.Four.Pair.Param.fortyOne
+#print axioms Erdos338.Four.Pair.Param.orders
+#print axioms Erdos338.Four.Pair.Color.positive
+#print axioms Erdos338.Four.Pair.Color.fiftySeven
+#print axioms Erdos338.Four.Pair.Color.oldShadow
+#print axioms Erdos338.Four.Pair.Color.negative
+#print axioms Erdos338.Four.Pair.Color.decision
+#print axioms Erdos338.Four.Pair.Color.orders
+#print axioms Erdos338.Four.Pair.Color.noiseShadow
+#print axioms Erdos338.Four.Pair.Color.unlinked
+#print axioms Erdos338.Four.Pair.Param.probe
+#print axioms Erdos338.Four.Pair.Param.firstTwo
+#print axioms Erdos338.Four.Pair.Param.candidates
+#print axioms Erdos338.Four.Pair.Param.sumIfSecond
+#print axioms Erdos338.Four.Pair.Param.terminates
+#print axioms Erdos338.Four.Pair.Param.recover
+#print axioms Erdos338.Four.Pair.Param.hidden
+
+example {P Q E W : ℕ → Prop} (hp : Four.Pair.B4 P) {k : ℕ} (hk : 0 < k) (s : ¬ Four.Pair.Run (Four.Pair.shadow P Q E W) k) (x : ℕ → ℕ) (inc : StrictMono x) : True := by
+  let _target : Prop := Four.tetrahedron (Four.Pair.basis P Q E W) 3 x (8*k+8)
+  have _positive : Four.tetrahedron (Four.Pair.basis P Q E W) 3 x (8*k+9) :=
+    Four.Pair.force hp hk s inc
+  fail_if_success
+    have _changed : _target := Four.Pair.force hp hk s inc
+  trivial
+
+example {P Q E W : ℕ → Prop} (hp : Four.Pair.B4 P) {k : ℕ} (hk : 0 < k) (s : ¬ Four.Pair.Run (Four.Pair.shadow P Q E W) k) : True := by
+  let _target : Prop := HasRestrictedOrder (Four.Pair.basis P Q E W) 2
+  have _positive : HasRestrictedOrder (Four.Pair.basis P Q E W) 3 :=
+    Four.Pair.coverage hp hk s
+  fail_if_success
+    have _changed : _target := Four.Pair.coverage hp hk s
+  trivial
+
+example {P Q E W : ℕ → Prop} (hp : Four.Pair.B4 P) (hq : Four.Pair.B4 Q) (p0 : ¬ P 0) (q0 : ¬ Q 0) : True := by
+  let _target : Prop := restrictedOrder (Four.Pair.basis P Q E W) ≠ basisOrder (Four.Pair.basis P Q E W) ↔ Four.Pair.fromSet (Four.Pair.basis P Q E W)
+  have _positive : restrictedOrder (Four.Pair.basis P Q E W) = basisOrder (Four.Pair.basis P Q E W) ↔ Four.Pair.fromSet (Four.Pair.basis P Q E W) :=
+    Four.Pair.fromSet_iff hp hq p0 q0
+  fail_if_success
+    have _changed : _target := Four.Pair.fromSet_iff hp hq p0 q0
+  trivial
+
+example {P Q E W : ℕ → Prop} (hp : Four.Pair.B4 P) (hq : Four.Pair.B4 Q) (p0 : ¬ P 0) (q0 : ¬ Q 0) : True := by
+  let _target : Prop := restrictedOrder (Four.Pair.basis P Q E W) = 4 ↔ Four.Pair.fromSet (Four.Pair.basis P Q E W)
+  have _positive : restrictedOrder (Four.Pair.basis P Q E W) = 3 ↔ Four.Pair.fromSet (Four.Pair.basis P Q E W) :=
+    (Four.Pair.exactOrders hp hq p0 q0).2.1
+  fail_if_success
+    have _changed : _target := (Four.Pair.exactOrders hp hq p0 q0).2.1
+  trivial
+
+example {P Q E W : ℕ → Prop} (hp : Four.Pair.B4 P) (hq : Four.Pair.B4 Q) (p0 : ¬ P 0) (q0 : ¬ Q 0) : True := by
+  let _target : Prop := restrictedOrder (Four.Pair.basis P Q E W) = 3 ↔ ¬ Four.Pair.fromSet (Four.Pair.basis P Q E W)
+  have _positive : restrictedOrder (Four.Pair.basis P Q E W) = 4 ↔ ¬ Four.Pair.fromSet (Four.Pair.basis P Q E W) :=
+    (Four.Pair.exactOrders hp hq p0 q0).2.2
+  fail_if_success
+    have _changed : _target := (Four.Pair.exactOrders hp hq p0 q0).2.2
+  trivial
+
+example (P Q E W : ℕ → Prop) : True := by
+  let _target : Prop := basisOrder (Four.Pair.basis P Q E W) = 2
+  have _positive : basisOrder (Four.Pair.basis P Q E W) = 3 :=
+    Four.Pair.orderValue P Q E W
+  fail_if_success
+    have _changed : _target := Four.Pair.orderValue P Q E W
+  trivial
+
+example {P Q E W : ℕ → Prop} (hp : Four.Pair.B4 P) (hq : Four.Pair.B4 Q) (n : ℕ) (run : Four.Pair.Run (Four.Pair.shadow P Q E W) (n+4)) : True := by
+  let _target : Prop := ∃ y, n ≤ y ∧ y ∈ resSumset (Four.Pair.basis P Q E W) 3
+  have _positive : ∃ y, n ≤ y ∧ y ∉ resSumset (Four.Pair.basis P Q E W) 3 :=
+    Four.Pair.inverse hp hq n run
+  fail_if_success
+    have _changed : _target := Four.Pair.inverse hp hq n run
+  trivial
+
+example {a : ℕ} (ha : 2 ≤ a) : True := by
+  let _target : Prop := restrictedOrder (Four.Pair.member (Four.Pair.Param.gate a)) = 3 ↔ ∃ m : ℕ, a = 2^m
+  have _positive : restrictedOrder (Four.Pair.member (Four.Pair.Param.gate a)) = 4 ↔ ∃ m : ℕ, a = 2^m :=
+    (Four.Pair.Param.orders ha).2.2
+  fail_if_success
+    have _changed : _target := (Four.Pair.Param.orders ha).2.2
+  trivial
+
+example {a x y : ℕ} (ha : 2 ≤ a) (h : Four.Pair.Param.scan (Four.Pair.member (Four.Pair.Param.gate a)) x y) : True := by
+  let _target : Prop := Four.Pair.Param.pick (Four.Pair.member (Four.Pair.Param.gate a)) x y ≠ a
+  have _positive : Four.Pair.Param.pick (Four.Pair.member (Four.Pair.Param.gate a)) x y = a :=
+    Four.Pair.Param.recover ha h
+  fail_if_success
+    have _changed : _target := Four.Pair.Param.recover ha h
+  trivial
+
+example {a : ℕ} (ha : 2 ≤ a) (c : ℕ → Bool) : True := by
+  let _target : Prop := restrictedOrder (Four.Pair.Color.member a c) = 3 ↔ ∃ m : ℕ, a = 2^m
+  have _positive : restrictedOrder (Four.Pair.Color.member a c) = 4 ↔ ∃ m : ℕ, a = 2^m :=
+    (Four.Pair.Color.orders ha c).2.2
+  fail_if_success
+    have _changed : _target := (Four.Pair.Color.orders ha c).2.2
   trivial

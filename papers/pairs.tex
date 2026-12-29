@@ -1,0 +1,433 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs,tikz,array}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={When pair sums decide the restricted order},
+ pdfauthor={Javi Lopez},pdfsubject={Erdos and Graham, Remark 3(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Pair sums and order}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 29 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rh}{\widehat h}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{{\small\ttfamily #2}}}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\medskip}
+\linespread{1.09}
+\raggedbottom
+\newcommand{\muA}{\mu_h(A)}
+\newcommand{\V}{V_h(A)}
+\newcommand{\C}{C_h(A)}
+
+\newcommand{\co}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\Run}{\mathcal R}
+\newcommand{\graphpaper}{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/170623328e23853971f1801f8367d0e36a47f859/papers/four-vertices.pdf}{\emph{Four vertices detect equality}}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}When pair sums decide the restricted order\par}
+\medskip
+{\large Javi Lopez}\qquad 29 December 2026
+\end{center}
+
+\noindent
+For an additive basis $A$ let $h$ be the least budget of summands
+covering every sufficiently large integer. Let $\rh$ impose distinct
+summands. We give a class with $h=3$ in which a pattern of pair sums
+decides whether $\rh=3$ or $4$. Both cases occur infinitely often.
+In the positive direction we build a four-clique directly, even on
+challenges for which \emph{none} of the input labels admits a distinct
+representation at budget three.
+
+\section{The test}
+Write $\N=\{0,1,\dots\}$ and $S\oplus S=\{x+y:x,y\in S,\ x\ne y\}$.
+Read four sets from $A$ by testing membership on four progressions.
+\[
+\begin{array}{ll}
+P=\{n\ge1:120n\notin A\},&Q=\{n\ge1:120n+3\notin A\},\\
+E=\{t\in\N:120t+31\in A\},&W=\{v\in\N:120v+72\in A\}.
+\end{array}
+\]
+For $e=0,1$ form
+\[
+ T_e=P\cap\{1+t+u+v:t,u\in E,\ t<u,\ t\equiv e\bmod 2,\ v\in W\}.
+\]
+Our input for the test is the following set of integers, called the shadow.
+\[
+ D=\big((P\oplus P)\cap(Q\oplus Q)\big)
+      \setminus\big((T_0\oplus T_0)\cup(T_1\oplus T_1)\big).
+\]
+A run $\Run_k(D)$ consists of $w\in D$, a step $d>0$ and $k$ columns
+$u_0,\dots,u_{k-1}\in\N$ satisfying
+\[
+\begin{aligned}
+ &u_i,\ u_i+d\in D,\quad 2u_i<u_{i+1}\quad\text{where defined},\\
+ &u_i+u_j+d-w\in D\qquad (0<j-i\le2).
+\end{aligned}
+\]
+A negative argument fails membership. Only the two preceding columns
+need to be linked. For $k\ge2$ a proposed run uses $4k-2$ tests in $D$.
+
+\panel{\textbf{\color{teal}Decision theorem.}
+For every basis of Section 2,
+\[
+  h=3,\qquad \rh=
+  \begin{cases}
+  3 &\text{if some } k\ge1\text{ has no run},\\
+  4 &\text{if runs exist for all } k\ge1.
+  \end{cases}
+\]
+In the first case any $8k+9$ distinct nonnegative labels force a
+four-clique. The condition quantifies over unbounded integers.
+It gives no general termination guarantee for arbitrary membership oracles.}
+\newpage
+
+\section{The bases and a certificate for pairs}
+Let $P,Q$ be any $B_4$ subsets of the positive integers. This means
+that a sum of four terms, allowing repetitions, determines their multiset.
+Let $E,W\subseteq\N$ be arbitrary. Take
+\[
+ A=3\cdot B\ \cup\ \{1,4,10\}\ \cup\ \{120t+31:t\in E\},
+ \qquad 3\cdot B=\{3b:b\in B\}.
+\]
+Include every positive $b$ in $B$ except as specified here.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Index or residue class of $b$ & Rule for inclusion\\ \midrule
+$31,33,34\bmod40$ & never\\
+$40i,\ 40i+1$ for $i\ge1$ & respectively $i\notin P,\ i\notin Q$\\
+$40i+3$ for $i\ge1$ & never\\
+$40v+24$ for $v\ge0$ & exactly when $v\in W$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $1,2,\ldots,6\in B$. Section 1 recovers the four sets exactly.
+The terms of $A$ congruent to $1$ modulo three will be called tags.
+
+\hd{First constructions.}
+Write $V$ for sums of at most three distinct members of $A$, including
+zero. Every integer from 3 onwards belongs to $V$ or lies on the fixed
+progression $L(i)=120i+14$, $i\ge1$. Indeed, $3m$ and $3m+1$ are
+handled for $1\le m\le6$ directly. For $m\ge7$, choose $j=1,2,3$ with
+$m-j\in B$ since no three consecutive indices are excluded. Use
+$3j,3(m-j)$ and optionally $1$.
+For residue two use $1+4$ and optionally $3,6,9$ for totals up to 14.
+Above 14 write the total as $3b+14$. The tag pairs of sums $14,11,5$
+allow indices $b,b+1,b+3$ respectively. If the first two are absent
+then $b\equiv0$ or $33\bmod40$. The latter gives $b+3\in B$.
+In the former the total lies on $L$.
+
+\hd{At a pair of rows.}
+A row $L(i)$ is served by $4,10,120i$ if $i\notin P$, or by
+$1,10,120i+3$ if $i\notin Q$. Membership in $T_e$ also suffices,
+using $120t+31,120u+31,120v+72$. Set $D'=120\cdot D+22$.
+For distinct offsets $a,b\ge0$ we have
+\[
+ a+b\notin D'\quad\Longrightarrow\quad 3+a\in V\ \text{or}\ 3+b\in V. \tag{1}
+\]
+Only the case of two rows with distinct $i,j\in P\cap Q$ still needs
+attention. Then $a+b=120(i+j)+22$, so $i+j\in T_e\oplus T_e$ for
+some $e$. Uniqueness of pairs in $P$ identifies the endpoints. This
+proves (1) without a converse to any construction.
+\newpage
+
+\section{How pair sums force four vertices}
+For labels $X$, put an edge between distinct $s,t\in V$ if $s+t\in
+X\oplus X$. The general theorem of \graphpaper{} says that at ordinary
+budget three, forcing a four-clique on every sufficiently large challenge
+of collision labels implies eventual distinct coverage at that budget.
+A collision label admits a sum with a repetition. Our proof allows
+\emph{arbitrary} distinct labels.
+
+\hd{Two facts about the shadow.}
+The set $P\oplus P$ has no nonconstant three-term arithmetic progression.
+In $a+c=2b$ the two different terms of $P$ forming $a$ would both
+have to occur in the pair forming $b$, by $B_4$. This property passes
+to $D'$ by restriction and scaling. A run in $D'$ gives a run in $D$.
+The step is divisible by 120 and subtracting 22 before dividing preserves
+the strict growth and the link identities.
+
+\hd{A move.}
+Suppose $\Run_k(D)$ fails. Start with $8k+9$ labels, discard the first
+three in increasing order and subtract 3 from each remaining label.
+While at least $8k+3$ offsets remain, a pair with sum outside $D'$ gives
+a vertex by (1). Keep that original label and erase only its index.
+Otherwise all pair sums are in $D'$. Write the offsets as
+$a<b<x_0<x_1<\cdots$. Try
+\[
+ w=a+b,\quad d=b-a,\quad u_i=a+x_{8i}\qquad(0\le i<k).
+\]
+The two entries in each column and every required link lie in $D'$,
+since the links are $x_{8i}+x_{8j}$. Hence growth must fail. We obtain
+nine offsets between $x_{8i}$ and $x_{8(i+1)}\le 2x_{8i}+a<3x_{8i}$.
+
+\hd{Reflection.}
+Five of these have the same parity. Choose four $p<q<r<s$ with
+mean different from all four. This is possible because deleting each
+of the five in increasing order gives strictly decreasing means,
+and an internal mean equal to a retained entry can use only the three
+interior entries of the five. Put $z=(p+q+r+s)/2$. It is integral,
+$z\ge s$, and $z\notin D'$ as it is midway between $p+q$ and $r+s$.
+For each chosen $x$, compare $x$ with $z-x\ne x$ using (1).
+Either we keep one original label as before, or the four labels
+$3+z-x$ are vertices. Any two sum to the sum of the complementary
+two original labels, giving all six edges.
+
+\panel{Four moves suffice. Four retained labels themselves form a clique.
+Until the fourth move there are at least $8k+3$ unused offsets.
+The only removals in a move are of certified vertices.}
+\newpage
+\section{The converse and the exact orders}
+\hd{Orders with and without repetition.}
+Each $L(i)$ is $4+4+3(40i+2)$ and is also the sum of the four
+distinct terms $3,4,10,3(40i-1)$. Thus $h\le3$ and $\rh\le4$.
+Every $120n+23$ would require two tags at budget two, but two elements
+of $\{1,4,10,31\}$ cannot sum to $23\bmod120$, even with repetition.
+Hence $h=3$. This completes the positive implication by Section 3.
+
+\hd{Alignment lemma.}
+Suppose $\Run_k(D)$ holds with $k\ge4$. For some $p\in\N$ we have
+\[
+  w=2p+d,\qquad u_i=p+z_i,\quad z_i\in P\cap Q\qquad (i<k).
+\]
+Here is the argument using $P$ alone. Express each entry as a distinct
+pair from $P$. The equality
+$u_0+(u_1+d)=(u_0+d)+u_1$ identifies the multisets of four terms.
+The pairs for $u_0$ and $u_0+d$ share an element, since otherwise
+both terms for $u_0$ must form $u_1$. Cancel the shared element
+to find $p,p+d\in P$. For every $i$ compare $u_i+(p+d)$ with
+$(u_i+d)+p$. Uniqueness of three-term sums follows by padding.
+Thus the pair for $u_i$ contains $p$, giving $z_i\in P$.
+
+For a link $s_{ij}=u_i+u_j+d-w\in D$, each term in the pair for
+$w$ must occur among $p,p+d,z_i,z_j$, by applying $B_4$ to
+$w+s_{ij}$. The links $01$ and $23$ force the pair to be
+$\{p,p+d\}$ since the $z_i$ are distinct. Repeat with $Q$. The equation
+for $w$ determines the same $p$, proving the lemma.
+
+\hd{A missing total from a long run.}
+Only here do we need an obstruction. If $i\in P\cap Q$ is positive,
+a distinct representation of $L(i)$ at budget three must use two tags.
+Two small tags would require one of $40i,40i+1,40i+3$ in $B$.
+One small and one extra tag would require an index congruent to
+$34,33,31\bmod40$. A pair of tags alone cannot give $L(i)$.
+Thus two extra tags are required, and their third term forces
+$i=1+t+u+v$ with $t<u$ in $E$ and $v\in W$.
+
+In a run of length $N+4$, the last three $z_i$ exceed $N$ since they
+increase strictly from a nonnegative start. If their three rows were
+all served, two indices would lie in the same $T_e$. But their sum
+is their required link in $D$, impossible. So runs of every length
+preclude $\rh=3$. This proves the theorem.
+\newpage
+
+\section{An arithmetic family with both answers}
+Take $P=Q=\{32,32^2,32^3,\ldots\}$ and $E=\{0,1\}$. Uniqueness for
+four-term sums follows from base-32 digits. Only $T_0$ can be nonempty,
+and $x\in P$ belongs to $T_0$ exactly when $x-2\in W$.
+
+\panel{\textbf{\color{teal}One integer parameter.}
+For each integer $a\ge2$ include $v\ge0$ in $W_a$ precisely when
+\[
+    v+2+a\notin P\qquad\text{and}\qquad v+2\notin\{a,a^2,a^3,\ldots\}.
+\]
+The restricted order is four for powers of two and three otherwise.
+In the latter case 41 arbitrary labels suffice.}
+
+\hd{When $a$ is not a power of two.}
+No positive power of $a$ can equal a power of 32. For any two different
+$x,y\in P$, at least one of $x+a,y+a$ lies outside $P$, by uniqueness
+of the pair sum $(x+a)+y=(y+a)+x$. So $x-2\in W_a$ or $y-2\in W_a$.
+A run of length four would align by the lemma of Section 4.
+Each pair among the last three $z_i$ meets $T_0$, so at least two
+belong to $T_0$. Their link is forbidden. This proves absence of the run
+using comparisons on pairs alone. Section 3 now yields the clique.
+
+\hd{When $a=2^m$, $m\ge1$.}
+Every $32^{mj}$, $j\ge1$, lies in $P$ and is a power of $a$.
+The sum of any two different such points lies in $D$ by pair uniqueness.
+Take two of them $b<c$ and choose others $x_i>c$ sufficiently far
+apart. Then $w=b+c$, $d=c-b$, $u_i=b+x_i$ give arbitrarily long runs.
+The links are $x_i+x_j$.
+
+\hd{Variation within each answer.}
+There are infinitely many distinct shadows even within each of the
+two cases. Write $p_i=32^{i+1}$. On the order-three side choose
+$a=p_{i+1}-p_i$. Among $x\in P$ exactly $p_i$ then satisfies
+$x+a\in P$. The shadow consists of all sums $p_i+y$ with $y\in
+P\setminus\{p_i\}$. On the order-four side take $a=32^\ell$, $\ell\ge2$.
+No sum of two positive powers of 32 is a power of 32. Thus a pair
+of powers contributes precisely when at least one exponent is divisible
+by $\ell$. Comparing with exponent one distinguishes these shadows,
+even after any finite change. This comparison is separate from the
+proof of the 41-label bound.
+\newpage
+
+\section{Reading the parameter and varying both colors}
+\hd{If only membership in $A$ is given.}
+Under the promise of Section 5 the parameter $a$ can itself be
+recovered. For $n=2,3,\ldots$ query
+\[
+             120(n-2)+72\ \in A.
+\]
+Let $x<y$ be the first two negative answers, indexed by $n$.
+The scan terminates by $a^2$ since $a$ and $a^2$ both give negative
+answers. At most one negative answer precedes $a$, since it would have
+to come from $n+a\in P$ in the interval $(a,2a)$. Hence $a=x$ or $y$.
+If $a=y$, necessarily $x+y\in P$.
+
+\panel{\textbf{\color{teal}One further membership test.}
+If $p=x+y\notin P$, return $x$. Otherwise put $z=32p-x$.
+Return $y$ if $120(z-2)+72\in A$ and $x$ if it is absent.}
+
+For $a=x$ we have $z+x=32p\in P$. For $a=y$ we have
+$32p<z+y<33p$, so $z+y\notin P$. Also $32y<z<63y$.
+If $p=32$ then $17\le y\le30$, giving $y^2<z<y^3$.
+For larger $p$ we have $y>512$, giving $y<z<y^2$. Thus the last
+query distinguishes the two candidates. This reads membership in the
+basis alone. Testing the returned integer for being a power of two now
+decides the exact order. For example $a=8$ and $a=24$ give the same
+two negative indices $8,24$. The extra query distinguishes order four
+from order three.
+
+\hd{Two colors, with the parameter supplied.}
+For a separate family, keep $P,Q$ and use $E=\{0,1,2\}$.
+Choose \emph{any} coloring $c:P\to\{0,1\}$. Use as the fourth set
+\[
+ W_{a,c}=\{x-2-2c(x):x\in P,\ x-2\in W_a\}.
+\]
+The same dichotomy holds. In the positive case every pair of different
+points in $P$ has at least one with its assigned shift available, by
+Section 5. Such a point lies in $T_{c(x)}$. In an aligned run of length
+six, split the $z_i$ into the first and last three. One triple has all
+three assigned shifts available, since a point without one in each
+triple would violate the pair comparison. Two in that triple share
+a color, contradicting their link. Hence 57 labels suffice.
+For the negative case, spacing excludes interference between shifts
+$2,3,4$ of distinct powers. Thus the original shadow is contained in
+the new one and the runs persist.
+\newpage
+
+\section{Two checks on what the test measures}
+\hd{No bound on the number of failures.}
+Even with $P,Q,E$ fixed and $\Run_4$ absent, any pattern of failures
+can occur on arbitrarily many common rows as high as desired.
+For this take $E=\{0,1\}$ and $P=Q$ consisting of
+\[
+ 32^{2t(i)}+32^{2i+1}\qquad(i\in\N),
+ \quad t(i)=2^{j+1}\text{ for }2^j\le i<2^{j+1},\quad t(0)=2.
+\]
+Private odd digit positions give $B_4$. By taking a large block we
+find $r\in P$ and arbitrarily many chosen points of $P$ in $(r,2r]$.
+Take $b\in P$ above $2r$, set $d=b-r$, and for any subset $F$ of
+the chosen points let $v\in W$ iff $v+2+d\notin P$ and $v+2\notin F$.
+Outside $[r,2r]$ every $x\in P$ has $x-2\in W$ by pair uniqueness.
+Thus every pair $x,y\in P$ with $2x<y$ meets $T_0$. The alignment
+argument excludes $\Run_4$ since $2z_i<z_{i+1}$.
+
+Now apply the obstruction in Section 4. Among the chosen points
+exactly $F$ give missing rows, and each row is a collision label.
+We can take all 41 labels from these missing rows. The forced clique
+must then use four other vertices. In particular the bound cannot be
+obtained by retaining four already represented inputs.
+
+\hd{Equal vertices and different run data.}
+Return to $P=Q$ the powers of 32 but let $E=\{0,1,2\}$.
+Color each $x\in P$ with zero or one, placing respectively $x-2$ or
+$x-4$ in $W$, with no other entries. The spacing in $P$ ensures that
+$T_0,T_1$ are exactly the color classes. Indeed the available shifts
+are $2,3,4$ and no two powers differ by one or two.
+Thus $V=\N\setminus\{2\}$ for every coloring and $D$ consists precisely
+of sums across colors.
+
+With one color $D$ is empty. With alternating colors, $32$ and
+$32^3$ have the same color. For every $x$ of the other color,
+$32+x$ and $32^3+x$ lie in $D$. There are infinitely many such columns,
+with step 32736, even under the growth condition. Yet $\Run_4$ fails
+by alignment and the two colors on the last three indices.
+So the same $V$ and the same answers to all individual four-clique
+queries allow different answers to $\Run_1$. And dropping all links
+would give the wrong decision.
+
+\hd{Both observations can be tested independently.}
+The alternating-color shadow just described is contained in the shadow
+of Section 6 with the same coloring for \emph{every} $a$. Indeed,
+discarding slots can only shrink $T_0,T_1$. Thus even an unbounded
+sequence of double columns of fixed difference occurs on both sides
+of the arithmetic decision. In particular neither the size of $D$ nor
+the extent of repeated differences alone explains the answer.
+\newpage
+\section{Scope and verification}
+\hd{Relation to Remark 3(iii).}
+The general equivalence used here is the four-vertex criterion
+for $h=\rh$ on arbitrary bases. This paper isolates a class on which
+the bounded length of an additive pattern decides that equivalence.
+The family test has no variable for an input challenge, its vertices,
+a cutoff for representations, or an exceptional set. Each membership
+query in $D$ at a fixed integer requires only finitely many membership
+queries in $A$.
+
+The proof does use the residue structure of the class. In Section 2
+it leaves one entire infinite progression and uses sufficient local
+constructions on pairs there. No exact test for failure at an individual
+row is used to get a clique. The inverse proof gives such a test later.
+It also permits a direct route to qualitative equality by analyzing
+individual rows. Our claim is that the graph proof works independently
+and gives a bound in the presence of arbitrarily many missing labels.
+We make no claim that every proof must use the graph.
+
+\hd{Lean guide.}
+The namespace below \co{Erdos338.Four} is \co{Pair}. These entry
+points all use the same definitions of order.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.39\linewidth}p{.55\linewidth}@{}}
+\toprule
+Source & What to inspect\\ \midrule
+\src{PairData.lean}{PairData}, \src{PairBasis.lean}{PairBasis}
+& The run, the family and the predicate on pairs.\\
+\src{PairGame.lean}{PairGame}, \src{PairPositive.lean}{PairPositive}
+& \co{Game.step}, \co{force}, \co{coverage}. Neither file imports
+the obstruction.\\
+\src{PairAlign.lean}{PairAlign}, \src{PairDecision.lean}{PairDecision}
+& \co{align}, then \co{inverse} using the obstruction
+from \src{PairOrders.lean}{PairOrders}.\\
+\src{PairRead.lean}{PairRead}, \src{PairParam.lean}{PairParam}
+& \co{exactOrders}, \co{Param.orders} and \co{Param.fortyOne}.\\
+\src{PairFamily.lean}{PairFamily}, \src{PairNoBound.lean}{PairNoBound}
+& \co{both} and \co{independentFailures}.\\
+\src{PairHidden.lean}{PairHidden}, \src{PairColor.lean}{PairColor}
+& \co{Param.hidden}, \co{Color.orders}, \co{Color.unlinked}.\\
+\src{PairNoise.lean}{PairNoise}, \src{PairContrast.lean}{PairContrast}
+& \co{Noise.unlinked}, \co{Noise.contrast}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two infinite sequences in \co{both} use shifts and growing thresholds.
+The additional comparison of distinct shadows for the single parameter
+at the end of Section 5 is written. The arithmetic order classification
+itself is formalized. See the \src{check-pairs.py}{focused replay}.
+
+\hd{References and credit.}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arith.} 37 (1980), 201--207, Remark 3(iii).
+J.~Lopez, \graphpaper{} (2026), \src{Four.lean}{Four.backward}.
+A question from the Erd\H{o}s Problem a Day reviewer motivated this test.
+Javi Lopez coordinated the project. OpenAI Codex (Astra) developed the
+proofs, Lean code and text. Er Magnific acknowledges Magnific's support.
+\end{document}

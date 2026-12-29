@@ -2,6 +2,12 @@
 
 [Main paper](paper.pdf) · [Lean statement](Decision.lean#L122-L131) · [Verification guide](CHECKING.md) · [Public runs](https://github.com/Javilop/erdos-338-restricted-order/actions/workflows/verify.yml) · [Bibliography and credit](#earlier-work-and-credit)
 
+[When pair sums decide the restricted order](papers/pairs.pdf) · [TeX](papers/pairs.tex) · [Decision](PairRead.lean) · [Direct graph proof](PairGame.lean) · [Hidden parameter](PairHidden.lean) · [Focused replay](check-pairs.py)
+
+For a class of order-three bases, equality holds exactly when a pattern of pair sums has bounded length. Excluding length k forces a four-clique on any 8k + 9 labels. The positive proof constructs the clique without first locating the failures. The converse is separate. Both answers occur infinitely often.
+
+In one subfamily a membership test recovers an unknown integer a ≥ 2. Powers of two give restricted order four, and all other integers give order three with 41 labels sufficient. [An arbitrary two-color choice](PairColor.lean) preserves the dichotomy, with 57 labels sufficient on the equality side. [Independent failure patterns](PairNoBound.lean) and [identical vertices with different pattern data](PairContrast.lean) test the scope. See the [verification notes](CHECKING.md#pair-sum-decision) and [finite checks](checks/pairs-check.py).
+
 [Uniform clique bounds without a uniform bound on exceptions](papers/shells.pdf) · [TeX](papers/shells.tex) · [Graph proof](ShellGraph.lean) · [Application](ShellSeeds.lean) · [Order-three examples](ShellExamples.lean) · [Focused replay](check-shell.py)
 
 A fixed prefix and a count of paired omissions per shell suffice for a graph bound independent of the scale. In the formalized order-three family, 60 inputs suffice even though arbitrarily many collision labels can lack distinct representations. Every pattern on the designated labels can occur with the very same marked set. The written paper extends the examples to all orders at least three, and gives a sharp threshold of nine for a second order-three family. The hypotheses already imply eventual coverage. The new conclusion is a uniform numerical bound via complementary pairs, independent of the number and location of failures. See [the scope of the Lean proof](CHECKING.md#quantitative-pair-sum-bound) and the [finite tests](checks/shell-check.py).

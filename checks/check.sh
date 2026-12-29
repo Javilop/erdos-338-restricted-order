@@ -27,4 +27,6 @@ echo "Checking checks/shell-check.py"
 python3 -IB checks/shell-check.py
 echo 'Checking checks/comparison-check.py'
 python3 -IB checks/comparison-check.py
+echo 'Checking checks/pairs-check.py'
+python3 -IB checks/pairs-check.py
 echo 'PASS all finite checks'

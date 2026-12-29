@@ -20,9 +20,9 @@ Both modes need Python 3.10+, Git and network access. The full check needs Lean 
 
 1. Download Iqbal's [exact revision](https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512). Compare all 16 entries in [sources.sha256](sources.sha256). These are the 11 Lean modules used here and the toolchain, Lake configuration and manifest, license and citation files. The original source files are used unchanged.
 2. Independently download the pinned [Formal Conjectures file](https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean). Check the digest, four order definitions and five statement texts modulo whitespace. The statements are the three numbered questions and the two finite-deletion variants. Compare the same equality statement directly with Four.eq_order after the single substitution of its answer reference. Check it verbatim modulo whitespace and compare the four definitions again in FCGraph.lean. Check sixteen altered texts are rejected. The catalogue supplies a placeholder for an answer. We supply the definition for equality in [Decision.lean](Decision.lean#L122-L131). No placeholder is imported.
-3. Check that the proof dependency graph is connected from [Audit.lean](Audit.lean) through 207 local modules, including the audit itself, and the 11 upstream modules. The 96 directly named Mathlib imports are counted separately. The source screen rejects selected unwanted constructs. The kernel and the dependency checks are what certify the formal statements.
-4. Verify the Lean revision, Mathlib and its eight pinned dependencies. Compile all 218 source modules in order with one thread. Warnings are fatal in local code. A placeholder warning is fatal throughout. The verifier checks 804 named axiom reports, in order, and rejects both a missing log and a deliberately corrupted dependency. The allowed set is `propext`, `Classical.choice`, `Quot.sound`.
-5. Check the 350 altered statements first inside Lean, then independently in a generated module with the expected-failure wrappers removed. Require a type mismatch at each predicted line with no additional errors. This detects accidental statement changes. A type mismatch on an altered target does not prove that the altered proposition is mathematically false.
+3. Check that the proof dependency graph is connected from [Audit.lean](Audit.lean) through 227 local modules, including the audit itself, and the 11 upstream modules. The 96 directly named Mathlib imports are counted separately. The source screen rejects selected unwanted constructs. The kernel and the dependency checks are what certify the formal statements.
+4. Verify the Lean revision, Mathlib and its eight pinned dependencies. Compile all 238 source modules in order with one thread. Warnings are fatal in local code. A placeholder warning is fatal throughout. The verifier checks 886 named axiom reports, in order, and rejects both a missing log and a deliberately corrupted dependency. The allowed set is `propext`, `Classical.choice`, `Quot.sound`.
+5. Check the 360 altered statements first inside Lean, then independently in a generated module with the expected-failure wrappers removed. Require a type mismatch at each predicted line with no additional errors. This detects accidental statement changes. A type mismatch on an altered target does not prove that the altered proposition is mathematically false.
 6. Run `leanchecker --fresh -v Audit` on the resulting environment.
 
 The public [project manifest](project.json) lists the versions, modules, audit names and control count. [SHA256SUMS](SHA256SUMS) covers the distributed files except itself. The workflow logs the exact checked commit.
@@ -103,3 +103,45 @@ For a focused replay with the pinned Mathlib built, use
 The script compiles 17 source files, including Four, in a new directory,
 checks two statements and nine axiom reports, and runs leanchecker with
 `--fresh`. It needs no other proof file from the upstream repository.
+
+## Pair-sum decision
+
+[Paper](papers/pairs.pdf) · [Source](papers/pairs.tex) · [Finite checks](checks/pairs-check.py)
+
+For the focused check use the same pinned environment as the shell check above.
+Run `lake env python3 /path/to/check-pairs.py /path/to/Erdos338/Defs.lean`.
+The script rebuilds 33 sources including the pinned definitions, checks the
+statements in an extra module, checks 27 axiom reports and runs
+`leanchecker --fresh` there. The complete job also checks agreement with
+the order definitions and answer slot in Formal Conjectures.
+
+In namespace `Erdos338.Four.Pair` the proof splits as follows.
+
+1. [PairData](PairData.lean), [PairBasis](PairBasis.lean) and
+   [PairPositive](PairPositive.lean) define the run, the basis and the shadow.
+   [PairRead](PairRead.lean) recovers the input from the basis and proves
+   `exactOrders`. The unbounded quantifiers of the general test are explicit.
+2. **Positive proof.** [PairRows](PairRows.lean) supplies constructions
+   on residues, leaving an entire progression. [PairPositive](PairPositive.lean)
+   proves the one-way pair certificate, uses [Game.clique](PairGame.lean)
+   for arbitrary labels, then invokes [Four.backward](Four.lean). Neither
+   the obstruction nor the inverse classification is in this import closure.
+3. **Converse.** [PairAlign](PairAlign.lean) identifies the two anchors
+   from the four-sum hypothesis. [PairDecision](PairDecision.lean) uses
+   [PairOrders](PairOrders.lean) to obtain an arbitrarily high missing
+   total from long runs. Only this direction needs four-sum uniqueness in Q.
+4. **Examples.** [PairFamily](PairFamily.lean) proves `both` using
+   [PairExamples](PairExamples.lean) and [PairPowers](PairPowers.lean).
+   The separate arithmetic subfamily has [explicit orders](PairParam.lean).
+   [PairRecover](PairRecover.lean) and [PairProbe](PairProbe.lean)
+   justify [the membership scan](PairHidden.lean) for an unknown parameter.
+   [PairColor](PairColor.lean) treats every coloring in the second subfamily.
+5. **Controls.** [PairNoBound](PairNoBound.lean) realizes arbitrary high
+   finite failure patterns at fixed primary sets and excluded length four.
+   [PairNoise](PairNoise.lean) and [PairContrast](PairContrast.lean) show
+   that the shadow can vary at fixed vertex set, and that losing all the
+   links can change the answer. These controls are separate from step 2.
+
+For the integer family, [the Python check](checks/pairs-check.py)
+includes an executable scan. Its promise concerns the input family.
+It need not terminate on an arbitrary basis.
