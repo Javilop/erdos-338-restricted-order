@@ -1,3 +1,4 @@
+import ShellExamples
 import BinaryComplete
 import BinaryFour
 import BinaryProbes
@@ -3444,4 +3445,53 @@ example : True := by
     @Erdos338.Binary.sharp_fixed
   fail_if_success
     have _changed : _target := @Erdos338.Binary.sharp_fixed
+  trivial
+
+#print axioms Erdos338.Four.Shell.Band.clique
+#print axioms Erdos338.Four.Shell.Band.passes
+#print axioms Erdos338.Four.Shell.Data.band
+#print axioms Erdos338.Four.Shell.Data.clique
+#print axioms Erdos338.Four.Shell.Data.passes
+#print axioms Erdos338.Four.Shell.Data.orders
+#print axioms Erdos338.Four.Shell.orderThree
+#print axioms Erdos338.Four.Shell.gapThree
+#print axioms Erdos338.Four.Shell.Example.marked_iff
+#print axioms Erdos338.Four.Shell.Example.same_marks
+#print axioms Erdos338.Four.Shell.Example.data
+#print axioms Erdos338.Four.Shell.Example.ordinary
+#print axioms Erdos338.Four.Shell.Example.uniform
+#print axioms Erdos338.Four.Shell.Example.pattern
+#print axioms Erdos338.Four.Shell.Example.distinct
+#print axioms Erdos338.Four.Shell.Example.arbitrary
+
+example {A : Set ℕ} {h q d L M k : ℕ} (a : Four.Shell.Data A h q d L M k) (x : ℕ → ℕ) (inc : StrictMono x) : True := by
+  let _target : Prop := Four.tetrahedron A h x (L + d + 2*q + 8*k + 7)
+  have _positive : Four.tetrahedron A h x (L + d + 2*q + 8*k + 8) :=
+    Four.Shell.Data.clique a inc
+  fail_if_success
+    have _changed : _target := Four.Shell.Data.clique a inc
+  trivial
+
+example {A : Set ℕ} {h q d L M k : ℕ} (a : Four.Shell.Data A h q d L M k) (o : HasOrder A h) (le : ∀ t, HasOrder A t → h ≤ t) : True := by
+  let _target : Prop := restrictedOrder A ≠ basisOrder A
+  have _positive : restrictedOrder A = basisOrder A :=
+    Four.Shell.Data.orders a o le
+  fail_if_success
+    have _changed : _target := Four.Shell.Data.orders a o le
+  trivial
+
+example (t : ℕ) (D : ℕ → Prop) (x : ℕ → ℕ) (inc : StrictMono x) : True := by
+  let _target : Prop := Four.tetrahedron (Four.Shell.Example.base t D) 3 x 59
+  have _positive : Four.tetrahedron (Four.Shell.Example.base t D) 3 x 60 :=
+    (Four.Shell.Example.uniform t D).1 x inc
+  fail_if_success
+    have _changed : _target := (Four.Shell.Example.uniform t D).1 x inc
+  trivial
+
+example (t i : ℕ) (D : ℕ → Prop) (it : i < t) : True := by
+  let _target : Prop := Four.Shell.Example.site t i + 17 ∈ resSumset (Four.Shell.Example.base t D) 3 ↔ D i
+  have _positive : Four.Shell.Example.site t i + 17 ∉ resSumset (Four.Shell.Example.base t D) 3 ↔ D i :=
+    (Four.Shell.Example.pattern D it).2
+  fail_if_success
+    have _changed : _target := (Four.Shell.Example.pattern D it).2
   trivial

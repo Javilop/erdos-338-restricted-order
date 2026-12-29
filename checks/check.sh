@@ -23,4 +23,6 @@ echo "Checking papers/binary-checks/poisson_checks.py"
 python3 -IB "papers/binary-checks/poisson_checks.py"
 echo "Checking papers/oracle-checks/oracle_checks.py"
 python3 -IB "papers/oracle-checks/oracle_checks.py"
+echo "Checking checks/shell-check.py"
+python3 -IB checks/shell-check.py
 echo 'PASS all finite checks'

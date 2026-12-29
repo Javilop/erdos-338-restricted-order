@@ -20,9 +20,9 @@ Both modes need Python 3.10+, Git and network access. The full check needs Lean 
 
 1. Download Iqbal's [exact revision](https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512). Compare all 16 entries in [sources.sha256](sources.sha256). These are the 11 Lean modules used here and the toolchain, Lake configuration and manifest, license and citation files. The original source files are used unchanged.
 2. Independently download the pinned [Formal Conjectures file](https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean). Check the digest, four order definitions and five statement texts modulo whitespace. The statements are the three numbered questions and the two finite-deletion variants. Compare the same equality statement directly with Four.eq_order after the single substitution of its answer reference. Check it verbatim modulo whitespace and compare the four definitions again in FCGraph.lean. Check sixteen altered texts are rejected. The catalogue supplies a placeholder for an answer. We supply the definition for equality in [Decision.lean](Decision.lean#L122-L131). No placeholder is imported.
-3. Check that the proof dependency graph is connected from [Audit.lean](Audit.lean) through 203 local modules, including the audit itself, and the 11 upstream modules. The 96 directly named Mathlib imports are counted separately. The source screen rejects selected unwanted constructs. The kernel and the dependency checks are what certify the formal statements.
-4. Verify the Lean revision, Mathlib and its eight pinned dependencies. Compile all 214 source modules in order with one thread. Warnings are fatal in local code. A placeholder warning is fatal throughout. The verifier checks 788 named axiom reports, in order, and rejects both a missing log and a deliberately corrupted dependency. The allowed set is `propext`, `Classical.choice`, `Quot.sound`.
-5. Check the 346 altered statements first inside Lean, then independently in a generated module with the expected-failure wrappers removed. Require a type mismatch at each predicted line with no additional errors. This detects accidental statement changes. A type mismatch on an altered target does not prove that the altered proposition is mathematically false.
+3. Check that the proof dependency graph is connected from [Audit.lean](Audit.lean) through 207 local modules, including the audit itself, and the 11 upstream modules. The 96 directly named Mathlib imports are counted separately. The source screen rejects selected unwanted constructs. The kernel and the dependency checks are what certify the formal statements.
+4. Verify the Lean revision, Mathlib and its eight pinned dependencies. Compile all 218 source modules in order with one thread. Warnings are fatal in local code. A placeholder warning is fatal throughout. The verifier checks 804 named axiom reports, in order, and rejects both a missing log and a deliberately corrupted dependency. The allowed set is `propext`, `Classical.choice`, `Quot.sound`.
+5. Check the 350 altered statements first inside Lean, then independently in a generated module with the expected-failure wrappers removed. Require a type mismatch at each predicted line with no additional errors. This detects accidental statement changes. A type mismatch on an altered target does not prove that the altered proposition is mathematically false.
 6. Run `leanchecker --fresh -v Audit` on the resulting environment.
 
 The public [project manifest](project.json) lists the versions, modules, audit names and control count. [SHA256SUMS](SHA256SUMS) covers the distributed files except itself. The workflow logs the exact checked commit.
@@ -91,3 +91,15 @@ The second command is optional. It typesets all manuscripts in a temporary direc
 ## Strictness and graph checks
 
 [The diagonal argument](SEPARATION.md) proves the separation results through ω. [ExplicitBasis.lean](ExplicitBasis.lean) gives one statement of the counterexample, including its exact orders. [FCGraph.lean](FCGraph.lean) isolates a proposed filled answer from a public fork. Its four definitions of order and its answer agree by definitional equality with the proved ones. The copied statement is proved with Four.eq_order. This extra file does not import the upstream catalogue or assume a proposed solution. The proof and the graph test are independent of all claims about descriptive complexity.
+
+## Quantitative pair-sum bound
+
+[ShellGraph.lean](ShellGraph.lean) constructs the six complementary edges.
+[ShellSeeds.lean](ShellSeeds.lean) uses two probes of the input set per index.
+[ShellTags.lean](ShellTags.lean) and [ShellExamples.lean](ShellExamples.lean)
+prove the order-three examples with arbitrary failure patterns.
+For a focused replay with the pinned Mathlib built, use
+`lake env python3 /path/to/check-shell.py /path/to/Erdos338/Defs.lean`.
+The script compiles 17 source files, including Four, in a new directory,
+checks two statements and nine axiom reports, and runs leanchecker with
+`--fresh`. It needs no other proof file from the upstream repository.

@@ -1,0 +1,475 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs,tikz,array}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Uniform clique bounds without a uniform bound on exceptions},
+ pdfauthor={Javi Lopez},pdfsubject={Erdos and Graham, Remark 3(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Uniform bounds}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 29 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rh}{\widehat h}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{{\small\ttfamily #2}}}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\medskip}
+\linespread{1.05}
+\raggedbottom
+\newcommand{\muA}{\mu_h(A)}
+\newcommand{\V}{V_h(A)}
+\newcommand{\C}{C_h(A)}
+
+\newcommand{\mk}{P}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Uniform clique bounds without a\\[3pt]
+uniform bound on exceptions\par}
+\medskip
+{\large Javi Lopez}\qquad{\small 29 December 2026}
+\end{center}
+\begin{abstract}
+For the four-vertex criterion for equality of additive orders, we bound
+the number of input labels needed by a finite prefix and counts of
+paired omissions in the basis. The bound is independent of the location
+of the omissions. For every order $h\ge3$, bases with the same prefix,
+the same marked blocks and the same density realize every pattern of
+failure on arbitrarily many designated inputs. The proof uses
+complementary pairs to produce six edges. A second bound, using binary
+residues, has sharp value nine at order three and the correct order of
+growth in $h$. The first bound and the order-three pattern construction
+are formalized in Lean.
+\end{abstract}
+
+\section{What the graph measures}
+Let $A$ be a set of positive integers. Its ordinary order is the least
+$h$ such that all sufficiently large integers are sums of at most $h$
+elements. The restricted order requires distinct summands. We follow
+\EG~\cite{EG} and the at-most convention of \cite{FC}. Let $\V$ denote
+the distinct sums at budget $h$, including zero. Let $\C$ denote totals
+of at most $h$ terms admitting a representation with a repeated term.
+
+On a finite challenge $X\subseteq\C$, form the graph on $\V$ in which
+distinct $u,v$ are joined if $u+v=x+y$ for different $x,y\in X$.
+Write $\muA$ for the least size forcing a $K_4$ on every challenge, or
+$\infty$ if none does. At the ordinary order, $\muA<\infty$ is equivalent
+to equality of the orders \cite{Four}. Direct use of the labels gives
+$\muA\le 4+|\C\setminus\V|$ when the difference is finite.
+
+\panel{\textbf{\color{teal}The separation.}
+For each $t$ we construct order-three bases of density $1/3$ with
+$t$ common collision labels. Every one of the $2^t$ patterns of
+membership in $V_3$ occurs. Sixty inputs always suffice, even when every designated label fails. The data used
+for this bound are identical across the patterns.}
+
+\hd{Scope.}
+The hypotheses below imply eventual distinct representability directly.
+The quantitative question is different. We seek a bound on $\muA$
+which survives when neither the count nor the last position of the
+exceptions is bounded across the class. We make no claim of an
+algorithm on arbitrary infinite inputs.
+
+\newpage
+\section{A bound from individual memberships of the basis}
+Choose integers $q\ge1$ and $d,L\ge0$. Require each member of
+$[d,d+2q-1]$ to be a sum of fewer than $h$ distinct members of
+$A\cap[1,L)$. Set $N=L+d+2q$. For $n\ge N$ put $r=n\bmod q$ and
+mark $n$ just when both probes miss:
+\[
+  \mk=\{n\ge N:n-r-d\notin A,\quad n-r-d-q\notin A\}.
+\]
+In this formula $r$ depends on $n$. An unmarked $n\ge N$ belongs to
+$\V$. Append the successful probe, which is at least $L$, to the
+prefix sum $d+r$ or $d+r+q$, respectively. A mark makes no prediction
+of failure.
+
+\begin{theorem}[Uniform graph bound]\label{th:main}
+Suppose $\mk\subseteq[M,2M]$ for some integer $M\ge2N$ and, for every
+integer $y>M$,
+\begin{equation}
+ \#\{z\in \mk:z\le y,\ y-M\le 8(z-M)\}\le k . \tag{1}\label{eq:shell}
+\end{equation}
+Then \emph{any} $N+8k+8$ distinct nonnegative labels force a $K_4$.
+In particular $\muA\le N+8k+8$, independently of $M$.
+\end{theorem}
+
+\begin{proof}
+Discard labels below $N$. Four unmarked labels work as vertices.
+Otherwise at least $8k+5$ marks remain. Choose at least $4k+3$ of one
+parity and take their maximum $y=M+Y$ with $Y>0$. By (1), at least
+$3k+3$ chosen labels have offsets from $M$ at most $Y/8$.
+Fix two such offsets $a,b$ and vary a third, $c$, over at least
+$3k+1$ remaining choices.
+
+For $x_1,\ldots,x_4=M+a,M+b,M+c,M+Y$, respectively, set
+$R=x_1+x_2+x_3+x_4$ and $u_i=R/2-x_i$. These are distinct integers.
+The value $u_4=M+(a+b+c-Y)/2$ is below $M$ and at least
+$M-Y/2\ge N$. The other three offsets from $M$ are
+\[
+  (Y-a+b+c)/2,\qquad (Y+a-b+c)/2,\qquad (Y+a+b-c)/2 .
+\]
+They lie between $7Y/16$ and $5Y/8$, in the shell (1) at $y$. Each
+is injective in $c$, so at most $3k$ choices fail. For a surviving
+choice all four vertices lie in $\V$ by the prefix construction.
+The six edges come from the complementary pairs
+\begin{equation}
+ u_i+u_j=R-x_i-x_j=x_\ell+x_p,\qquad
+ \{i,j,\ell,p\}=\{1,2,3,4\}. \tag{2}\label{eq:flip}
+\end{equation}
+No label in the selected quartet was required to be a vertex.
+\end{proof}
+
+\hd{The role of the scale.}
+The crude cutoff $2M+1$ would give a bound depending on $M$.
+Theorem~\ref{th:main} removes $M$ entirely from the budget. The proof
+never queries a distinct representation of a marked label.
+
+\newpage
+\section{The same marks, arbitrary failures}
+\begin{theorem}[Order three]\label{th:60}
+For every $t\ge1$ there are $t$ distinct common collision labels and
+$2^t$ bases of order three with the same prefix below $13$, marked set
+and density. Every failure pattern on the labels occurs. Every set of
+$60$ distinct nonnegative labels forces a four-clique for each basis.
+\end{theorem}
+\begin{proof}
+Put $M=3\cdot16^{t+2}$, $b_i=M+3\cdot16^{i+1}$ for $0\le i<t$.
+Fix any $E\subseteq\{0,\ldots,t-1\}$. Start with the tags $1,4,10$
+and every positive multiple of three. At $b=b_i$ remove
+\[
+ b+3,\qquad b+6,\qquad
+ \begin{cases}b+12&i\in E,\\ b+18&i\notin E.\end{cases}
+\]
+The remaining set $A_E$ has density $1/3$. Its ordinary order is
+three. The tail of multiples and up to two ones suffice, whereas two
+summands reach residue two only by using two tags.
+
+Use $q=3,d=9,L=13$. The prefix supplies $9,10,1+10,12,1+12,4+10$.
+The only adjacent omissions on the progression of multiples are
+$b+3,b+6$. Thus $N=28$ and $\mk$ is precisely the union of the
+three-point blocks $[b_i+15,b_i+17]$. Each lies in $[M,2M]$.
+The least distance of the next block from $M$ exceeds eight times the
+largest distance of the preceding block, since $16v+15>8(v+17)$
+for $v\ge48$. Each shell meets at most one block. Theorem~\ref{th:main}
+gives $28+8\cdot3+8=60$ for every $E$.
+
+Now examine $x_i=b_i+17$. It is always $1+1+(b_i+15)$.
+A distinct representation must use two tags, whose sums are $5,11,14$.
+The necessary third terms are $b_i+12,b_i+6,b_i+3$, respectively.
+Consequently $x_i\notin V_3(A_E)$ exactly when $i\in E$.
+\end{proof}
+
+\hd{A quartet with all four labels missing.}
+Take $t=4$ and all four bits set. The table subtracts $M$ from every
+entry, including the vertices.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$i$ & $0$ & $1$ & $2$ & $3$\\
+\midrule
+\color{rust}Input $x_i-M$ & 65 & 785 & 12\,305 & 196\,625\\
+\color{teal}Vertex $u_i-M$ & 104\,825 & 104\,105 & 92\,585 & $-91\,735$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All vertices are above $N$ and outside the marked blocks. For instance,
+$u_2+u_3=2M+850=x_0+x_1$. Equation (2) gives the other five edges.
+The least forcing size need not be $60$. In fact, the binary argument in Section~6 gives an upper bound of nine for these cores. Their gap starts are $b_i/3$ and can split only at bits $4(i+1)$.
+
+\newpage
+\section{Arbitrary patterns at every order}
+We extend the construction using a set of small elements in one
+nonzero residue class. Throughout this section $h\ge3$. Write
+\[
+ T=\{0,1\}\cup\{3j:1\le j\le h-2\},\qquad
+ S=\sum_{j\in T}j=1+3\binom{h-1}{2}.
+\]
+For $0\le r<h$ let $s_r$ be the sum of the $r$ smallest indices in $T$.
+
+\begin{theorem}\label{th:all}
+At each $h\ge3$ and every $t\ge1$ there are $2^t$ bases of ordinary
+order $h$ realizing all failure patterns on $t$ common collision
+labels. Their density is $1/h$, their counting functions differ by
+at most one at each argument, and the same prefix and marked set give
+$\muA\le 2hS+9h+9$ throughout.
+\end{theorem}
+\begin{proof}
+Set $D=S+3$, $Q=D16^t$, $M=hQ$, $b_i=Q+D16^i$ for $0\le i<t$.
+This time $b_i$ is an index, not a basis element. At each $b=b_i$
+delete from the positive integers the indices
+\[
+ b+1,\quad b+2,\quad b+1+3j\ (1\le j<h-2),\qquad
+ \begin{cases}
+ b+1+3(h-2)&i\in E,\\
+ b+3+3(h-2)&i\notin E.
+ \end{cases}
+\]
+Call the remaining index set $B$ and put
+$A=\{hb:b\in B\}\cup\{1+hj:j\in T\}$. The final deletion moves by
+two steps and no neighboring center interferes. This gives the
+counting assertion. The tail of multiples and repeated ones give
+ordinary order at most $h$. Reaching residue $h-1$ with fewer terms
+requires $h-1$ tags and gives only finitely many totals.
+
+Choose $q=h$, $d=h(S-1)$ and $L=hS+1$, so $N=2hS+h+1$.
+To produce $hu+r$ with $u=S-1,S$ using fewer than $h$ terms below
+$L$, take all tags except index $1,0$, respectively, if $r=h-1$.
+For $0\le r\le h-2$ take the first $r$ tags and $h(u-s_r)$.
+Here $1\le u-s_r\le S$ and the index prefix is intact.
+
+The only consecutive omissions are $b_i+1,b_i+2$. Hence $\mk$
+consists of the blocks $[h(b_i+S+1),h(b_i+S+2)-1]$. They lie in
+$[M,2M]$ with $M\ge2N$ and each shell meets at most one block,
+since $8D16^i>7S+15$. Theorem~\ref{th:main} applies with $k=h$.
+
+The last label $x_i=h(b_i+S+2)-1$ of each block is a collision.
+Take the tags except index $0$, replace index $1$ by another $3$,
+and add $h(b_i-1)$. Distinct terms would require $h-1$ tags.
+Omitting index $j$ forces the multiple $h(b_i+1+j)$. Exactly the
+choice $j=3(h-2)$ can work, and it works precisely for $i\notin E$.
+\end{proof}
+
+
+\newpage
+\section{A larger class and a sharper bound}
+\hd{Freedom beyond the examples.}
+Keep the prefix and allow arbitrary additional deletions of multiples
+above it, subject to creating no new pair of consecutive missing
+indices. Independently allow any further elements congruent to $1$
+modulo $h$ above $L$, with counting function $o(X^{1/(h-1)})$.
+The probes still test only multiples. Their joint failure set and the
+bound of Theorem~\ref{th:all} are unchanged, without any condition on
+which marked labels have distinct representations. The prefix gives
+ordinary order at most $h$. At most $h-1$ terms in residue $h-1$ must
+all be tags and yield only $o(X)$ totals up to $X$. Thus the order is
+still $h$. The deletions can have positive density, and the extra tags
+need not be finite. The same argument applies to the order-three
+examples. Changes above the last designated label preserve all the
+prescribed answers. In particular, even complete knowledge of the set of joint probe failures need not distinguish a label that is a vertex from one that is not.
+
+\hd{A second shape of the omissions.}
+A shell count can be large if marks are concentrated. We give a
+different certificate for such families. For a finite set $H$ of
+integers consider the residue classes modulo $2^j$ meeting $H$ at
+depth $j\ge0$. Say a class \emph{splits} when both lifts modulo
+$2^{j+1}$ occur. The parent of a class at positive depth is its
+reduction modulo $2^{j-1}$.
+
+\begin{lemma}[Binary splits]\label{lem:bits}
+Suppose all nonnegative integers outside $F\cup H$ are vertices.
+Assume $f\ge0$, $F\subseteq[0,f]$, $H\subseteq[U,W]$, $3U-W>2f$,
+all members of $H$ agree modulo $4$, and no splitting class of $H$
+has a splitting parent. Then $8+|F|$ distinct nonnegative labels
+force a four-clique.
+\end{lemma}
+\begin{proof}
+Unless four labels are already vertices, at least five belong to
+$H$. Take the least bit $j$ at which these five differ, numbering
+from zero. Thus $j\ge2$. Choose four with three on one side of the
+split and one on the other. If $v$ is their common residue modulo
+$2^j$, then $R=\sum x_i\equiv4v+2^j\pmod{2^{j+1}}$.
+Their four reflections $u_i=R/2-x_i$ satisfy
+\[
+ u_i\equiv v+2^{j-1}\pmod{2^j}.
+\]
+This is the absent child of the nonsplitting parent. Hence $u_i\notin H$.
+Also $u_i\ge(3U-W)/2>f$. The vertices are distinct, and (2) gives
+the six edges.
+\end{proof}
+
+\hd{Invariance.}
+For positive $a$ and any $c$, a first difference at bit $j$ shifts
+to bit $j+\nu_2(a)$ under $x\mapsto ax+c$. The residue partitions
+are therefore preserved up to this shift, including the condition on
+successive splits.
+
+\newpage
+\section{A sharp nine and the dependence on the order}
+Keep $T,S,s_r$ from Section~4. Take $B$ containing $[1,S+6]$, with no
+three consecutive omissions. Let
+\[
+ P_0=\{b\in B:b+1,b+2\notin B\},\qquad
+ A_0=\{hb:b\in B\}\cup\{1+hj:j\in T\}.
+\]
+Suppose $P_0\subseteq[Q,2Q]$ for $Q\ge100$, in one class modulo $4$
+and with no splitting class having a splitting parent. Assume
+$B$ contains $b-1$ for each $b\in P_0$.
+
+\begin{theorem}\label{th:sharp}
+The ordinary order of $A_0$ is $h$. For every $A\supseteq A_0$,
+\[
+ \mu_h(A)\le 8+\sum_{r=0}^{h-1}s_r .
+\]
+At order three this gives nine, attained with arbitrarily many
+failures. On the cores $A_0$ the dependence on $h$ is $\Theta(h^3)$.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+Every positive integer is in $B$ or a sum of two different members.
+For $u>6$ at least two of $u-1,\ldots,u-6$ are in $B$. Choose one
+with $u-j\ne j$ and use $j\in[1,6]$. For $u\le6$ use the prefix.
+
+Put $F=\{hu+r:0\le r<h,\ 0\le u<s_r\}$. For $r\le h-2$, $u\ge s_r$,
+use the first $r$ tags and up to two multiples. For $r=h-1$ and
+$s_r\le u\le S$ the first $r$ tags and the index prefix suffice.
+For $r=h-1$ and $u>S$ omit tag index $0$ or $1$. One choice works
+unless both $u-S$ and $u-S+1$ are absent from $B$. Then $b=u-S-1$
+lies in $P_0$ by the run restriction and the prefix. Thus every
+integer outside $F$ and
+\[
+ H=\{h(b+S+2)-1:b\in P_0\}
+\]
+is a vertex, without inspecting the remaining tags at high candidates.
+Writing $K=h(S+2)-1$, the interval $[hQ+K,2hQ+K]$ has
+$(3U-W)/2=hQ/2+K>\max F$. Lemma~\ref{lem:bits} applies by invariance.
+This argument uses only the core and works on arbitrary inputs,
+so it persists under enlargement.
+
+On the core every high candidate is an ordinary total by the
+repeated tag and $h(b-1)$ from Section~4. For a low value use $r$
+copies of $1$ and the multiple $hu$ if $u>0$. The residue $h-1$
+again rules out smaller ordinary order.
+\end{proof}
+
+\hd{Cubic lower bound.}
+For $h\ge6$ take $q=\lfloor h/6\rfloor$, $J=\binom{2q}{2}$.
+The $q\lceil J/2\rceil$ labels $hu+r$ with $2q\le r<3q$ and
+$0\le u<\lceil J/2\rceil$ are collisions by the low-value construction.
+Every pair sum is below $hJ$ and has residue in $[4q,6q-2]$.
+A vertex below $hJ$ must have residue below $2q$, since $s_{2q}\ge J$.
+No edge is possible. Indeed $s_r=1+3\binom{r-1}{2}$ for $2\le r<h$, giving upper bound $8+(h-2)+3\binom{h-1}{3}$.
+
+
+\newpage
+\section{Why eight labels can fail}
+Fix $h=3$, $p\ge3$, $\Delta=128$ and $Q=\Delta8^p$. Use the centers
+\[
+ b=Q+\Delta\sum_{j=0}^{p-1}\epsilon_j8^j,\qquad
+ \epsilon_j\in\{0,1\}.
+\]
+After every center omit $b+1,b+2$, and either $b+4$ or $b+6$,
+from the positive indices to form $B$. The starts $P_0$ are precisely
+the centers. Splits occur only at bits $7+3j$ and all the hypotheses
+of Theorem~\ref{th:sharp} hold. Call the word selected if the
+third deletion is $b+4$. By the tag-pair argument of Section~3 its
+label $3b+17$ fails exactly for a selected word. There can therefore
+be $2^p$ high failures, of order $Q^{1/3}$.
+
+Suppose the selected words contain a product of two choices on each of
+three disjoint coordinate blocks, with other coordinates fixed.
+Select the four high labels corresponding to $000,011,101,110$
+in these choices. Each selected word uses the first or the second choice in each block. Their reflections are the other four corners,
+since at each digit each choice occurs twice. All eight are missing
+vertices. We use only the four displayed choices as high inputs.
+
+\hd{Uniqueness of four-sums.}
+Adjoin the missing label $2$. Sums of four of these five labels, with
+repetition, determine the multiset of summands. Indeed subtract $2$
+from each term. The positive values lie in $[D,D+E]$ with
+$D=3Q+15$ and $E<3Q/7$. The intervals $[jD,j(D+E)]$, $0\le j\le4$,
+are disjoint. Subtract $jD$ and divide by $3\Delta$. There are no
+carries in base eight. A digit distinguishing the choices in each
+block gives the number using the second choice, directly or by
+subtraction from $j$. These three counts are the three pairwise sums
+of the multiplicities of $011,101,110$. They determine all four
+multiplicities. Now adjoin three labels $9v$ with $v\in B$, each
+greater than four times the previous maximum. Uniqueness persists.
+All eight inputs are collisions, the last three by tripling $3v$.
+
+\hd{Rigidity.}
+For a clique, the three pairs of opposite edges each have total weight
+equal to the vertex sum $R$. Uniqueness forces one common multiset
+of four labels. The three partitions are different since edges in
+different opposite pairs meet and have different weights. Thus the
+labels are distinct and all three pairings occur. At a vertex $u$
+the incident pairs select one edge of each pairing, hence form a star
+centered at some label $x$, or a triangle omitting $x$. Their weights
+sum to $R+2u$, respectively $R+2x$ or $2(R-x)$. This forces the
+original four labels or their reflections as the whole vertex set.
+
+Only three inputs are vertices. Reflection using a large added label
+gives a negative value, using $2$ and three odd high labels gives
+half-integers, and using the selected four gives the missing corners.
+There is no clique. This proves sharpness in Theorem~\ref{th:sharp}.
+
+\newpage
+\section{Checks, scope and credit}
+\hd{Robustness of the lower bound.}
+For $p\ge15$, selecting \emph{any} half of the words suffices for the
+product used on the preceding page. Split the digits into three blocks
+of at least five digits. In a product of a factor of size $n$ and a
+remaining space, two different slices of a set of density $\delta$
+have intersection of relative size at least
+\[
+ f_n(\delta)=\frac{n\delta^2-\delta}{n-1}.
+\]
+Indeed, if a point in the remaining space belongs to $r$ slices, the
+average of $r(r-1)$ is at least $(n\delta)^2-n\delta$. Divide by
+$n(n-1)$. For $n\ge32$, $f_n\ge f_{32}$, increasing on the range
+used here. Two successive choices give densities at least $15/62$
+and $f_{32}(15/62)>1/32$. The last factor thus contains at least two
+remaining choices, as required.
+
+\hd{Formal scope.}
+The Lean files use the definitions of \cite{Iq} and the graph of
+\cite{Four}. The public entry points are as follows.
+\begin{center}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.63\linewidth}@{}}
+\toprule
+Source & What is checked\\
+\midrule
+\src{ShellGraph.lean}{ShellGraph.lean} &
+\code{Band.clique} constructs all six edges for arbitrary increasing
+inputs and the displayed budget.\\[4pt]
+\src{ShellSeeds.lean}{ShellSeeds.lean} &
+\code{Data.clique} proves Theorem~\ref{th:main} from membership data.
+\code{Data.orders} applies the graph equivalence at the least ordinary order.\\[4pt]
+\src{ShellTags.lean}{ShellTags.lean} &
+\code{orderThree} and \code{gapThree} check the residue argument.\\[4pt]
+\src{ShellExamples.lean}{ShellExamples.lean} &
+\code{Example.arbitrary} checks the common prefix and marks, budget
+$60$, order three, order equality and every prescribed bit in
+Theorem~\ref{th:60}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Density in Theorem~\ref{th:60} follows from finite modification.
+Sections 4--8 are written arguments. The
+\src{check-shell.py}{focused replay} rebuilds the graph dependencies.
+The \src{checks/shell-check.py}{finite checks} exercise examples and
+obstructions independently. Neither the finite checks nor the uniform
+bounds assert an optimal budget for arbitrary bases.
+
+\hd{Contributions.}
+Javi Lopez coordinated the project. Astra (OpenAI Codex) developed the
+proofs, wrote the Lean files and tests, and drafted the manuscript.
+The project \emph{Er Magnific} acknowledges Magnific's support.
+
+\begingroup\linespread{1.00}\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{EG} P. Erd\H{o}s and R. L. Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arith.} 37 (1980), 201--207, Remark 3(iii).
+\bibitem{FC} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean\#L105-L118}{Formal Conjectures, Erd\H{o}s 338, equality of orders}.
+\bibitem{Iq} R. Iqbal, \href{https://github.com/abdulrahimiqbal/erdos338-complete/blob/07b506a8eb99095f154b56002b11b180aa406512/Erdos338/Defs.lean}{Definitions of additive orders in Lean}, 2026.
+\bibitem{Four} J. Lopez,
+\href{https://github.com/Javilop/erdos-338-restricted-order/blob/139857318506e4c6705047d53fecdbdfc9b9e2f2/papers/four-vertices.pdf}{Four vertices detect equality of additive orders}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
