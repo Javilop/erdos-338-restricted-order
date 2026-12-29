@@ -1,0 +1,295 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs,tikz,array}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Same counts, different clique thresholds},
+ pdfauthor={Javi Lopez},pdfsubject={Erdos and Graham, Remark 3(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Clique thresholds}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 29 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rh}{\widehat h}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{{\small\ttfamily #2}}}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\medskip}
+\linespread{1.02}
+\raggedbottom
+\newcommand{\muA}{\mu_h(A)}
+\newcommand{\V}{V_h(A)}
+\newcommand{\C}{C_h(A)}
+
+\newcommand{\mk}{P}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\brief}{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/2c1c4ed0471b75b7eab8b3b53a72ac62c4ab56f6/papers/shells.pdf}{\emph{Uniform clique bounds}}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Same counts, different clique thresholds\par}
+\medskip
+{\large Javi Lopez}\qquad 29 December 2026
+\end{center}
+
+\noindent
+Consider an additive basis of order three. How much does the
+\emph{location} of its exceptional totals matter to the graph test for
+equality of orders? We compare two bases with the same number of
+exceptions, the same first and last exceptions and the same cutoff.
+In one case eight labels always suffice. In the other, even a thousand
+can fail. This separation is unbounded.
+
+\section{The statistic being compared}
+For $A\subseteq\mathbb Z_{>0}$ let $V$ consist of sums of at most three
+distinct members, including zero. A \emph{collision} is a total of at
+most three terms of $A$ admitting a repetition. Given a set $X$ of distinct
+labels, join different $u,v\in V$ when
+\[
+ u+v=x+y\qquad (x,y\in X,\ x\ne y).
+\]
+Write $\mu(A)$ for the least input size forcing a four-clique for every
+choice of that many collision labels. The following upper bounds even
+allow arbitrary nonnegative labels.
+
+\panel{\textbf{\color{teal}Theorem.}
+For each $t\ge4$ there are bases of ordinary and restricted order three,
+both of density $1/3$, for which the following table holds.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& Spaced & Crowded\\
+\midrule
+Missing totals at budget three & $2t+1$ & $2t+1$\\
+Marked integers & $6t$ & $6t$\\
+Least forcing size $\mu$ & $8$ & $t+5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two bases agree outside one band $[M,2M]$. One may also
+make their entire sets of marks identical, retaining both exact
+thresholds and exception counts. The common mark count then changes.}
+
+\hd{Implication for the shell bound.}
+For fixed prefix data, Theorem~1 of \brief{} gives an upper bound
+linear in the maximum number $k$ of marks per shell, independently of
+$M$. The crowded example has $k\le6t$ and $\mu>t$. Thus sublinear
+dependence on $k$ is impossible. The band still suffices for eventual
+distinct representability. Our question concerns the uniform graph
+bound.
+
+\newpage
+\section{Two arrangements of the same number of failures}
+Put $s=2t$ and $M=3\cdot16^{s+2}$. The center sets are
+\[
+\begin{aligned}
+ G&=\{M+48\cdot16^i:0\le i<s\},\\
+ B&=\{M+48+48j:0\le j\le 2t-2\}\cup\{\max G\}.
+\end{aligned}
+\]
+They have size $s$ and identical endpoints. For each $C=G,B$ take
+$U=C$ for the table or $U=G\cup B$ for the common marks.
+In both versions start with $1,4,10$ and all positive multiples of
+three. For each $b\in U$ remove
+\[
+ b+3,\qquad b+6,\qquad
+ \begin{cases}
+ b+12 & b\in C,\\
+ b+18 & b\notin C.
+ \end{cases}
+\]
+The remaining set $A_C$ has ordinary order three. Two terms in
+residue two would have to be two tags. Three terms suffice eventually
+by the tail of multiples and up to two ones. The changes are confined
+to $[M,2M]$. In the common version the two counting functions differ
+by at most one everywhere, since the intervals $[b+12,b+18]$ are disjoint.
+
+\hd{Marks.}
+For $n\ge28$, put $v=n-(n\bmod 3)$. Mark $n$ when both $v-9$ and
+$v-12$ are absent. The spacing of centers is at least 48. Hence the
+only adjacent omissions on the progression are $b+3,b+6$, and the
+marks are precisely the blocks $[b+15,b+17]$ for $b\in U$.
+For $U=G$, every shell $Y/8\le n-M\le Y$ with $Y>0$ meets
+at most one block. For $U=B$, some shell contains the last $t$
+progression blocks. Thus the local counts distinguish the two
+arrangements in the table.
+
+\hd{Actual exceptions.}
+Every nonnegative multiple of three belongs to $V$ using at most
+two terms. Indeed, each omitted multiple $b+j$ splits into the distinct
+members $b$ and $j$. Adding the tag 1 covers residue
+one. In residue two the possible distinct tag-pair sums are $5,11,14$.
+The values $5,8,11$ are $1+4$, $1+4+3$ and $1+10$. At $14$ use $4+10$. Above $14$, simultaneous
+failure using $11,14$ requires the adjacent omissions, hence the target
+$b+17$. Using $5$ now requires $b+12$. Consequently
+\[
+ \mathbb N_0\setminus V=\{2\}\cup\{b+17:b\in C\}.
+\]
+All these failures are collisions, since $b+17=1+1+(b+15)$.
+The value 2 is $1+1$. This gives restricted order three.
+
+\hd{Why the first bound needs no such list.}
+The prefix below 13 supplies $9,10,11,12,13,14$ in fewer than three
+distinct terms. Thus the original shell theorem applies already at
+the marks step. For $U=G$ it gives $28+8\cdot3+8=60$ before any
+analysis of which labels fail. We computed the list here to compare
+the two actual thresholds.
+
+\newpage
+\section{Upper bounds by reflection}
+For four distinct labels of even total $R$, put $u_i=R/2-x_i$.
+Whenever all four belong to $V$, we have all six edges, since
+\[
+             u_i+u_j=x_\ell+x_m
+             \qquad(\{i,j,\ell,m\}=\{1,2,3,4\}).
+\]
+Call a failure other than 2 a high failure. It is odd. For four high
+failures write $x_i=M+17+d_i$ with increasing $d_i$. All $d_i\le M/16$.
+If $d_4>8d_3$, the reflection of the largest lies strictly between
+2 and $M+17$. The three remaining reflected offsets from $M+17$
+are strictly between $7d_4/16$ and $5d_4/8$.
+
+\hd{Spaced case.}
+Any four high failures provide these inequalities. Every smaller
+failure offset is at most $d_4/16$. Thus all four reflections are
+vertices. Among eight labels either four are vertices or at least
+four are high failures, proving $\mu(A_G)\le8$.
+
+\hd{Crowded case.}
+Write $p=M+65$ and $q=p+96(t-1)$. The high failures are
+\[
+          p+48j\quad(0\le j\le2t-2),\qquad \max G+17 .
+\]
+The distant endpoint together with any three progression terms
+works by the same reflection, since $48(2t-1)<48\cdot16^{2t-1}/8$.
+Any $t+1$ progression terms include both index parities, with at
+least three of one parity. Choosing three of that parity and one of
+the other gives four reflections congruent to $p+24$ modulo 48,
+all greater than 2. Hence a challenge without a clique contains at
+most $t$ high failures, possibly 2, and at most three vertices.
+This proves $\mu(A_B)\le t+5$.
+
+\hd{A triangle obstruction.}
+Consider the $t$ collision labels
+\[
+                   X=\{p+96j:0\le j<t\}.
+\]
+These alone cannot even give a triangle. If $a<b<c$ formed one,
+then $a+b\ge2p$ and $b+c\le2q$ would imply $p\le b\le q$.
+Also $2b=(a+b)+(b+c)-(a+c)\equiv2p\pmod{96}$. Thus $b$ is a
+high failure, a contradiction. This proves the claimed linear
+obstruction independently of the exact lower bounds below.
+
+\newpage
+\section{Completing the lower bounds}
+Adjoin to 2 three even collision vertices $H_1,H_2,H_3$, each
+larger than $2M$ and four times the preceding maximum, starting
+with $H_1>4(\max G+17)$. Take $H_i=9v_i$ with $v_i$ even and $3v_i$
+in the tail. Call these four labels the extras.
+
+\hd{Rigidity.}
+Choose a witnessing label pair on each edge of a four-clique.
+Each opposite pair of edges has weight sum equal to the vertex
+total $R$. If the three resulting label multisets coincide, the
+vertices are the four labels or their reflections. Indeed the three
+partitions into pairs must be different, as edges in different
+opposite pairs meet and have different weights. Thus the four
+labels are distinct. The three pairs at one vertex form a star or
+a triangle on the labels. Their weights sum to $R+2x$ or $2(R-x)$
+for one label $x$, placing the vertex at $x$ or $R/2-x$.
+Its incident edges force the other three.
+
+\hd{Spaced lower bound.}
+Use the four extras and any three high failures.
+Four-term sums determine their multisets. Decode the $H_i$ in
+decreasing order by size. After subtracting 2 per remaining term,
+the positive values lie in $[M+15,M+15+M/16]$, determining their
+number. Subtract the common part and divide by 48. Base sixteen
+recovers the multiplicities without carries. Rigidity applies.
+Only three labels are vertices. Any quartet using a huge label has
+a negative reflection. The one remaining quartet has odd total.
+Thus seven labels can fail.
+
+\hd{Forced use of all six complementary pairs.}
+Take as inputs \emph{all} $2t$ high failures of $A_G$. The same
+base-sixteen argument gives unique four-term sums on this entire set,
+hence also unique two-term sums. By rigidity every clique comes from
+four labels or their reflections. None of the labels is a vertex.
+Thus every clique must use the four reflections, and each of its six
+edges has exactly the complementary label pair as witness. This
+holds for arbitrarily large challenges.
+
+\hd{Crowded lower bound.}
+Use $X$ together with the four extras. Decode the huge labels as before. Since $4(q-p)<p-2$, subtracting
+2 from each remaining term determines the number from $X$ and
+therefore the multiset of extras in every opposite pair. A repeated extra
+would be on all six edges. A second kind of extra would then force
+at least three edges of equal weight, impossible since they must
+be disjoint. With no second kind all six weights are odd, which is
+impossible on a triangle. Thus the extras used are distinct.
+
+Zero extras are excluded by the triangle obstruction. With one,
+three edge weights are odd, one per opposite pair. Vertex parities
+force them to form a star, leaving a triangle from $X$.
+With three or four extras the whole multiset is determined, since
+at most one term from $X$ remains. Rigidity excludes both possibilities
+as in the spaced case.
+
+\newpage
+\section{The two-extra case and verification}
+Suppose two different extras $e,f$ occur. Some edge must use
+both, since otherwise all six weights are odd. Write
+\[
+             a+b=e+f,\qquad c+d\in X+X
+\]
+for the corresponding opposite edges. Each other edge uses one
+extra and one term of $X$. Indeed a second edge of weight $e+f$
+would meet the first. The edges $a+c,a+d$ must use the same extra.
+Otherwise
+\[
+ |c-d|\ge |e-f|-(q-p)>2q,
+\]
+contradicting $c+d\le2q$ and nonnegativity. Thus
+$|c-d|\le q-p$ and $c-d\equiv0\pmod{96}$. Combining this with
+$c+d\equiv2p\pmod{96}$ gives $c,d\equiv p\pmod{48}$.
+Their average is in $[p,q]$ and their distance is at most $q-p$,
+so at least one lies in $[p,q]$. That vertex is missing.
+This excludes a clique on $t+4$ labels and completes the proof.
+
+\panel{\textbf{\color{teal}What the comparison isolates.}
+For every $t$ the band bounds the last failure and both bases have
+exactly $2t+1$ failures. Neither observation can explain why a fixed
+budget suffices for one entire family. The six complementary sums
+give that budget. Conversely, already three edges exclude every
+clique on $X$ for the other family.}
+
+\hd{Formal scope.}
+The Lean comparison uses $U=C$. It proves the common exterior,
+the two orders, both counts in the table, sufficiency of eight and
+failure at $t$. The precise lower bound eight, the exact $t+5$ and
+the common-mark extension are written proofs. Finite tests of the
+obstructions are separate. The question of whether the general
+criterion answers Remark 3(iii) remains a matter of mathematical
+judgment.
+
+\hd{References and credit.}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arith.} 37 (1980), 201--207, Remark 3(iii).
+J.~Lopez, \brief{} (2026), Theorems 1--2 and the rigidity argument
+in Section 7. Javi Lopez coordinated the project. OpenAI Codex (Astra)
+developed the proofs, implementation and text. Er Magnific acknowledges
+Magnific's support.
+\end{document}

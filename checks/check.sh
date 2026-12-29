@@ -25,4 +25,6 @@ echo "Checking papers/oracle-checks/oracle_checks.py"
 python3 -IB "papers/oracle-checks/oracle_checks.py"
 echo "Checking checks/shell-check.py"
 python3 -IB checks/shell-check.py
+echo 'Checking checks/comparison-check.py'
+python3 -IB checks/comparison-check.py
 echo 'PASS all finite checks'
