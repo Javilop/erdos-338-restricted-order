@@ -4,6 +4,10 @@
 
 [Sparse translates and the restricted order](papers/shift.pdf) · [TeX](papers/shift.tex) · [Order criterion](ShiftDecision.lean) · [Four queries](ShiftOptimal.lean) · [No finite estimator](ShiftSeparation.lean) · [Focused replay](check-shift.py)
 
+[Eight comparison statements](https://github.com/Javilop/erdos-338-shift/blob/dd711fc3c82de5c9d548ee1f7deecf2a974214ed/Challenge.lean) · [Proofs](https://github.com/Javilop/erdos-338-shift/blob/dd711fc3c82de5c9d548ee1f7deecf2a974214ed/Solution.lean) · [Source revision](https://github.com/Javilop/erdos-338-restricted-order/tree/166a19a1adab02eace4f1ba7e9d4a89fefbd63ba)
+
+Javi Lopez coordinated this note dated 30 December 2026. OpenAI Codex (Astra) developed the proofs, Lean code and text. The eight statements include a covering implication for arbitrary sets.
+
 For an order-three family, equality is equivalent to a finite lower limit of counts along translates of one column of missing elements. The [periodic case](ShiftFinite.lean) uses one finite count on the comb. Both answers occur infinitely often. Even a single count at most r forces a four-clique on any 2r + 9 labels in its prefix. This local conclusion also holds on prefixes of some order-four examples.
 
 Given the first column and all restricted pair sums of the second, four extra membership bits suffice to return the actual four vertices. Three can fail. The same information, even with any terminating membership search, cannot bound the number or the last position of the exceptions. The paper also gives the exact threshold for each positive member. Lean covers the local and global bounds, the decision theorems, all four-query claims, unbounded ambiguity and sharpness at r = 0. General sharpness and the exact threshold formula are written proofs. This application of the general graph criterion concerns part (iii).

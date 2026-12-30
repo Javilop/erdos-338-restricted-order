@@ -17,6 +17,13 @@ preferred-citation:
   year: 2026
   url: "https://github.com/Javilop/erdos-338-restricted-order/blob/main/paper.pdf"
 references:
+  - type: report
+    authors:
+      - family-names: Lopez
+        given-names: Javi
+    title: "Sparse translates and the restricted order"
+    year: 2026
+    url: "https://github.com/Javilop/erdos-338-restricted-order/blob/166a19a1adab02eace4f1ba7e9d4a89fefbd63ba/papers/shift.pdf"
   - type: software
     authors:
       - family-names: Iqbal
