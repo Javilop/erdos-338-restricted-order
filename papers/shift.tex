@@ -1,0 +1,578 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs,tikz,array}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Sparse translates and the restricted order},
+ pdfauthor={Javi Lopez},pdfsubject={Erdos and Graham, Remark 3(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Sparse translates}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 30 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rh}{\widehat h}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{{\small\ttfamily #2}}}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\medskip}
+\linespread{1.09}
+\raggedbottom
+\newcommand{\muA}{\mu_h(A)}
+\newcommand{\V}{V_h(A)}
+\newcommand{\C}{C_h(A)}
+
+\newcommand{\co}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\Run}{\mathcal R}
+\newcommand{\graphpaper}{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/170623328e23853971f1801f8367d0e36a47f859/papers/four-vertices.pdf}{\emph{Four vertices detect equality}}}
+\newcommand{\pair}{\mathbin{\oplus}}
+\newcommand{\row}[1]{p_{#1,0}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\sfile}[1]{\src{Shift#1.lean}{Shift#1}}
+\newcommand{\paper}{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/b235faf7d5253b232093630bbb601c852ca15fb2/papers/pairs.pdf}{\emph{When pair sums decide the restricted order}}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Sparse translates and the restricted order\par}
+\medskip
+{\large Javi Lopez}\qquad 30 December 2026
+\end{center}
+
+\noindent
+How much can pair sums decide when they do not determine even a
+bound on the number of exceptions? We give an order-three family
+for Erd\H{o}s and Graham's Remark 3(iii). A count along one translate
+at a time determines the answer. For the comb with a known period, a single
+finite count suffices. The same data leave an arbitrary finite pattern of
+missing totals undetermined, arbitrarily far out.
+
+\section{A test on the elements}
+Write $\N=\{0,1,\ldots\}$. For a basis $A\subseteq\N$ let $h$ be the
+least budget of summands covering all sufficiently large integers.
+Write $\rh$ for the least budget with distinct summands. Read
+\[
+ P=\{n\ge1:120n\notin A\},\qquad Q=\{n\ge1:120n+3\notin A\}.
+\]
+Put $D=Q\pair Q=\{x+y:x,y\in Q,\ x\ne y\}$. For the explicit
+sequence $p_i=\row{i}$ of Section 2 define
+\[
+ \cN_j=\{i<j:p_i\in P,\ p_i+p_j\in D\},\quad c_j=|\cN_j|.
+\]
+Each $c_j$ needs only finitely many membership questions about $A$.
+
+\panel{\textbf{\color{teal}Theorem 1.}
+For the family in Section 2, $h=3$ and
+\[
+ \rh=3\quad\Longleftrightarrow\quad\liminf_{j\to\infty} c_j<\infty.
+\]
+Otherwise $\rh=4$. For $r\in\N$, if $c_j\le r$ arbitrarily late, $2r+9$
+labels suffice for the four-vertex test. This bound is best possible
+for every $r\ge0$.}
+
+\noindent
+The local statement does the work. A \emph{single} $c_j\le r$
+at an active index forces a four-clique for every challenge of
+$2r+9$ labels below $120p_j+14$. This holds even on some bases
+of restricted order four. Only after constructing the clique do
+we use arbitrarily late observations to pass to the order.
+
+\hd{Four bits.}
+Given $P,D$ and the challenge, the four vertex values can be produced
+with at most four additional membership queries to $A$. Three can
+fail. With the very same data no finite membership search suffices
+to bound the number or the last position of the exceptions.
+
+\hd{Scope.}
+Both answers occur infinitely often. The limit test is
+a mathematical equivalence. Section 5 gives a terminating algorithm
+for the comb with a known period. The general four-vertex equivalence is
+from \graphpaper{}. This note treats the family below.
+\newpage
+
+\section{The family}
+Choose $N\in\N$ and $1\le b\le16$. For each cell $i\in\N$ take
+an interval $(u_i,v_i)$ of integer endpoints $0\le u_i<v_i\le i+1$.
+Distinct cells \emph{touch} if $v_i=u_j$ or $v_j=u_i$.
+Require arbitrarily late cells with no earlier contacts.
+One example, called the comb, has
+\[
+ v_i=i+1,\qquad u_i=0\ \text{for even }i,\quad u_i=i\ \text{for odd }i.
+\]
+Every even cell is clear of earlier contacts. Choose an arbitrary
+set $Z\subseteq\N$. Only active cells $i\ge N$ contribute entries.
+Set
+\[
+\begin{aligned}
+ m_i&=4((i+2)^2+i+2)+2,& n_i&=4(i+2)^2+3,\\
+ p_{i,k}&=17(32^{m_i}+32^{n_i+4k}),& d_t&=17\cdot32^{4t+1}+1 .
+\end{aligned}
+\]
+Take $P=\{p_{i,k}:i\ge N,\ 0\le k\le i+1\}$. Put $p_i=p_{i,0}$.
+The core $R$ of the second column starts with all positive integers
+of residues in $b\{4,6,9,10,12,14\}\bmod17$. For each $p=p_{i,k}\in P$
+include the following numbers as well.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Source & Entries of $R$\\ \midrule
+Private key & $p-bd_{2i+1},\ p+bd_{2i+1}$\\
+Endpoints & $p-bd_{2u_i},\ p+bd_{2v_i}$\\
+Key zero & $p-bd_0$\\
+Complete the progression if $i\in Z$ & $p,\ p+bd_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take \emph{any} positive set $Q\supseteq R$ with $Q\pair Q=R\pair R$.
+In particular $Q=R$ always works. Section 6 quantifies this freedom.
+The rule for $Q$ involves no representation problem in $A$. For example, start at $R$ and insert arbitrary centres
+from two touching cells outside $Z$.
+
+\hd{The basis.}
+From the positive integers remove the classes $24,31,33,34\bmod40$,
+the numbers $40n+3$ for $n\ge1$, the numbers $40n$ for $n\in P$,
+and the numbers $40n+1$ for $n\in Q$. Call the remaining set $B$ and put
+\[
+ A=\{1,4,10\}\cup\{3a:a\in B\}.
+\]
+Section 1 recovers $P,Q$ exactly. The test receives neither $Z$ nor
+the intervals. The digit sizes give
+$16d_{2i+2}+51<p_{i,0}$, so even the subtractions stay in the
+positive integers.
+\newpage
+
+\section{What the sums reveal}
+In this section allow a cell to touch itself. For active $i,j$
+and valid slots $k,l$ we have the exact rule
+\[
+ p_{i,k}+p_{j,l}\in D
+ \quad\Longleftrightarrow\quad
+ i\in Z\ \text{or}\ j\in Z\ \text{or the cells touch}.\tag{1}
+\]
+It holds also for $i=j,\ k=l$. Distinct summands in $Q$ are essential.
+
+\hd{Proof.}
+For equal cells use opposite private shifts. For touching endpoints
+use the matching positive and negative shifts. For $i\in Z$ use its
+positive key zero and the other cell's negative key zero. All these
+pairs have different residues $b,-b$.
+
+Conversely, work in $R\pair R$. The residue set $S=\{4,6,9,10,12,14\}$
+avoids $0,1,-1$ and is disjoint from $-S$ modulo 17.
+Thus a sum divisible by 17 uses two centres or opposite shifts.
+We have
+$p_{i,k}<34\cdot32^{m_i}<p_{i+1,0}$, so row order respects cells.
+The slot digits of $p_{i,k}/17$ at $n_i+4k$ are private, since
+$n_i+4(i+1)<m_i<n_{i+1}$ and $m_i\equiv2\bmod4$.
+There are no carries in four-term sums after division by 17.
+Thus $P$ is $B_4$, meaning that four-sums with repetition determine
+their multisets. In particular two centres recover the two cells.
+
+For opposite shifts the equality takes the form
+\[
+ p+q+b d_s=p_{i,k}+p_{j,l}+b d_t,\qquad p,q\in P.
+\]
+Subtract $b$ and divide by 17. In positions $1\bmod4$ the sole
+nonzero digit on either side is $b$, so $s=t$. Cancel and recover the
+two cells. Matching keys are private, shared endpoints, or key zero
+with a positive entry from $Z$. This proves (1).
+
+\panel{\textbf{\color{teal}Three comparisons.}
+Fix an active $j$. Among three distinct active cells below $j$,
+all outside $\cN_j$, choose one slot from each. At least one of the
+three pair sums lies outside $D$.}
+
+\noindent
+Indeed, any internal pair in $D$ must come from touching intervals
+by (1), since either endpoint in $Z$ would also link to $j$.
+Three distinct cells cannot touch pairwise. In order of increasing
+left endpoint the first would have to end at both later starts,
+and equal starts cannot touch.
+
+\hd{Why the pair must be distinct.}
+For the comb with $N=0$ and $Z=\varnothing$, adjoin
+$(p_0+p_2)/2$ to $R$. This integer is divisible by 17 and, by the
+filler calculation in Section 6, all its sums with $R$ are already in
+$D$. Doubling it would give the spurious edge between cells 0 and 2.
+\newpage
+
+\section{A game on a finite prefix}
+Write $V$ for sums of at most three distinct members of $A$, including
+zero. Given distinct labels $X\subset\N$, join different vertices $a,b$
+of $V$ when $a+b\in X\pair X$. Write $L(p)=120p+14$.
+
+\hd{Elementary moves.}
+An input yields a vertex immediately, or is $2$ or $L(p)$ with
+$p\in P$. To see this, $0,1$ are immediate. For $3m,3m+1$ use
+$3m$ and optionally $1$ when $1\le m\le6$. Otherwise take
+$a\in\{1,2,3\}$ with $m-a\in B$. Even on excluding all seven
+residues $0,1,3,24,31,33,34\bmod40$ there is no run of three.
+Use $3a,3(m-a)$ and optionally $1$.
+For totals $5,8,11,14$ use $1+4$ and optionally $3,6,9$.
+Above 14 write the residue-two total as $3m+14$. The tags
+$4+10,1+10,1+4$ allow indices $m,m+1,m+3$ in $B$.
+If $m\not\equiv0\bmod40$, one of these three indices avoids the seven
+residues. If $m=40p$ and $p\notin P$, take the first option.
+\emph{Keep every row $L(p)$ with $p\in P$ in play, whether represented
+or not. Do not query $p\in Q$ at this stage.}
+
+\hd{One move.}
+Fix $j\ge N$ with $c_j\le r$. Take $2r+6$ unused labels
+$y_0<\cdots<y_{2r+5}<L(p_j)$. Return one certified original
+whenever the elementary moves give it. Otherwise $y_0$ is $2$
+or a row, and all later labels are rows. Mark positions
+$1,3,\ldots,2r+5$, giving $r+3$ marked rows, all from cells below $j$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=0.76cm,font=\small]
+\draw[muted!55,line width=0.8pt] (0,0)--(9,0);
+\foreach \x in {0,...,9}{
+  \fill[white] (\x,0) circle (4.5pt);
+  \draw[muted] (\x,0) circle (3.4pt);
+  \node[ink,below] at (\x,-0.13) {$y_{\x}$};}
+\foreach \x in {1,3,5,7,9}{\fill[teal] (\x,0) circle (4pt);}
+\draw[teal,thick] (3,.24)--(3,.47)--(5,.47)--(5,.24);
+\node[teal,above] at (4,.5) {one cell};
+\fill[rust] (0,0) circle (4pt);
+\end{tikzpicture}
+
+{\footnotesize\color{muted}A move at $r=2$. Equal cells at 3 and 5 put 4 in that cell as well.}
+\end{center}
+
+If two marked rows share a cell, combine them, an intervening row,
+and $y_0$ as on the next page. Otherwise at least three marked cells
+are outside $\cN_j$. Section 3 gives a pair $p,q$ with $p+q\notin D$.
+Only now ask if $120p+3\in A$. If yes, use $L(p)=1+10+(120p+3)$.
+If no, $p\in Q$, forcing $q\notin Q$. Use the same construction at $q$.
+\newpage
+
+\section{Reflection, iteration and decision}
+Let the three upper labels from one cell be $L(p),L(q),L(s)$ in
+increasing order. We have $s\le p+q$ since the leading power in
+that cell dominates every slot power. With $Y$ the four selected
+labels and $z=\tfrac12\sum_{y\in Y}y$, use the four vertices
+$z-y$. They are distinct integers at least three. In fact for
+$y_0=2$ the smallest is $60(p+q-s)+8$, and for $y_0=L(a)$ it
+is $60(a+p+q-s)+14$.
+
+If $y_0=2$, the new labels are $8$ or $20\bmod60$, so the elementary
+moves serve each one. If $y_0=L(a)$, a reflected value $L(w)$ with
+$w\in P$ would give $a+p+q+s=2(w+v)$ for some $v\in\{a,p,q,s\}$.
+Four distinct terms cannot have the multiset $w,w,v,v$. Thus all
+four are vertices. Each new pair sums to the complementary pair of
+original labels, giving all six edges.
+
+\hd{Four moves.}
+Start with $2r+9$ labels below $L(p_j)$. Each move either gives the
+clique or puts aside a single certified original. Even after three
+such steps, $2r+6$ inputs remain. Four originals are themselves a
+clique. This proves the local claim. In particular, we have never
+partitioned a challenge into successful and unsuccessful rows.
+
+\hd{Passing to the order.}
+Every row $L(p)$ has the ordinary representation $4+4+(120p+6)$
+and the four distinct terms $3,4,10,120p-3$. Hence $h\le3$ and
+$\rh\le4$. No $120n+23$ can be made with two terms, since this would
+require two tags. So $h=3$. The four-vertex theorem says $\rh=h$ if
+some fixed size forces a clique on every challenge of collision
+totals at budget $h$. A collision uses a repeated positive term.
+Our local proof works for arbitrary labels. Given any challenge,
+choose a sufficiently late $j$ with $c_j\le r$. This proves equality.
+
+\hd{A finite decision.}
+For the comb, suppose $Z$ is periodic from $N$ with known period
+$T\ge1$. Read $N$ at the first $p_i\in P$. The answer is three
+exactly when $c_{2(N+T)}=0$. Indeed, an incidence in any active
+even column comes by (1) from one of its two indices in $Z$.
+Moving that index into $[N,N+T)$ gives an incidence in the test
+column. So a zero propagates to all active even columns.
+A nonzero gives marks in $Z$ arbitrarily late, handled next.
+For each $N$ even $T=1$ allows both $Z=\varnothing$ and $Z=\N$.
+Varying $N$ separates the bases by $P$.
+\newpage
+
+\section{The converse and what the data leave open}
+We now use obstructions for the first time. A distinct representation
+of $L(p)$, $p\ge1$, with at most three terms needs two tags and a
+multiple of three. It requires one of $120p,120p+3,120p+9$. The
+last is absent. Thus
+\[
+ L(p)\notin V\quad\Longleftrightarrow\quad p\in P\cap Q .
+\]
+An unbounded $Z$ gives unbounded missing totals and hence $\rh=4$.
+If $Z$ is bounded, take $K$ with $i\notin Z$ for $i\ge K$.
+At a clear cell $j\ge\max(K,N)$, (1) gives $c_j\le K$.
+Such cells occur arbitrarily late. This proves both converses.
+In fact the finite limit inferior equals $|Z\cap[N,\infty)|$, since
+all those cells link to every later one.
+
+\hd{Fixed data, variable failures.}
+Fix $N,b$, the intervals, and \emph{any} bounded $Z$. Fix all of
+$P$ and $D$. Pick one active cell outside $Z$, or two touching ones
+outside $Z$. Adjoin to $R$ any subset $F$ of their $p_{i,k}$.
+This does not change $D$ at a single integer.
+
+Indeed, two new entries have their sum in $D$ by (1). An old entry
+divisible by 17 comes from a cell in $Z$, so (1) applies again.
+The remaining new sums are at least 51 and nonzero modulo 17.
+Since $S+S$ consists of all nonzero residues, so does $bS+bS$.
+Take a first summand in $[1,16]$ in the right residue and the
+remainder in the other one. They are positive and distinct, so the
+filler alone supplies the sum. Outside $Z$ the original $R$ has
+no centre. Thus the new failures are exactly $L(F)$.
+
+\panel{For every $s,M$ one can fix $s$ collision rows above $M$
+and realize \emph{every} subset as the new failures, without changing
+$P$, $D$, or the membership of $A$ through $M$. Choose a cell
+$i\ge M$ beyond $Z$ with $i+2\ge s$.}
+
+\noindent
+Even given both infinite data sets, a procedure asking finitely
+many additional membership questions cannot bound the number or the
+last position of the failures. Run it at $Q=R$, then take $M$
+past its queries and its answer and $s>M$. In particular the
+positive game works even when all its original labels fail.
+\newpage
+
+\section{Sharpness at every level}
+Use the comb, $N=0$, $b=1$ and $Z=\{i:2\le i<r+2\}$.
+Adjoin the first two centres of cells 0 and 1 to $R$.
+These cells touch, so Section 6 applies. Every sufficiently late
+even column has $c_j=r$. The following $2r+8$ collision labels fail
+to force a clique.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Take $2$ and $Y_{i,k}=L(p_{i,k})$ for $0\le i<r+2$ and $k=0,1$.
+\item Three times, with $M$ the largest label so far, append $360M+18$.
+\end{itemize}
+The first labels are missing from $V$, including $2=1+1$.
+Each appended label is three copies of $120M+6\in A$.
+At most three originals are available as vertices.
+
+\hd{Two facts about these labels.}
+They form a $B_4$ set. In any equality of four-sums, cancel copies of
+the three large labels in descending order. Each exceeds four times
+the preceding maximum, so its multiplicities agree. With $n\le4$
+terms left on either side, the residue $2n+12a\bmod 120$ determines
+the number $a$ of rows. Cancel the twos and use the private digits
+for the remaining row indices.
+
+Every quartet $p<q<s<t$ of labels satisfies $t>p+q+s$.
+For the rows put $D_i=2040\cdot32^{n_i}$. All earlier low labels are
+below $D_i$ since $n_i-m_{i-1}=4i+9$ for $i\ge1$.
+Moreover $Y_{i,0}>3D_i$ and $Y_{i,1}-Y_{i,0}=(32^4-1)D_i$.
+This handles one or two top rows in the same cell. The three
+large labels satisfy the inequality by construction.
+
+\hd{Rigidity.}
+Suppose $a<b'<c<d$ form a clique. Opposite edges have constant
+combined weight. By $B_4$ their witnessing pairs partition the same
+four-label multiset in three different ways, since edges meeting at
+a vertex have different weights. A repetition would leave at most
+one partition into pairs of unequal labels. Thus we get all six sums
+of a quartet $p<q<s<t$. The two least give $a+b'=p+q$, $a+c=p+s$.
+If $b'+c=p+t$, then $2a=p+q+s-t<0$. So $b'+c=q+s$,
+giving $a=p,b'=q,c=s$ and, by the largest sum, $d=t$. Four originals would be needed, a
+contradiction. This proves sharpness.
+\newpage
+
+\section{How far can the threshold move?}
+The same pair data can give five different exact graph thresholds.
+Here is a refinement of Section 7, after the positive proof.
+
+For a positive member let $f_i$ count the slots of cell $i\ge N$
+whose centres belong to $Q$. Define
+\[
+  S_*=\sum_{i\ge N}\min(2,f_i).
+\]
+Write $\mu$ for the least size forcing a clique on all collision
+challenges. Let $r$ be the finite limit inferior in Theorem 1.
+
+\panel{\textbf{\color{teal}Exact size.}
+For each such member,
+\[
+  \mu=5+S_*,\qquad 2r+5\le\mu\le2r+9 .
+\]
+The same size works and is necessary for arbitrary nonnegative labels.}
+
+\hd{Proof.}
+All cells of $Z$ in the active range have at least two slots in $Q$.
+Any two further cells contributing to $S_*$ must touch by (1), so
+there are at most two of them. This gives the two bounds on $5+S_*$.
+
+Of $5+S_*$ inputs, either four are vertices already, or at least
+$2+S_*$ fail. Remove the least failure. The others are all rows by
+Section 4. At least three are in one cell by the definition of $S_*$.
+Reflect with the removed input as in Section 5. Conversely choose
+$\min(2,f_i)$ missing rows per cell, the label 2, and the three large
+labels of Section 7. The rigidity proof still applies. Even the largest slot of
+the preceding cell gives a label below $D_i$, and any two different
+slots in cell $i$ give labels at least $(32^4-1)D_i$ apart.
+This proves the formula.
+
+\hd{All five values at the same data.}
+For the comb fix any bounded $Z$, $N,b$, and an arbitrarily long
+membership prefix of the core basis. Far beyond this prefix and $Z$,
+choose an even cell $i$ and the next cell $i+1$. They touch.
+In these cells take the four centres with slots 0 and 1 and
+adjoin any zero, one, two, three or four of them to $R$. Section 6 keeps $P,D$ and the prefix fixed.
+The formula gives all five values.
+
+\hd{A direct alternative.}
+The local bound can also be recovered by grouping failed inputs.
+Below $L(p_j)$ the failures above 2 occupy at most $c_j+2$ cells.
+Indeed three such cells outside $\cN_j$ contradict Section 3.
+Sections 4--5 avoid that grouping. The distinction can be measured.
+\newpage
+
+\section{Exactly four additional bits}
+Fix $P,D$ as free information. A question costs one bit if it asks
+whether any specified integer belongs to $A$. The output is the
+four numerical vertex values. We require correctness for every
+completion with the stated data. We count deterministic, possibly
+adaptive questions. We may give the input labels.
+If only the size and their restricted pair support are given, first
+find any realizing list by finite search up to the largest pair sum.
+The graph is the same for every such list.
+
+\hd{Upper bound.}
+Under the hypothesis of Theorem 1 at level $r$, use $2r+9$ labels
+and find a sufficiently late $j$ with $c_j\le r$ from the supplied data.
+The elementary constructions and the reflection work even for the
+smaller basis obtained by removing the entire optional column
+$120n+3$, $n\ge1$. Thus only the endpoint choice in Section 4
+uses a bit. At most four such choices suffice. Equivalently, a binary
+tree of depth four can have a fixed valid output at each leaf.
+The proof of this statement allows all positive $Q'$ with the same
+pair support, even without requiring $R\subseteq Q'$.
+
+\hd{Lower bound at $r=0$.}
+Take $Z=\varnothing$. Then arbitrarily late clear cells have count
+zero. Choose $B\ge N$ and use the nine labels $L(p_{B+i})$,
+$0\le i<9$. These are collisions. Each exceeds four times its
+predecessor. Thus they form a $B_4$ set by descending cancellation,
+and each quartet satisfies the inequality of Section 7. Every possible
+clique consists of four original labels.
+
+Run the tree on $Q=R$. To each output $L(p)$ attach its address
+$120p+3$. The four addresses are distinct. If a single address
+was not queried, adjoin its $p$ to $R$. This preserves $P,D$
+by Section 6 and deletes just the basis member at that address.
+It eliminates the proposed vertex $L(p)$. Every answer on the
+path stays the same, so the tree returns an invalid output. This
+proves the lower bound. It holds already for the periodic comb
+of period one. Take $B$ large to preserve any additional finite prefix.
+The argument allows arbitrary membership questions, including positions
+unrelated to the challenge.
+
+\panel{Four bits suffice to find an actual clique. No finite adaptive
+membership search can give a bound for the number or the last position
+of the failures, even with $P,D$ supplied. The latter assertion holds
+on the very same period-one positive family by Section 6.}
+\newpage
+
+\section{What localization can mean}
+There are two different quantifiers here. On the one hand every
+individual basis with a uniform winning size admits a finite cover
+of its failures by short multiplicative intervals. On the other hand
+the data proving the win can leave every such cover undetermined.
+
+\hd{An unavoidable implication for arbitrary sets.}
+At any budget $h$ let $C$ denote collision totals and $V$ the sums
+of at most $h$ distinct elements. Suppose every $m$-element subset
+of $C$ forces a clique. Greedily select the least remaining element
+$s$ of $C\setminus V$ and remove $[s,4s]$. If $m$ steps were possible,
+the selected labels would grow by factors greater than four.
+By \src{Four.lean}{Four.recover}, the largest vertex of any
+four-clique on these labels equals a selected label. This is impossible.
+Consequently fewer than $m$ such intervals cover $C\setminus V$.
+Thus no successful graph argument can avoid \emph{implying}
+an existential cover. Section 6 precludes selecting a common one
+from the data, even allowing a finite membership search.
+
+\hd{Local success with the opposite answer.}
+Fix an arbitrarily late clear $j$ and take $Z=\{i:i>j\}$, $Q=R$.
+Then $c_j=0$ and all earlier neighbour sets agree with those for
+$Z=\varnothing$. Even membership through $240p_j+3$ agrees,
+by the digit gaps. The same nine-label argument therefore works
+on the entire prefix below $L(p_j)$ although $\rh=4$.
+
+\hd{What the comparison says.}
+The labels of Section 9 also show that a single quartet cannot work
+for all completions. For any proposed quartet, delete one of its
+addresses as above. Even if more terms of the separated sequence
+are allowed as inputs, the argument still applies.
+
+Existential confinement of the failures is an inevitable consequence
+of a win. Indeed the counting argument at the end of Section 8
+can also be applied globally when $c_j\le r$ arbitrarily late,
+by taking a column after any proposed $r+3$ affected cells.
+The difference is between a cover that exists separately for each
+basis and a cover selected from given data. The game constructs
+vertices without selecting that cover, or testing each label for failure.
+Its budget of four queries is optimal. No finite query budget
+suffices to select even the largest endpoint of a finite cover.
+\newpage
+
+\section{Checks and provenance}
+\hd{The contact relation.}
+The distinct-cell graph is obtained from the classical shift graph.
+Enumerating all $(u,v)$ with $0\le u<v$ in increasing $v$, then $u$,
+gives valid cells. The first cell of each block, $(0,v)$, is clear.
+The graph on any tail has infinite chromatic number. Otherwise
+assign to each sufficiently large $u$ the set of colours of all
+$(u,v)$ with $v>u$. For $u<v$ the colour of $(u,v)$ belongs to
+the first set and cannot belong to the set at $v$. Infinitely
+many different subsets of a finite palette are impossible.
+Thus a fixed finite colouring cannot separate all pairs of distinct
+cells that may simultaneously supply hidden failures.
+
+\hd{Lean verification.}
+The proof uses the pinned definitions of the ordinary and restricted
+orders. The \src{check-shift.py}{focused replay} rebuilds the
+dependencies, checks an expanded scalar condition, tests altered
+conclusions, prints the axioms and runs a fresh kernel replay.
+The table identifies the main steps.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.60\linewidth}@{}}
+\toprule
+Source & Result\\ \midrule
+\sfile{Hub}, \sfile{Transfer} & (1), the three comparisons, and the local choice of a missing sum.\\
+\sfile{Play}, \sfile{Force} & Reflection or one endpoint, followed by at most four moves.\\
+\sfile{Decision}, \sfile{Finite} & Local game, exact orders, periodic decision and two injective sequences.\\
+\sfile{Ambiguity}, \sfile{Separation} & All masks, no finite estimator and finite success at order four.\\
+\sfile{Strategy}, \sfile{Bands} & No common clique and the general necessary cover.\\
+\sfile{Sharp}, \sfile{Eight} & Sharpness at $r=0$, using fixed high labels.\\
+\sfile{Tree}, \sfile{Optimal} & The adaptive tree, transcript and matching lower bound.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The general sharpness argument and exact threshold formula in Sections
+7--8, the exact finite liminf and the colouring argument above are
+written proofs. The \src{checks/shift-check.py}{integer checks}
+include obstructions for $0\le r\le6$.
+
+\hd{Sources and credit.}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arith.} 37 (1980), 201--207, Remark 3(iii).
+For shift graphs of Erd\H{o}s and Hajnal see T.~Kaiser, M.~Stehl\'ik,
+R.~\v{S}krekovski and B.~Toft, \href{https://arxiv.org/abs/2601.16342}{arXiv:2601.16342}.
+J.~Lopez, \graphpaper{} and \paper{} (2026), for the general criterion
+and the underlying column construction. The question about prior
+localization came from an Erd\H{o}s Problem a Day reviewer.
+Javi Lopez coordinated the project. OpenAI Codex (Astra) developed
+the proofs, Lean code and text. Er Magnific acknowledges Magnific's support.
+\end{document}

@@ -20,9 +20,9 @@ Both modes need Python 3.10+, Git and network access. The full check needs Lean 
 
 1. Download Iqbal's [exact revision](https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512). Compare all 16 entries in [sources.sha256](sources.sha256). These are the 11 Lean modules used here and the toolchain, Lake configuration and manifest, license and citation files. The original source files are used unchanged.
 2. Independently download the pinned [Formal Conjectures file](https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean). Check the digest, four order definitions and five statement texts modulo whitespace. The statements are the three numbered questions and the two finite-deletion variants. Compare the same equality statement directly with Four.eq_order after the single substitution of its answer reference. Check it verbatim modulo whitespace and compare the four definitions again in FCGraph.lean. Check sixteen altered texts are rejected. The catalogue supplies a placeholder for an answer. We supply the definition for equality in [Decision.lean](Decision.lean#L122-L131). No placeholder is imported.
-3. Check that the proof dependency graph is connected from [Audit.lean](Audit.lean) through 227 local modules, including the audit itself, and the 11 upstream modules. The 96 directly named Mathlib imports are counted separately. The source screen rejects selected unwanted constructs. The kernel and the dependency checks are what certify the formal statements.
-4. Verify the Lean revision, Mathlib and its eight pinned dependencies. Compile all 238 source modules in order with one thread. Warnings are fatal in local code. A placeholder warning is fatal throughout. The verifier checks 886 named axiom reports, in order, and rejects both a missing log and a deliberately corrupted dependency. The allowed set is `propext`, `Classical.choice`, `Quot.sound`.
-5. Check the 360 altered statements first inside Lean, then independently in a generated module with the expected-failure wrappers removed. Require a type mismatch at each predicted line with no additional errors. This detects accidental statement changes. A type mismatch on an altered target does not prove that the altered proposition is mathematically false.
+3. Check that the proof dependency graph is connected from [Audit.lean](Audit.lean) through 254 local modules, including the audit itself, and the 11 upstream modules. The 96 directly named Mathlib imports are counted separately. The source screen rejects selected unwanted constructs. The kernel and the dependency checks are what certify the formal statements.
+4. Verify the Lean revision, Mathlib and its eight pinned dependencies. Compile all 265 source modules in order with one thread. Warnings are fatal in local code. A placeholder warning is fatal throughout. The verifier checks 998 named axiom reports, in order, and rejects both a missing log and a deliberately corrupted dependency. The allowed set is `propext`, `Classical.choice`, `Quot.sound`.
+5. Check the 370 altered statements first inside Lean, then independently in a generated module with the expected-failure wrappers removed. Require a type mismatch at each predicted line with no additional errors. This detects accidental statement changes. A type mismatch on an altered target does not prove that the altered proposition is mathematically false.
 6. Run `leanchecker --fresh -v Audit` on the resulting environment.
 
 The public [project manifest](project.json) lists the versions, modules, audit names and control count. [SHA256SUMS](SHA256SUMS) covers the distributed files except itself. The workflow logs the exact checked commit.
@@ -145,3 +145,27 @@ In namespace `Erdos338.Four.Pair` the proof splits as follows.
 For the integer family, [the Python check](checks/pairs-check.py)
 includes an executable scan. Its promise concerns the input family.
 It need not terminate on an arbitrary basis.
+
+## Sparse translates and the four-query game
+
+[Paper](papers/shift.pdf) · [Source](papers/shift.tex) · [Finite checks](checks/shift-check.py)
+
+For an offline check in the same pinned Lake environment as above, run
+`lake env python3 /path/to/check-shift.py /path/to/Erdos338/Defs.lean`.
+Use the imported definitions from Iqbal's revision pinned in
+[sources.sha256](sources.sha256). The script checks the file hash,
+Lean release and Mathlib revision. It uses a temporary directory, one
+Lean thread and only the built libraries of the pinned dependencies.
+It rebuilds 50 sources including the definitions. An additional module
+expands the scalar test in terms of membership in A and checks the
+decision, the local bound, the tree and altered conclusions. It checks
+112 axiom reports and runs a fresh kernel replay.
+
+1. [Two columns](ShiftData.lean), [intervals](ShiftModel.lean) and [the family](ShiftWidth.lean) define the input. [The scalar count](ShiftMeter.lean) uses just the first slot of each earlier cell and the restricted pair support of the second column.
+2. [The three comparisons](ShiftTransfer.lean) use [the exact pair rule](ShiftHub.lean) at a single later translate. [One move](ShiftPlay.lean) either reflects four labels in the smaller basis with the optional column removed, or produces two candidates and one bit to choose between them. [Four moves](ShiftForce.lean) suffice.
+3. [The local game](ShiftDecision.lean) works under one observed count, even in [order-four examples](ShiftLocal.lean). Arbitrarily late counts of bounded size give the global implication via Four.eq_order. The negative argument uses individual obstructions. [The finite version](ShiftFinite.lean) obtains both outcomes for the comb with known period.
+4. [Arbitrary masks](ShiftAmbiguity.lean), [a quantifier separation](ShiftStrategy.lean) and [no finite estimator](ShiftSeparation.lean) concern the same data. The [necessary cover](ShiftBands.lean) is a consequence of any winning size.
+5. [Upper tree](ShiftTree.lean), [lower bound for transcripts](ShiftFourBits.lean), [optimality](ShiftOptimal.lean). The four extra queries count membership bits of the basis after the first column and all pair data are supplied. They do not measure the cost of obtaining those data.
+6. [Eight labels](ShiftEight.lean) and [the matching example](ShiftSharp.lean) prove sharpness at zero. The general threshold formula in Sections 7 and 8 is written. The finite Python checks exercise levels zero through six, the periodic criterion and changes to individual rows.
+
+These files belong to the same full audit. No separate registration or change of status is implied.

@@ -1,3 +1,4 @@
+import ShiftOptimal
 import PairColor
 import PairHidden
 import PairNoBound
@@ -3661,4 +3662,197 @@ example {a : ℕ} (ha : 2 ≤ a) (c : ℕ → Bool) : True := by
     (Four.Pair.Color.orders ha c).2.2
   fail_if_success
     have _changed : _target := (Four.Pair.Color.orders ha c).2.2
+  trivial
+
+#print axioms Erdos338.Four.Pair.Shift.pp_even
+#print axioms Erdos338.Four.Pair.Shift.pp_large
+#print axioms Erdos338.Four.Pair.Shift.pp_strict
+#print axioms Erdos338.Four.Pair.Shift.pp_cross
+#print axioms Erdos338.Four.Pair.Shift.pp_close
+#print axioms Erdos338.Four.Pair.Shift.shift_small
+#print axioms Erdos338.Four.Pair.Shift.pp_b4
+#print axioms Erdos338.Four.Pair.Shift.shifted_eq
+#print axioms Erdos338.Four.Pair.Shift.fill_pair
+#print axioms Erdos338.Four.Pair.Shift.fill_nonzero
+#print axioms Erdos338.Four.Pair.Shift.fill_avoids
+#print axioms Erdos338.Four.Pair.Shift.fill_small
+#print axioms Erdos338.Four.Pair.Shift.fill_zero
+#print axioms Erdos338.Four.Pair.Shift.pp_mod
+#print axioms Erdos338.Four.Pair.Shift.offs_mod
+#print axioms Erdos338.Four.Pair.Shift.Plus.bound
+#print axioms Erdos338.Four.Pair.Shift.Minus.bound
+#print axioms Erdos338.Four.Pair.Shift.Up.mod
+#print axioms Erdos338.Four.Pair.Shift.Down.mod
+#print axioms Erdos338.Four.Pair.Shift.core_pos
+#print axioms Erdos338.Four.Pair.Shift.minimal
+#print axioms Erdos338.Four.Pair.Shift.core_away
+#print axioms Erdos338.Four.Pair.Shift.locate_cell
+#print axioms Erdos338.Four.Pair.Shift.matched
+#print axioms Erdos338.Four.Pair.Shift.Touch.symm
+#print axioms Erdos338.Four.Pair.Shift.filtered
+#print axioms Erdos338.Four.Pair.Shift.realised
+#print axioms Erdos338.Four.Pair.Shift.exact_edge
+#print axioms Erdos338.Four.Pair.Shift.hub_minimal
+#print axioms Erdos338.Four.Pair.Shift.hub_empty
+#print axioms Erdos338.Four.Pair.Shift.asLayout
+#print axioms Erdos338.Four.Pair.Shift.hub_edge
+#print axioms Erdos338.Four.Pair.Shift.threeAway
+#print axioms Erdos338.Four.Pair.Shift.transfer
+#print axioms Erdos338.Four.Pair.Shift.reflect
+#print axioms Erdos338.Four.Pair.Shift.lift_vertex
+#print axioms Erdos338.Four.Pair.Shift.lift_tetrahedron
+#print axioms Erdos338.Four.Pair.Shift.ask
+#print axioms Erdos338.Four.Pair.Shift.play
+#print axioms Erdos338.Four.Pair.Shift.force
+#print axioms Erdos338.Four.Pair.Shift.source_pos
+#print axioms Erdos338.Four.Pair.Shift.columns
+#print axioms Erdos338.Four.Pair.Shift.three
+#print axioms Erdos338.Four.Pair.Shift.four
+#print axioms Erdos338.Four.Pair.Shift.extension
+#print axioms Erdos338.Four.Pair.Shift.extension_touch
+#print axioms Erdos338.Four.Pair.Shift.row_failure
+#print axioms Erdos338.Four.Pair.Shift.failures
+#print axioms Erdos338.Four.Pair.Shift.repeated_line
+#print axioms Erdos338.Four.Pair.Shift.same_prefix
+#print axioms Erdos338.Four.Pair.Shift.masks
+#print axioms Erdos338.Four.Pair.Shift.Ambiguity.extension
+#print axioms Erdos338.Four.Pair.Shift.Ambiguity.necessary
+#print axioms Erdos338.Four.Pair.Shift.Ambiguity.row_failure
+#print axioms Erdos338.Four.Pair.Shift.Ambiguity.two_cells
+#print axioms Erdos338.Four.Pair.Shift.Ambiguity.same_prefix
+#print axioms Erdos338.Four.Pair.Shift.Ambiguity.failures
+#print axioms Erdos338.Four.Pair.Shift.Ambiguity.masks
+#print axioms Erdos338.Four.Pair.Shift.read_rate
+#print axioms Erdos338.Four.Pair.Shift.local_game
+#print axioms Erdos338.Four.Pair.Shift.game
+#print axioms Erdos338.Four.Pair.Shift.positive
+#print axioms Erdos338.Four.Pair.Shift.sparse
+#print axioms Erdos338.Four.Pair.Shift.negative
+#print axioms Erdos338.Four.Pair.Shift.decision
+#print axioms Erdos338.Four.Pair.Shift.comb_gap
+#print axioms Erdos338.Four.Pair.Shift.comb_clear
+#print axioms Erdos338.Four.Pair.Shift.comb_even
+#print axioms Erdos338.Four.Pair.Shift.even_transport
+#print axioms Erdos338.Four.Pair.Shift.periodic_bad
+#print axioms Erdos338.Four.Pair.Shift.periodic
+#print axioms Erdos338.Four.Pair.Shift.start_iff
+#print axioms Erdos338.Four.Pair.Shift.read_probe
+#print axioms Erdos338.Four.Pair.Shift.finite_decision
+#print axioms Erdos338.Four.Pair.Shift.both
+#print axioms Erdos338.Four.Pair.Shift.Eight.strict
+#print axioms Erdos338.Four.Pair.Shift.Eight.growth
+#print axioms Erdos338.Four.Pair.Shift.Eight.least
+#print axioms Erdos338.Four.Pair.Shift.Eight.exclude
+#print axioms Erdos338.Four.Pair.Shift.Sharp.collisions
+#print axioms Erdos338.Four.Pair.Shift.Sharp.missing
+#print axioms Erdos338.Four.Pair.Shift.Sharp.exclude
+#print axioms Erdos338.Four.Pair.Shift.Sharp.exclude_le
+#print axioms Erdos338.Four.Pair.Shift.Sharp.admissible
+#print axioms Erdos338.Four.Pair.Shift.sharp
+#print axioms Erdos338.Four.bandsStrict
+#print axioms Erdos338.Four.bands
+#print axioms Erdos338.Four.Pair.Shift.Strategy.gap
+#print axioms Erdos338.Four.Pair.Shift.Strategy.strict
+#print axioms Erdos338.Four.Pair.Shift.Strategy.collisions
+#print axioms Erdos338.Four.Pair.Shift.Strategy.observations
+#print axioms Erdos338.Four.Pair.Shift.Strategy.win
+#print axioms Erdos338.Four.Pair.Shift.Strategy.disable
+#print axioms Erdos338.Four.Pair.Shift.Strategy.refute
+#print axioms Erdos338.Four.Pair.Shift.Strategy.no_common
+#print axioms Erdos338.Four.Pair.Shift.Strategy.separation
+#print axioms Erdos338.Four.Pair.Shift.Strategy.first
+#print axioms Erdos338.Four.Pair.Shift.delayed_prefix
+#print axioms Erdos338.Four.Pair.Shift.delayed_neighbours
+#print axioms Erdos338.Four.Pair.Shift.decoy_at
+#print axioms Erdos338.Four.Pair.Shift.decoy
+#print axioms Erdos338.Four.Pair.Shift.beyond
+#print axioms Erdos338.Four.Pair.Shift.other_order
+#print axioms Erdos338.Four.Pair.Shift.four_bits
+#print axioms Erdos338.Four.Pair.Shift.FourBits.label
+#print axioms Erdos338.Four.Pair.Shift.FourBits.recover_all
+#print axioms Erdos338.Four.Pair.Shift.FourBits.change_one
+#print axioms Erdos338.Four.Pair.Shift.FourBits.necessary
+#print axioms Erdos338.Four.Pair.Shift.FourBits.lower
+#print axioms Erdos338.Four.Pair.Shift.transcript
+#print axioms Erdos338.Four.Pair.Shift.not_three
+#print axioms Erdos338.Four.Pair.Shift.optimal
+
+example {g : Four.Pair.Shift.Network} {N b : ℕ} {Z Q : ℕ → Prop} (hq : Four.Pair.Shift.Layout g N b Z Q) (hc : Four.Pair.Shift.Clear g) : True := by
+  let _target : Prop := basisOrder (Four.Pair.Shift.family N Q) = 2
+  have _positive : basisOrder (Four.Pair.Shift.family N Q) = 3 :=
+    (Four.Pair.Shift.decision hq hc).1
+  fail_if_success
+    have _changed : _target := (Four.Pair.Shift.decision hq hc).1
+  trivial
+
+example {g : Four.Pair.Shift.Network} {N b : ℕ} {Z Q : ℕ → Prop} (hq : Four.Pair.Shift.Layout g N b Z Q) (hc : Four.Pair.Shift.Clear g) : True := by
+  let _target : Prop := restrictedOrder (Four.Pair.Shift.family N Q) ≠ basisOrder (Four.Pair.Shift.family N Q) ↔ ∃ r, Four.Pair.Shift.rate (Four.Pair.Shift.family N Q) r
+  have _positive : restrictedOrder (Four.Pair.Shift.family N Q) = basisOrder (Four.Pair.Shift.family N Q) ↔ ∃ r, Four.Pair.Shift.rate (Four.Pair.Shift.family N Q) r :=
+    (Four.Pair.Shift.decision hq hc).2.1
+  fail_if_success
+    have _changed : _target := (Four.Pair.Shift.decision hq hc).2.1
+  trivial
+
+example {g : Four.Pair.Shift.Network} {N b : ℕ} {Z Q : ℕ → Prop} (hq : Four.Pair.Shift.Layout g N b Z Q) (hc : Four.Pair.Shift.Clear g) : True := by
+  let _target : Prop := restrictedOrder (Four.Pair.Shift.family N Q) = 4 ↔ ∃ r, Four.Pair.Shift.rate (Four.Pair.Shift.family N Q) r
+  have _positive : restrictedOrder (Four.Pair.Shift.family N Q) = 4 ↔ ¬∃ r, Four.Pair.Shift.rate (Four.Pair.Shift.family N Q) r :=
+    (Four.Pair.Shift.decision hq hc).2.2
+  fail_if_success
+    have _changed : _target := (Four.Pair.Shift.decision hq hc).2.2
+  trivial
+
+example {g : Four.Pair.Shift.Network} {N b : ℕ} {Z Q : ℕ → Prop} (hq : Four.Pair.Shift.Layout g N b Z Q) {r : ℕ} (h : Four.Pair.Shift.rate (Four.Pair.Shift.family N Q) r) (x : ℕ → ℕ) (inc : StrictMono x) : True := by
+  let _target : Prop := Four.tetrahedron (Four.Pair.Shift.family N Q) 3 x (2*r+8)
+  have _positive : Four.tetrahedron (Four.Pair.Shift.family N Q) 3 x (2*r+9) :=
+    Four.Pair.Shift.game hq h inc
+  fail_if_success
+    have _changed : _target := Four.Pair.Shift.game hq h inc
+  trivial
+
+example {g : Four.Pair.Shift.Network} {N b : ℕ} {Z Q : ℕ → Prop} (hq : Four.Pair.Shift.Layout g N b Z Q) {r : ℕ} (h : Four.Pair.Shift.rate (Four.Pair.Shift.family N Q) r) : True := by
+  let _target : Prop := restrictedOrder (Four.Pair.Shift.family N Q) = 4
+  have _positive : restrictedOrder (Four.Pair.Shift.family N Q) = 3 :=
+    Four.Pair.Shift.positive hq h
+  fail_if_success
+    have _changed : _target := Four.Pair.Shift.positive hq h
+  trivial
+
+example {N b T : ℕ} {Z Q : ℕ → Prop} (hq : Four.Pair.Shift.Layout Four.Pair.Shift.comb N b Z Q) (ht : 0 < T) (per : ∀ i ≥ N, Z (i+T) ↔ Z i) : True := by
+  let _target : Prop := restrictedOrder (Four.Pair.Shift.family N Q) = 4 ↔ Four.Pair.Shift.probe (Four.Pair.Shift.family N Q) T
+  have _positive : restrictedOrder (Four.Pair.Shift.family N Q) = 3 ↔ Four.Pair.Shift.probe (Four.Pair.Shift.family N Q) T :=
+    (Four.Pair.Shift.finite_decision hq ht per).2.1
+  fail_if_success
+    have _changed : _target := (Four.Pair.Shift.finite_decision hq ht per).2.1
+  trivial
+
+example {N b T : ℕ} {Z Q : ℕ → Prop} (hq : Four.Pair.Shift.Layout Four.Pair.Shift.comb N b Z Q) (ht : 0 < T) (per : ∀ i ≥ N, Z (i+T) ↔ Z i) (test : Four.Pair.Shift.probe (Four.Pair.Shift.family N Q) T) (x : ℕ → ℕ) (inc : StrictMono x) : True := by
+  let _target : Prop := Four.tetrahedron (Four.Pair.Shift.family N Q) 3 x 8
+  have _positive : Four.tetrahedron (Four.Pair.Shift.family N Q) 3 x 9 :=
+    (Four.Pair.Shift.finite_decision hq ht per).2.2.2 test x inc
+  fail_if_success
+    have _changed : _target := (Four.Pair.Shift.finite_decision hq ht per).2.2.2 test x inc
+  trivial
+
+example (m : ℕ) (hm : m ≤ 8) : True := by
+  let _target : Prop := Four.tetrahedron (Four.Pair.Shift.family 0 Four.Pair.Shift.Sharp.Q) 3 Four.Pair.Shift.Eight.x m
+  have _positive : ¬ Four.tetrahedron (Four.Pair.Shift.family 0 Four.Pair.Shift.Sharp.Q) 3 Four.Pair.Shift.Eight.x m :=
+    Four.Pair.Shift.Sharp.exclude_le hm
+  fail_if_success
+    have _changed : _target := Four.Pair.Shift.Sharp.exclude_le hm
+  trivial
+
+example {g : Four.Pair.Shift.Network} {N b : ℕ} {Z Q : ℕ → Prop} (hq : Four.Pair.Shift.Layout g N b Z Q) {r : ℕ} (h : Four.Pair.Shift.rate (Four.Pair.Shift.family N Q) r) (x : ℕ → ℕ) (inc : StrictMono x) : True := by
+  let _target : Prop := Four.Pair.Shift.Tree N x (2*r+9) 3 (fun R => ¬R 0 ∧ Four.Pair.pairs R = Four.Pair.pairs Q)
+  have _positive : Four.Pair.Shift.Tree N x (2*r+9) 4 (fun R => ¬R 0 ∧ Four.Pair.pairs R = Four.Pair.pairs Q) :=
+    Four.Pair.Shift.four_bits hq h inc
+  fail_if_success
+    have _changed : _target := Four.Pair.Shift.four_bits hq h inc
+  trivial
+
+example (g : Four.Pair.Shift.Network) (N : ℕ) {b : ℕ} (hb : 0 < b) (bb : b < 17) : True := by
+  let _target : Prop := Four.Pair.Shift.Tree N (Four.Pair.Shift.Strategy.x N) 9 3 (fun R => Four.Pair.Shift.Layout g N b (fun _ => False) R)
+  have _positive : ¬ Four.Pair.Shift.Tree N (Four.Pair.Shift.Strategy.x N) 9 3 (fun R => Four.Pair.Shift.Layout g N b (fun _ => False) R) :=
+    Four.Pair.Shift.not_three g N hb bb le_rfl 9
+  fail_if_success
+    have _changed : _target := Four.Pair.Shift.not_three g N hb bb le_rfl 9
   trivial

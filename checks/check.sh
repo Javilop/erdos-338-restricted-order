@@ -29,4 +29,6 @@ echo 'Checking checks/comparison-check.py'
 python3 -IB checks/comparison-check.py
 echo 'Checking checks/pairs-check.py'
 python3 -IB checks/pairs-check.py
+echo 'Checking checks/shift-check.py'
+python3 -IB checks/shift-check.py
 echo 'PASS all finite checks'

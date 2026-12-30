@@ -2,6 +2,12 @@
 
 [Main paper](paper.pdf) · [Lean statement](Decision.lean#L122-L131) · [Verification guide](CHECKING.md) · [Public runs](https://github.com/Javilop/erdos-338-restricted-order/actions/workflows/verify.yml) · [Bibliography and credit](#earlier-work-and-credit)
 
+[Sparse translates and the restricted order](papers/shift.pdf) · [TeX](papers/shift.tex) · [Order criterion](ShiftDecision.lean) · [Four queries](ShiftOptimal.lean) · [No finite estimator](ShiftSeparation.lean) · [Focused replay](check-shift.py)
+
+For an order-three family, equality is equivalent to a finite lower limit of counts along translates of one column of missing elements. The [periodic case](ShiftFinite.lean) uses one finite count on the comb. Both answers occur infinitely often. Even a single count at most r forces a four-clique on any 2r + 9 labels in its prefix. This local conclusion also holds on prefixes of some order-four examples.
+
+Given the first column and all restricted pair sums of the second, four extra membership bits suffice to return the actual four vertices. Three can fail. The same information, even with any terminating membership search, cannot bound the number or the last position of the exceptions. The paper also gives the exact threshold for each positive member. Lean covers the local and global bounds, the decision theorems, all four-query claims, unbounded ambiguity and sharpness at r = 0. General sharpness and the exact threshold formula are written proofs. This application of the general graph criterion concerns part (iii).
+
 [When pair sums decide the restricted order](papers/pairs.pdf) · [TeX](papers/pairs.tex) · [Decision](PairRead.lean) · [Direct graph proof](PairGame.lean) · [Hidden parameter](PairHidden.lean) · [Focused replay](check-pairs.py)
 
 For a class of order-three bases, equality holds exactly when a pattern of pair sums has bounded length. Excluding length k forces a four-clique on any 8k + 9 labels. The positive proof constructs the clique without first locating the failures. The converse is separate. Both answers occur infinitely often.
