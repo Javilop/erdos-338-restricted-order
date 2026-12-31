@@ -31,4 +31,8 @@ echo 'Checking checks/pairs-check.py'
 python3 -IB checks/pairs-check.py
 echo 'Checking checks/shift-check.py'
 python3 -IB checks/shift-check.py
+echo 'Checking checks/lens-twins.py'
+python3 -IBS checks/lens-twins.py
+echo 'Checking checks/lens-star.py'
+python3 -IBS checks/lens-star.py
 echo 'PASS all finite checks'

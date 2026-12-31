@@ -20,12 +20,29 @@ Both modes need Python 3.10+, Git and network access. The full check needs Lean 
 
 1. Download Iqbal's [exact revision](https://github.com/abdulrahimiqbal/erdos338-complete/tree/07b506a8eb99095f154b56002b11b180aa406512). Compare all 16 entries in [sources.sha256](sources.sha256). These are the 11 Lean modules used here and the toolchain, Lake configuration and manifest, license and citation files. The original source files are used unchanged.
 2. Independently download the pinned [Formal Conjectures file](https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean). Check the digest, four order definitions and five statement texts modulo whitespace. The statements are the three numbered questions and the two finite-deletion variants. Compare the same equality statement directly with Four.eq_order after the single substitution of its answer reference. Check it verbatim modulo whitespace and compare the four definitions again in FCGraph.lean. Check sixteen altered texts are rejected. The catalogue supplies a placeholder for an answer. We supply the definition for equality in [Decision.lean](Decision.lean#L122-L131). No placeholder is imported.
-3. Check that the proof dependency graph is connected from [Audit.lean](Audit.lean) through 254 local modules, including the audit itself, and the 11 upstream modules. The 96 directly named Mathlib imports are counted separately. The source screen rejects selected unwanted constructs. The kernel and the dependency checks are what certify the formal statements.
-4. Verify the Lean revision, Mathlib and its eight pinned dependencies. Compile all 265 source modules in order with one thread. Warnings are fatal in local code. A placeholder warning is fatal throughout. The verifier checks 998 named axiom reports, in order, and rejects both a missing log and a deliberately corrupted dependency. The allowed set is `propext`, `Classical.choice`, `Quot.sound`.
-5. Check the 370 altered statements first inside Lean, then independently in a generated module with the expected-failure wrappers removed. Require a type mismatch at each predicted line with no additional errors. This detects accidental statement changes. A type mismatch on an altered target does not prove that the altered proposition is mathematically false.
+3. Check that the proof dependency graph is connected from [Audit.lean](Audit.lean) through 275 local modules, including the audit itself, and the 11 upstream modules. The 97 directly named Mathlib imports are counted separately. The source screen rejects selected unwanted constructs. The kernel and the dependency checks are what certify the formal statements.
+4. Verify the Lean revision, Mathlib and its eight pinned dependencies. Compile all 286 source modules in order with one thread. Warnings are fatal in local code. A placeholder warning is fatal throughout. The verifier checks 1074 named axiom reports, in order, and rejects both a missing log and a deliberately corrupted dependency. The allowed set is `propext`, `Classical.choice`, `Quot.sound`.
+5. Check the 381 altered statements first inside Lean, then independently in a generated module with the expected-failure wrappers removed. Require a type mismatch at each predicted line with no additional errors. This detects accidental statement changes. A type mismatch on an altered target does not prove that the altered proposition is mathematically false.
 6. Run `leanchecker --fresh -v Audit` on the resulting environment.
 
 The public [project manifest](project.json) lists the versions, modules, audit names and control count. [SHA256SUMS](SHA256SUMS) covers the distributed files except itself. The workflow logs the exact checked commit.
+
+## Sumset matrix
+
+[Paper](papers/lens.pdf) · [Source](papers/lens.tex) · [Focused verifier](check-lens.py) · [Finite checks](checks/lens-twins.py) · [Support checks](checks/lens-star.py)
+
+From the pinned Mathlib environment with a complete cache, run the focused replay with the unmodified upstream file from [sources.sha256](sources.sha256).
+
+~~~sh
+lake env python3 /path/to/check-lens.py /path/to/Erdos338/Defs.lean
+~~~
+
+The offline replay checks the upstream digest, Lean version and Mathlib revision. It uses one thread, rebuilds 34 sources including the definitions in a temporary directory, and compiles an inspection file. This file spells out the basis, matrix from raw membership, and winning predicate, checks the bridges and rejects five changed targets. It checks all 76 axiom reports and runs a fresh kernel replay. The full audit includes the 21 new modules.
+
+1. For the decision, start at [LensDecision](LensDecision.lean). The positive branch uses [the rank bound](LensRank.lean), [one move](LensMove.lean) and [the iteration](LensForce.lean). It needs neither a description of the failed rows nor the long-sum separation used in [the converse](LensNegative.lean).
+2. [LensWindow](LensWindow.lean) proves the rank-one bound, hidden assignments and an order-four prefix with arbitrarily many failed labels. [LensSample](LensSample.lean) gives a finite test on the promise of Section 5.
+3. [LensMain](LensMain.lean) proves two exact thresholds and rules out any rule returning the least size from the failure set alone. See [winning sizes](LensTwinTop.lean) and [losing inputs](LensTwinLow.lean).
+4. The general constructions of Sections 6–12 are written, including the combined periodic family of Section 8. The finite scripts use only Python's standard library. They check selected instances, including every head and period pattern through b = 3, individual marker changes, and cliques requiring more than four input labels. These tests are separate from the proofs.
 
 ## Navigating the Lean proof
 

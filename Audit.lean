@@ -1,3 +1,4 @@
+import LensMain
 import ShiftOptimal
 import PairColor
 import PairHidden
@@ -3855,4 +3856,169 @@ example (g : Four.Pair.Shift.Network) (N : ℕ) {b : ℕ} (hb : 0 < b) (bb : b <
     Four.Pair.Shift.not_three g N hb bb le_rfl 9
   fail_if_success
     have _changed : _target := Four.Pair.Shift.not_three g N hb bb le_rfl 9
+  trivial
+
+#print axioms Erdos338.Four.Lens.escape
+#print axioms Erdos338.Four.Lens.of_colouring
+#print axioms Erdos338.Four.Lens.safe_of_six
+#print axioms Erdos338.Four.Lens.mix_bound
+#print axioms Erdos338.Four.Lens.move
+#print axioms Erdos338.Four.Lens.prefix_game
+#print axioms Erdos338.Four.Lens.all_game
+#print axioms Erdos338.Four.Lens.late_meet
+#print axioms Erdos338.Four.Lens.different
+#print axioms Erdos338.Four.Lens.slot_mem
+#print axioms Erdos338.Four.Lens.slot_P
+#print axioms Erdos338.Four.Lens.slot_Q
+#print axioms Erdos338.Four.Lens.center_mem
+#print axioms Erdos338.Four.Lens.columns
+#print axioms Erdos338.Four.Lens.slot_prefix
+#print axioms Erdos338.Four.Lens.slot_three
+#print axioms Erdos338.Four.Lens.slot_near
+#print axioms Erdos338.Four.Lens.slot_choice
+#print axioms Erdos338.Four.Lens.atP
+#print axioms Erdos338.Four.Lens.atQ
+#print axioms Erdos338.Four.Lens.row_cases
+#print axioms Erdos338.Four.Lens.ordinary
+#print axioms Erdos338.Four.Lens.four
+#print axioms Erdos338.Four.Lens.fails
+#print axioms Erdos338.Four.Lens.route
+#print axioms Erdos338.Four.Lens.least
+#print axioms Erdos338.Four.Lens.hole_bad
+#print axioms Erdos338.Four.Lens.supply
+#print axioms Erdos338.Four.Lens.local_force
+#print axioms Erdos338.Four.Lens.force
+#print axioms Erdos338.Four.Lens.read
+#print axioms Erdos338.Four.Lens.positive
+#print axioms Erdos338.Four.Lens.negative
+#print axioms Erdos338.Four.Lens.decision
+#print axioms Erdos338.Four.Lens.point_strict
+#print axioms Erdos338.Four.Lens.point_even
+#print axioms Erdos338.Four.Lens.digit_six
+#print axioms Erdos338.Four.Lens.Mask.read_col
+#print axioms Erdos338.Four.Lens.Mask.nonzero
+#print axioms Erdos338.Four.Lens.Mask.split_col
+#print axioms Erdos338.Four.Lens.Mask.fixed
+#print axioms Erdos338.Four.Lens.Window.sparse
+#print axioms Erdos338.Four.Lens.Window.even
+#print axioms Erdos338.Four.Lens.Window.neatP
+#print axioms Erdos338.Four.Lens.Window.neatPacket
+#print axioms Erdos338.Four.Lens.Window.packet_point
+#print axioms Erdos338.Four.Lens.Window.big_pair
+#print axioms Erdos338.Four.Lens.Window.active_bound
+#print axioms Erdos338.Four.Lens.Window.unique_pair
+#print axioms Erdos338.Four.Lens.Window.optional
+#print axioms Erdos338.Four.Lens.Window.data
+#print axioms Erdos338.Four.Lens.Window.distinct
+#print axioms Erdos338.Four.Lens.Window.window_decision
+#print axioms Erdos338.Four.Lens.Window.packet_rank
+#print axioms Erdos338.Four.Lens.Window.packet_positive
+#print axioms Erdos338.Four.Lens.Window.first_section
+#print axioms Erdos338.Four.Lens.Window.toggle
+#print axioms Erdos338.Four.Lens.Window.collides
+#print axioms Erdos338.Four.Lens.Window.hidden
+#print axioms Erdos338.Four.Lens.Window.other
+#print axioms Erdos338.Four.Lens.Window.other_prefix
+#print axioms Erdos338.Four.Lens.Window.negative_probe
+#print axioms Erdos338.Four.Lens.Window.sample
+#print axioms Erdos338.Four.Lens.Window.distinguish
+#print axioms Erdos338.Four.Lens.Twin.cols
+#print axioms Erdos338.Four.Lens.Twin.no_mark
+#print axioms Erdos338.Four.Lens.Twin.one_colour
+#print axioms Erdos338.Four.Lens.Twin.two_colours
+#print axioms Erdos338.Four.Lens.Twin.top
+#print axioms Erdos338.Four.Lens.Twin.orders
+#print axioms Erdos338.Four.Lens.Twin.failure_iff
+#print axioms Erdos338.Four.Lens.Twin.same
+#print axioms Erdos338.Four.Lens.Twin.low
+#print axioms Erdos338.Four.Lens.mono
+#print axioms Erdos338.Four.Lens.twins
+#print axioms Erdos338.Four.Lens.no_location_rule
+
+example {P Q H : ℕ → Prop} (c : Four.Lens.Columns P Q H) (e : Four.Lens.allEven P) (s : Four.Lens.uniqueSix P) (sp : Four.Lens.separated P Q) (h : ∃ K, ∀ i, H i → i ≤ K) : True := by
+  let _target : Prop := basisOrder (Four.Lens.basis P Q H) = 2
+  have _positive : basisOrder (Four.Lens.basis P Q H) = 3 :=
+    (Four.Lens.decision c e s sp h).1
+  fail_if_success
+    have _changed : _target := (Four.Lens.decision c e s sp h).1
+  trivial
+
+example {P Q H : ℕ → Prop} (c : Four.Lens.Columns P Q H) (e : Four.Lens.allEven P) (s : Four.Lens.uniqueSix P) (sp : Four.Lens.separated P Q) (h : ∃ K, ∀ i, H i → i ≤ K) : True := by
+  let _target : Prop := restrictedOrder (Four.Lens.basis P Q H) = basisOrder (Four.Lens.basis P Q H) ↔ ¬Four.Lens.criterion (Four.Lens.basis P Q H)
+  have _positive : restrictedOrder (Four.Lens.basis P Q H) = basisOrder (Four.Lens.basis P Q H) ↔ Four.Lens.criterion (Four.Lens.basis P Q H) :=
+    (Four.Lens.decision c e s sp h).2.1
+  fail_if_success
+    have _changed : _target := (Four.Lens.decision c e s sp h).2.1
+  trivial
+
+example {P Q H : ℕ → Prop} (c : Four.Lens.Columns P Q H) (e : Four.Lens.allEven P) (s : Four.Lens.uniqueSix P) (sp : Four.Lens.separated P Q) (h : ∃ K, ∀ i, H i → i ≤ K) : True := by
+  let _target : Prop := Four.Lens.criterion (Four.Lens.basis P Q H) → restrictedOrder (Four.Lens.basis P Q H) = 4
+  have _positive : ¬Four.Lens.criterion (Four.Lens.basis P Q H) → restrictedOrder (Four.Lens.basis P Q H) = 4 :=
+    (Four.Lens.decision c e s sp h).2.2
+  fail_if_success
+    have _changed : _target := (Four.Lens.decision c e s sp h).2.2
+  trivial
+
+example {P Q H : ℕ → Prop} (c : Four.Lens.Columns P Q H) (e : Four.Lens.allEven P) (s : Four.Lens.safe P) (r : ℕ) (u : Four.Lens.bound P Q H r) (x : ℕ → ℕ) (inc : StrictMono x) (g : ∀ i < 2*r+5, Four.collision (Four.Lens.basis P Q H) 3 (x i)) : True := by
+  let _target : Prop := Four.tetrahedron (Four.Lens.basis P Q H) 3 x (2*r+4)
+  have _positive : Four.tetrahedron (Four.Lens.basis P Q H) 3 x (2*r+5) :=
+    Four.Lens.force c e s u inc g
+  fail_if_success
+    have _changed : _target := Four.Lens.force c e s u inc g
+  trivial
+
+example {P Q H : ℕ → Prop} (c : Four.Lens.Columns P Q H) (e : Four.Lens.allEven P) (s : Four.Lens.safe P) (r : ℕ) (u : Four.Lens.bound P Q H r) (x : ℕ → ℕ) (inc : StrictMono x) (g : ∀ i < 2*r+5, Four.collision (Four.Lens.basis P Q H) 3 (x i)) : True := by
+  let _target : Prop := Four.tetrahedron (Four.Lens.basis P Q H) 2 x (2*r+5)
+  have _positive : Four.tetrahedron (Four.Lens.basis P Q H) 3 x (2*r+5) :=
+    Four.Lens.force c e s u inc g
+  fail_if_success
+    have _changed : _target := Four.Lens.force c e s u inc g
+  trivial
+
+example (N : ℕ) : True := by
+  let _target : Prop := restrictedOrder (Four.Lens.Window.A N (Four.Lens.Window.P N)) = 3
+  have _positive : restrictedOrder (Four.Lens.Window.A N (Four.Lens.Window.P N)) = 4 :=
+    Four.Lens.Window.other N
+  fail_if_success
+    have _changed : _target := Four.Lens.Window.other N
+  trivial
+
+example (N : ℕ) : True := by
+  let _target : Prop := Four.Lens.sectionBound (Four.Lens.Window.P N) (Four.Lens.Window.Q N (Four.Lens.Window.P N)) (fun _ => False) (Four.Lens.point N N) 0
+  have _positive : Four.Lens.sectionBound (Four.Lens.Window.P N) (Four.Lens.Window.Q N (Four.Lens.Window.P N)) (fun _ => False) (Four.Lens.point N N) 1 :=
+    Four.Lens.Window.first_section N (Four.Lens.Window.P N)
+  fail_if_success
+    have _changed : _target := Four.Lens.Window.first_section N (Four.Lens.Window.P N)
+  trivial
+
+example  : True := by
+  let _target : Prop := Four.Lens.Twin.sizeWorks 0 7
+  have _positive : Four.Lens.Twin.sizeWorks 1 7 :=
+    Four.Lens.Twin.top.1
+  fail_if_success
+    have _changed : _target := Four.Lens.Twin.top.1
+  trivial
+
+example  : True := by
+  let _target : Prop := Four.Lens.Twin.sizeWorks 1 9
+  have _positive : Four.Lens.Twin.sizeWorks 0 9 :=
+    Four.Lens.Twin.top.2
+  fail_if_success
+    have _changed : _target := Four.Lens.Twin.top.2
+  trivial
+
+example  : True := by
+  let _target : Prop := ¬Four.Lens.Twin.sizeWorks 0 6
+  have _positive : ¬Four.Lens.Twin.sizeWorks 1 6 :=
+    Four.Lens.Twin.low.1
+  fail_if_success
+    have _changed : _target := Four.Lens.Twin.low.1
+  trivial
+
+example  : True := by
+  let _target : Prop := ¬Four.Lens.Twin.sizeWorks 1 8
+  have _positive : ¬Four.Lens.Twin.sizeWorks 0 8 :=
+    Four.Lens.Twin.low.2
+  fail_if_success
+    have _changed : _target := Four.Lens.Twin.low.2
   trivial

@@ -1,0 +1,699 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,fancyhdr,booktabs,tikz,array}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{466072}
+\definecolor{sea}{HTML}{E7F5F1}
+\definecolor{cool}{HTML}{EFF3F6}
+\definecolor{rust}{HTML}{AB492D}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Pair sums beyond the location of exceptions},
+ pdfauthor={Javi Lopez},pdfsubject={Erdos and Graham, Remark 3(iii)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H{O}S 338(iii) \quad / \quad ADDITIVE BASES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}The sumset matrix}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Javi Lopez \quad 31 December 2026}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rh}{\widehat h}
+\newcommand{\EG}{Erd\H{o}s and Graham}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\src}[2]{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/main/#1}{{\small\ttfamily #2}}}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{sea}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\medskip}
+\linespread{1.075}
+\raggedbottom
+\newcommand{\Lfile}[1]{\src{Lens#1.lean}{Lens#1}}
+\newcommand{\pairs}{\mathbin{\oplus}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\four}{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/170623328e23853971f1801f8367d0e36a47f859/papers/four-vertices.pdf}{\emph{Four vertices detect equality}}}
+\newcommand{\shiftref}{\href{https://github.com/Javilop/erdos-338-restricted-order/blob/166a19a1adab02eace4f1ba7e9d4a89fefbd63ba/papers/shift.pdf}{\emph{Sparse translates and the restricted order}}}
+\newcommand{\note}[1]{\par\medskip\noindent{\small\color{muted}#1}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Pair sums beyond the location of exceptions\par}
+\medskip
+{\large Javi Lopez}\qquad 31 December 2026
+\end{center}
+\noindent
+For a family of bases of order three we give a test on two sumsets
+of omissions in arithmetic progressions. A bound on the ranks of
+certain binary matrices gives four vertices directly. We prove a
+converse and sharpness at every positive rank. The locations of the
+missing collision totals, even given in full, do not determine the
+sharp bound within any constant factor.
+
+\section{What can the location tell us?}
+Write $h(A)$ for the least budget of summands sufficient for all large
+integers, and $\rh(A)$ for the corresponding budget with distinct summands.
+Both are upper limits on the number of terms in a sum.
+For $h=h(A)$ let $C$ be the totals of at most $h$ positive members
+of $A$ using a repetition. Let $V$ be the totals of at most $h$
+distinct members, including the empty sum. These sets can overlap.
+For $X$ a finite subset of $C$, put
+\[
+ P_X=X\pairs X=\{x+y:x,y\in X,\ x\ne y\}.
+\]
+The graph on $V$ joins different $u,v$ if $u+v\in P_X$. Write $\mu$ for
+the least $m$ such that every $m$-element $X$ gives a four-clique,
+with $\mu=\infty$ if none exists. The general theorem of \four{}
+is $\rh=h$ if and only if $\mu<\infty$.
+
+\panel{\textbf{\color{teal}The distinction.}
+An exact list $F=C\setminus V$ decides equality by its finiteness.
+No example can change that fact. But does the list already do the work
+of the positive proof, giving the same four-vertex bound?}
+
+Here are three answers. The first is a statement about one and the same
+class with both orders occurring. The last two test what remains true
+if one is given successively more information.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.33\linewidth}p{0.61\linewidth}@{}}
+\toprule
+Known data & What the graph can still decide\\\midrule
+Two sumsets and the first column &
+An order test and the sharp universal bound $2r+5$.
+Even at $r=1$ the number of failures has no uniform bound.\\
+Every member of $F$ &
+The same five failures allow $\mu=7$ and $9$ in Lean.
+The written construction gives unbounded ratios.\\
+All of $F$, $V$ and $C\pairs C$ &
+Four consecutive thresholds are possible. At the sharp size some
+challenges require six input labels in total.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{This is a family result for \EG, Remark 3(iii). Sections 2--5
+give the test. Sections 6--8 examine sharpness. Sections 9--12 treat the
+stronger information model. The final section states exactly what is formalized.}
+\newpage
+
+\section{A matrix read from the elements}
+Take positive integers as addresses. For a set $A$, read
+\[
+\begin{aligned}
+ P&=\{i\ge1:600i\in A,\ 600i-3\notin A\},\\
+ Q&=\{i\ge1:600i\in A,\ 600i-12\notin A\},\\
+ H&=\{i\ge1:600i\notin A\}.
+\end{aligned}
+\]
+Put $\Lambda=P\cup\{0\}$, $D=Q\pairs Q$, $E=H+\Lambda$.
+The sum in $E$ is ordinary. On the addresses in $P\cap[1,N]$ form a
+partial matrix over $\FF$. Prescribe ones down the diagonal. For $y<t$
+prescribe a zero at $(y,t)$ precisely when
+\begin{equation}\label{eq:mark}
+\begin{aligned}
+ &y+t\in D,\quad\text{and some } w\in
+   (\Lambda\cap[0,y))+(\Lambda\cap(y,t))\\
+ &\hspace{25mm}\text{satisfies}\quad
+ w<t-y\quad\text{or}\quad w+y+t\in 2\cdot E .
+\end{aligned}
+\end{equation}
+Here $2\cdot E=\{2e:e\in E\}$. Leave every other entry free.
+Let $r_N$ be the least rank of a completion and $r=\sup_N r_N$.
+Use rank zero for an empty matrix. One can compute $r_N$ by finitely
+many membership tests and finite linear algebra, for instance by
+enumerating completions. Addresses through $2N$ suffice for the sumsets.
+
+\hd{Class of bases.}
+Start with disjointness $H\cap(P\cup Q)=\varnothing$. Delete the following
+indices from the positive integers to obtain $B$.
+\[
+\begin{array}{c|l}
+ \text{address}&\text{indices deleted}\\ \hline
+ i\in P & 200i-1,\ 200i-5\\
+ i\in Q & 200i-4\\
+ i\in H & 200i-\{0,1,2,4,5,8\}
+\end{array}
+\quad A=\{1,4,13\}\cup\{3b:b\in B\}.
+\]
+Distinct blocks cannot interfere, so the three readings recover the
+input columns. Require $H$ finite, all members of $P$ even and $\Lambda$
+a $B_6$ set. This means that six-term sums determine their multisets,
+including repetitions. Padding by zero gives the same property for fewer terms.
+
+\hd{A restriction used only for the converse.}
+There is a finite colouring of $P$ such that for same-colour $y,t\in P$
+with $t>2y$, any expression $y+t=u+v$ with $u\ne v$ in $Q$ uses
+$\{u,v\}=\{y,t\}$. No colours are used to read the matrix.
+
+\panel{\textbf{\color{teal}Theorem 1.}
+For this class $h=3$, and $\rh=3$ if $r<\infty$, $\rh=4$ otherwise.
+Locally, $2r_N+5$ collision labels at most $600N+2$ always force a
+four-clique. This last assertion needs neither the colouring nor finiteness
+of $H$, and $B_4$ suffices. Here collision refers to budget three.}
+\newpage
+\section{How a section produces four vertices}
+Write $L(i)=600i+2$, including $L(0)=2$. We first give three elementary
+instructions on individual totals. They do not ask for a list of failures.
+
+\hd{A collision outside $L(\Lambda)$ gives a vertex.}
+Every positive integer is a sum of at most two different elements of $B$.
+The integers through five belong to $B$, and $6,7,8$ are $2+4,3+4,3+5$.
+For $m\ge9$ choose $a$ from $1,2,3,4$ with $m-a\in B$.
+There are never four consecutive deletions and $m-a>a$.
+This covers $3m$ and $3m+1$ distinctly, along with $0,1$ separately.
+
+For residue two we need two tags from $1,4,13$. Their distinct pair sums
+are $3k+2$ for $k\in K=\{1,4,5\}$. Repetition adds offsets $0,2,8$.
+For $3m+2$ with $1\le m\le5$, use $1+4$ with the optional multiple
+$3(m-1)$. For $m\ge6$ try $m-K$ in $B$. Three deletions here must
+belong to one block of diameter at most eight. Since
+\[
+ K+\delta\subseteq\{0,1,2,4,5,8\}\quad\Longrightarrow\quad\delta=0
+\]
+(check $-1\le\delta\le3$), only a block centre can resist.
+A centre in $H$ does not give a collision at all, as all six options
+are absent. A centre outside $P\cup H$ allows offset one.
+This proves the instruction.
+
+\hd{Two further instructions.}
+For $i>0$ outside $P\cup H$, $L(i)$ is a vertex by offset one.
+For $i\in P$ outside $Q$, it is a vertex by offset four.
+For both, the indicated multiple is positive and distinct from the tags.
+
+\hd{The rank step.}
+Put $s=r_N$. Use any $2s+2$ remaining labels.
+If the first instruction applies, keep the vertex and remove its label.
+Otherwise sort their addresses and pair consecutive ones. The $s+1$
+second addresses all belong to $P$. If all their upper entries were
+prescribed zero, the corresponding square submatrix of any completion
+would be triangular with determinant one. This contradicts rank $s$.
+When $s=0$ there is no positive address under the cutoff and we already
+have an original.
+
+Take two pairs with unprescribed upper entry, in order
+$(x,y),(z,t)$ with $x<y<z<t$. If $y+t\notin D$, at least one of $y,t$
+is outside $Q$. A single test of $y\in Q$ chooses one such address.
+Keep the corresponding original vertex and remove its label.
+
+\note{When $y+t\in D$, both pairs can be used without testing a single one of
+their rows for vertex membership.}
+\newpage
+
+\section{The six edges and the converse}
+If $y+t\in D$, apply the absence of the zero in \eqref{eq:mark}
+to $w=x+z$. Thus $x+y+z\ge t$ and
+\[
+  M=(x+y+z+t)/2\notin E .
+\]
+This is an integer and $M\ge t$. For $a$ one of $x,y,z,t$, we have
+$M-a\notin H$ by $M\notin E$. Also $M-a\notin\Lambda$. Otherwise
+\[
+       x+y+z+t=a+a+(M-a)+(M-a)
+\]
+contradicts $B_4$. In particular $M-a>0$. By the offset-one instruction
+all four $L(M-a)$ are vertices. For complementary pairs
+$\{a,b\},\{c,d\}$ in the quartet,
+\[
+                 L(M-a)+L(M-b)=L(c)+L(d).
+\]
+Thus all six edges are present. No individual bit of $Q$ is needed here.
+
+\hd{Four moves.}
+Start with $2s+5$ labels. After at most three single removals there are
+still $2s+2$ available. Either a reflection wins or four retained
+originals give the clique. When $r$ is finite, any $2r+5$ labels fit
+under some cutoff. Apply the local proof to a subset of $2r_N+5$.
+
+\hd{From the graph to the order.}
+Ordinary budget three covers every sufficiently large integer by the
+tag argument, since $H$ is finite and $1+1+600i$ is available at
+every other positive centre. Two terms do not cover large totals in
+residue two. Hence $h=3$. The four-vertex criterion now gives
+$\rh=3$ at finite rank. Up to here the proof has used neither the
+long-sum colouring nor a description of $C\setminus V$.
+
+\hd{Unbounded rank.}
+Each $h_0\in H$ can account for just one quartet in the second
+alternative of \eqref{eq:mark}, if any. From
+$\sum T=2(h_0+p)$ and $\sum T'=2(h_0+p')$ we get
+$\sum T+2p'=\sum T'+2p$. By $B_6$ the multisets agree. The elements of
+odd multiplicity give $T=T'$. Every other zero has $t>2y$ since $z>y$.
+If there were only finitely many same-colour long pairs with $y+t\in D$,
+give fresh individual colours to their endpoints and to those of the
+finitely many mixed zeros. The matrix of equality of colours fits every
+section, with rank at most the number of colours. Hence unbounded rank
+forces infinitely many long pairs of one colour. Their endpoints
+belong to $Q$ by the colouring hypothesis. Infinitely many $i$ therefore
+lose all three distinct offsets at $L(i)$, giving $\rh>3$.
+Four terms suffice by $1+4$ and the two-term construction in $B$ for
+$m-1$ in residue two.
+\hfill$\square$
+\newpage
+\section{Infinitely many of both answers}
+Fix $m\ge1$. Write $U=32^{2(m+1)}$ and set
+\[
+  p_i=U+32^{2i+1}\quad(i\ge0),\qquad
+  P=\{p_i:i\ge0\},\qquad B_0=\{p_0,\ldots,p_m\}.
+\]
+The odd digit positions are private and the shared position is even.
+In any sum of six addresses, each private digit gives a multiplicity,
+and zero is recovered by the total count. This proves $B_6$.
+Take $H=\varnothing$ and, for any $S\subseteq P$, take
+\[
+\begin{aligned}
+ R&=\{2,3,5,17,18,23,24,26,28\},\\
+ Q&=\{n\ge1:n\bmod32\in R\}\cup (B_0-1)\cup(B_0+1)\cup S .
+\end{aligned}
+\]
+Different $m$ give different $A$, since the least address of $P$
+recovers $U$. Here $Q$ is always infinite.
+
+\hd{A single colour suffices for the converse.}
+Modulo 32 the only ways for a pair in $Q$ to sum to zero use opposite
+shifts, or two entries of $S$. The shifted sum is at most
+$2(p_m+1)<3U$. For $t>2y$ in $P$ we have $t+y>3U$,
+so uniqueness of two-term sums gives the claim.
+
+\hd{Hidden inputs at rank one.}
+When $S\subseteq B_0$ all observed sums divisible by 32 are below $3U$.
+There are no prescribed zeros, so $r=1$ and seven collision labels
+suffice. In fact $D$ is independent of the entire choice of $S$.
+A sum of two elements of $S$ is recovered by shifting the smaller
+down one and the larger up one. Every other sum involving $S$ has
+nonzero residue and is at least 64. Direct addition gives
+$R+R=(\mathbb Z/32\mathbb Z)\setminus\{0\}$. Take one representative in
+$R$ and the remaining summand exceeds 28. Thus even the full $P,D,E$
+do not tell which of the $m+1$ rows fail. Each $L(p_i)$ is a collision,
+and loses all distinct offsets exactly for $p_i\in S$.
+
+\hd{The other order, with the same local game.}
+With $S=P$ infinitely many rows fail, so $\rh=4$. Through $p_m$ the
+matrix still has rank one, with all $m+1$ displayed failures present.
+Every seven collision labels up to $L(p_m)$ force a clique. For $m\ge6$
+one may take seven failures alone. On the promise $S\subseteq B_0$
+or $S=P$, one finite test suffices. Read the section through $p_{m+1}$.
+Only the second case has a prescribed zero, witnessed by
+$(0,p_0,p_1,p_{m+1})$, since $p_0+p_1<p_{m+1}$. A single prescribed
+zero precludes rank one.
+\newpage
+
+\section{Identical failures, different sharp bounds}
+The construction here still uses the two sumsets in Section 2.
+Let $b\ge1$ and put
+\[
+   P=Q=\{p_i=32^{4b}+32^{2i+1}:0\le i<2b\}.
+\]
+Again $\Lambda=P\cup\{0\}$ is $B_6$. The largest positive address
+is less than twice the least. Thus every quartet $T$ of $\Lambda$
+has positive reflected addresses $M_T-a$, where $M_T=\tfrac12\sum T$
+and $a\in T$. Put $h_T=M_T-\max T$.
+
+\hd{Programming the zeros.}
+Choose an arbitrary collection of quartets to block. For each quartet
+put $h_T$ into $H$ if it is blocked and $h_T+1$ otherwise.
+The addresses $h_T$ are positive multiples of 16 outside $\Lambda$.
+Their shifts by one cannot be in $\Lambda$ or be reflected addresses.
+In particular $H$ is disjoint from $P\cup Q$. The $B_6$ argument of
+Section 4 gives
+\[
+  M_T\in H+\Lambda \quad\Longleftrightarrow\quad T\text{ is blocked}.
+\]
+Indeed a shifted marker is impossible modulo 16. For an unshifted
+marker equality gives $T$ itself by odd multiplicities, and forces
+the summand in $\Lambda$ to be $\max T$. This also proves that the
+$h_T$ are distinct. All choices of the blocks have the very same
+$F=L(\Lambda)$ by the tag calculation, as well as the same $P,Q,D$
+and number of ordinary gaps.
+
+\hd{An exact family.}
+Choose $1\le s\le b$. Block exactly the quartets in
+$\{0,p_0,\ldots,p_{2s-1}\}$. The prescribed zeros join positive
+addresses in that prefix at least two positions apart. For the reverse
+inclusion, insert an intervening address and zero. The first, third,
+and subsequent odd positions through position $2s-1$ (counting from one)
+give a triangular minor of order $s$. Giving each consecutive pair in
+the prefix its own colour, and using the first colour elsewhere, gives
+the matching upper bound by the colour equality matrix. Therefore $r=s$.
+
+\panel{\textbf{\color{teal}Theorem 2.}
+For each of these bases $\mu=2s+5$. With the entire failure set fixed,
+the smallest value is seven and the largest $2b+5$. Their ratio is
+unbounded as $b$ grows.}
+
+For $b=2$ the two values are seven and nine, with five failures in
+both bases. The Lean proof checks these examples, including the lower
+bounds on arbitrary possible vertices.
+
+\hd{Even one hidden quartet matters.}
+For arbitrary blocks and $b\ge2$, consider deterministic point queries
+to $A$ or $V$ with $P,Q,F$ and both candidate markers per quartet given.
+Deciding whether seven suffice requires exactly $\binom{2b+1}{4}$
+queries in the worst case. If no quartet is blocked, seven work.
+One blocked quartet plus three large extras loses by Section 7, on the
+\emph{same seven labels} that win with no blocks. The extras can be
+chosen beyond all possible deletions. Each query tests at most one
+quartet, since marker pairs are disjoint, deletion blocks do not meet,
+and $\N\setminus V=F\cup L(H)$. On the all-clear transcript an untested
+quartet could still be blocked. Conversely, testing $600h_T$ in $A$
+once per quartet suffices.
+\newpage
+
+\section{Why fewer labels fail}
+\hd{Rigidity for a single challenge.}
+Suppose $X$ is $B_4$. On each of the six edges of a clique choose a
+witnessing pair of labels. The three pairs of opposite edges have the
+same total. Thus each uses the same four-label multiset. The three
+partitions of the multiset must differ, since edges from different
+opposite pairs meet and cannot have the same weight. A repeated label
+permits at most one partition into two pairs with unequal members
+in each pair. Consequently four different labels are used, and all
+their pair sums occur.
+
+Write these labels $p<q<s<t$ and the vertices $a<b<c<d$.
+The two smallest weights are $a+b=p+q$ and $a+c=p+s$.
+The weight $b+c$ is either $q+s$ or $p+t$.
+In the first case $a=p$, giving the original quartet. In the second,
+$2a=p+q+s-t$, giving its four reflections. The remaining vertices
+are fixed by the first two weights and the largest weight $c+d=s+t$.
+
+\hd{Lower bound in Theorem 2.}
+Take the $2s+1$ collision labels $L(0),L(p_0),\ldots,L(p_{2s-1})$.
+Append three collision labels, each more than five times the preceding
+maximum. They exist by repeating an arbitrarily large element.
+The starting set is $B_4$ by cancellation of the constant term,
+and each appended label preserves $B_4$ by magnitude. At most three
+originals are vertices. Any quartet involving an appended label has a
+negative reflection. Every other quartet has its least reflection at
+an ordinary gap $L(h_T)$, which does not admit even a repeated sum.
+Thus $2s+4$ labels can fail. Theorem 1 proves the upper bound.
+\hfill$\square$
+
+\hd{What the rank measures.}
+The maximum size of a set of indices with all upper entries prescribed
+zero also suffices in the triangular argument. The rank need not equal
+that size. Indeed any finite graph can occur on the odd positions,
+with every other position isolated. For each desired edge $y<t$ block
+just $(0,y,z,t)$ with $z$ the successor of $y$.
+
+For example, use the graph on pairs $1\le i<j\le9$ joining
+$(i,j)$ to $(j,k)$ for $i<j<k$. It has no triangles, and a colouring
+needs at least four colours. The sets of outgoing colours at $i$ and
+$j$ differ by the colour of $(i,j)$. Nine different sets require
+at least four colours. A rank-two binary matrix has at most three
+nonzero rows up to equality, and equal rows cannot be joined by a
+prescribed zero. Thus this instance has rank at least three, with no
+triangle of prescribed zeros. Rank is one certificate for the move.
+\newpage
+\section{One finite test with both answers and sharp bounds}
+The preceding effects can occur together. Fix $b,s$ as in Section 6,
+write $U=32^{4b}$ and $K=\{p_0,\ldots,p_{2b-1}\}$ there. Keep its markers
+$H$ and extend $P$ by the tail
+\[
+           p_i=U+32^{2i+5}\quad(i\ge2b).
+\]
+Set $\ell=b$. Let $S\subseteq P$ be arbitrary on $K$ and
+periodic in the tail index with period $\ell$. Put
+\[
+\begin{aligned}
+ R'&=\{2,3,5,7,8,9,10,12,13,14,21\},\\
+ Q&=\{q\ge1:q\bmod32\in R'\}\cup(K-1)\cup(K+1)\cup S .
+\end{aligned}
+\]
+The shared digit and all private digits are still distinct. Markers in
+$H$ have residues $0,1,16,17$. None lies in $Q$ by Section 6.
+Among multiples of 32 the only sums in $D$ are from opposite shifts
+or two members of $S$. Uniqueness shows that a sum of two different
+addresses involving the tail belongs to $D$ only by the latter route.
+This proves the colouring hypothesis with one colour.
+
+\panel{\textbf{\color{teal}Finite decision.}
+Read $b$ from the least positive address $32^{4b}+32$ in $P$.
+Set $s=r_{p_{2b-1}}$ and $N=p_{2b+(2s+1)\ell-1}$.
+Then $\rh=3$ exactly when $r_N=s$. In that case $2s+5$ labels suffice.}
+
+Indeed on the head all pair sums occur by opposite shifts. Thus the
+head matrix has minimum rank $s$. If any pair of different addresses
+involving the tail has sum in $D$, take the first tail index in the resulting
+residue class and its next $s$ translates by $2\ell$. These give
+a triangular minor of order $s+1$. Between any two chosen addresses,
+the successor of the smaller gives $z$ with $y+z<t$, and we use $x=0$.
+The same reasoning gives arbitrarily large minors without a cutoff.
+Otherwise all sections are completed by extending the head colouring.
+This proves the decision by Theorem 1.
+
+\hd{Sharpness even inside the other order.}
+Take $S$ containing $K$. With an empty or a nonempty periodic tail,
+the local threshold through $L(10^4 U)$ is exactly $2s+5$.
+The matrix there sees just the head. Use the loss of Section 7 with
+three extras $1800a$ for $a=5U,30U,180U$. Each uses $600a$ three times,
+as all markers are below $3U$. Thus the lower challenge fits too.
+For either fixed tail the failure locations stay fixed as $s$ varies.
+With empty tail one can also vary $S$ on $K$ invisibly to $D$,
+since $R'+R'$ covers every nonzero residue, as in Section 5.
+
+\hd{Separating the roles of the data.}
+For the same $P$ and periodic promise, the head deletions determine
+the winning size on the fully populated head. A tail change can change
+the order without changing that local size. Changing the head markers
+can change the size by an unbounded factor without changing any failing
+label anywhere. Thus a single family exhibits both distinctions.
+\newpage
+\section{Giving away all the nonvertices}
+For a positive instance let $b_*$ be the largest size of a losing
+subset of $F$. For \emph{every} basis with equal orders,
+\[
+                     b_*+1\le\mu\le b_*+4.
+\]
+Indeed four original vertices win, and otherwise at most three labels
+lie outside $F$. Knowing both $V$ and $F$ fixes $b_*$, since it fixes
+the graph for every subset of $F$. Thus three is the largest possible
+variation of $\mu$ with both sets fixed. We now attain all four values.
+
+\hd{A second realization of the same matrix.}
+Take $n\ge19$, $J\subseteq\{n,n+1,n+2\}$, $k=|J|$ and $M=200n$.
+Use columns $P,Q$ as in Section 2, $H=\varnothing$, and $L(p)=3Mp+2$
+in Sections 9--12 only. Use
+\[
+  T=\{0\}\cup[n,4n],\qquad I^0=[1,n-1]\cup J\cup[2n,\infty).
+\]
+From $I^0$ delete $Mp-n$ for each $p\in P$, and $Mq-d$ for $q\in Q$,
+$n+1\le d\le8n-1$. With the remaining set $I$ put
+\[
+           A_J=\{3i:i\in I\}\cup\{3t+1:t\in T\}.
+\]
+The first tag above one gives $n$. The omitted indices $Mp-n,Mp-n-1$
+give the two columns, and membership at the three optional indices gives $J$.
+
+\hd{How to obtain vertices.}
+For a multiple $3u$, a missing index in $[n,2n-3]$ splits into
+$n-1$ and the remainder. For $2n-2,2n-1$ use $n-1,n-2$ and $1,2$,
+respectively. Every later deletion $u$ splits as $8n+(u-8n)$, since
+the second term falls in the space between deletion intervals. At
+$3u+1$ use a single tag for the early missing indices, or add one to
+a sum of at most two multiples.
+
+For $3u+2$ the two distinct tag indices add to exactly the range
+$[n,8n-1]$. Up to $4n$ starting at $n$, use $1+(3u+1)$.
+For $4n<u<12n$ use offset $n$ and index $u-n$.
+Thereafter the interval $[u-8n+1,u-n]$ lies above $2n$.
+It contains an available index unless exactly aligned with a whole
+deletion interval. At $u=Mp$ use offset $n$ if $p\notin P$,
+or $n+1$ if $p\notin Q$. Budget three with repetition always works,
+since $Mp$ is available and the initial indices below $n$ use two ones.
+Finitely many tags exclude ordinary budget two.
+\newpage
+
+\section{The gain from five weights}
+Let $\mu_4$ require witnesses for the six edges using at most four
+input labels altogether. Set $F_n=\{3i+2:0\le i<n\}$,
+$U_J=\{3j+2:j\in J\}$ and $X_0=F_n\cup U_J$.
+
+\panel{\textbf{\color{teal}Theorem 3.}
+In Section 9, $h=3$ and $\rh=3$ exactly at finite rank, otherwise
+$\rh=4$. For finite $r$, $\mu_4\le n+2r+4$.
+If $n\ge12r+33$, then $\mu=n+k+1$. The last assertion also holds
+locally at each $N\ge1$ with $r_N$ in place of $r$, for the least size
+forcing all challenges up to $L(N)$.}
+
+\hd{The rank move.}
+Among labels in $L(\Lambda)$ play Section 3 on $2r+2$ at a time.
+When $y+t\notin D$, offset $n+1$ works at one endpoint. Otherwise
+all reflected addresses are positive and outside $\Lambda$, so offset
+$n$ works. Except for at most $n-1$ small labels in $F_n\setminus\{2\}$,
+every label outside $L(\Lambda)$ is an original vertex by Section 9.
+Thus $n+2r+4$ suffice with four input labels. The unrestricted order
+conclusions follow as in Section 4. At a lost centre the two distinct
+indices $8n$ and $Mp-n-8n$ supply a fourth-term construction using
+the tag pair of offset $n$.
+
+\hd{The lower bound.}
+For $u<2n$, $3u+2$ is a collision exactly for $u<n$ or $u\in J$,
+since the only possible repeated tag is one. On $X_0$ all weights
+are one modulo three. Four vertices must all be two modulo three,
+hence at least $3n+2$. Their two largest sum to at least $6n+19$.
+The largest available weight is at most $6n+13$.
+
+\hd{Play at $n+k+1$.}
+Keep original vertices outside $F_n\cup L(P)$ and play the rank move
+while at least $2r+2$ unused labels lie in $L(P)$. Unless already
+successful, at most three originals and $2r+1$ untreated large rows
+remain outside $F_n$. So at most $2r+3$ elements of $F_n$ are missing
+from the input. Take any input $t\notin X_0$. It need not be a vertex.
+
+For $1\le i\le n-5$ choose $f=3i+2$ with $t+f$ odd and
+$f,f+3,\ldots,f+12$ all present. Set $v=(t+f-3)/2$. The vertices
+$v,v+3,v+6,v+9$ use exactly the five weights $t+f+3j$ for $0\le j\le4$.
+The count on the next page ensures a choice giving all four vertices.
+\newpage
+
+\section{Sharpness with the whole vertex set fixed}
+If $t$ is not two modulo three, neither is $v$ and all four work.
+Otherwise $t=3u+2$ with $u\ge2n$. The four indices start at
+$(u+i-1)/2\ge n$ and are consecutive. As $i$ varies the total range has
+length below $M$, so at most one multiple of $M$ occurs. Avoiding it
+excludes at most four starts of the required parity. Each missing
+element of $F_n$ excludes at most three such starts, leaving at least
+\[
+             \lfloor(n-5)/2\rfloor-3(2r+3)-4\ \ge\ 1 .
+\]
+This finishes the upper bound. The proof uses only the finite section
+on the input and avoids all multiples of $M$ in this last step.
+The lower input $X_0$ is below $L(1)$. This proves the local claim.
+\hfill$\square$
+
+\hd{The data held fixed.}
+We can now read from Section 9 that $V$ and $F$ are independent of $J$.
+Indeed $F=\N\setminus V=F_n\cup L(P\cap Q)$.
+The whole support $C\pairs C$ is also fixed, equal to $\{5\}\cup[7,\infty)$.
+To check this, $2,5,7$ are collisions and every positive multiple of three
+is a collision. For the latter, $3=1+1+1$, and $2a+b$ with $1\le a<n$,
+$0\le b<n$ covers $[2,3n-3]$ in the indices. Thereafter use $a=1$
+and $b=u-2$. If this $b$ is deleted use $a=8n$ and $b=u-16n$,
+which lies between deletion intervals. These weights give the stated
+support by adding $2,7,3$ to appropriate multiples. The first three
+collisions are $2,3,5$, so six is impossible. The earlier bound on $b_*$
+shows the variation by three is best possible.
+
+\hd{One multiplicity distinguishes the four values.}
+Write $d_C(s)$ for the number of unordered pairs of different collisions
+with weight $s$. For $s=3n+10$ and $q=\lceil(n+2)/2\rceil$ we have
+$d_C(s)=2q-3+k$. Indeed pairs in residues zero and one require indices
+summing to $n+3$. The possible residue-one indices are the positive
+even integers through $n+2$ and $n+2$ itself, by repeating a multiple
+and adding one tag. These give $q$ pairs. Inside $F_n$, two indices
+must sum to $n+2$, with the smaller at least three, giving $q-3$ pairs.
+Each $j\in J$ adds just the partner of index $n+2-j$.
+Thus $\mu=d_C(s)+2$ for even $n$ and $d_C(s)+1$ for odd $n$ when
+$n\ge12r+33$.
+
+\newpage
+\section{How many labels are really needed?}
+Take $n\ge12r+33$. Let $J$ be the first $k$ available choices,
+$k=0,1,2$. Adjoin to $X_0$ one collision $t>100n$ congruent to two
+modulo three, for instance $t=150n+2$ by repetition of one.
+This is a challenge of size $\mu$. All weights are one modulo three.
+Each vertex is at least $3n+2$ and is two modulo three, so the least
+usable weight is $6n+7$. Within $X_0$ the largest weight is at most
+$6n+7$. Thus at most one small weight is usable.
+
+The three pairs of opposite edges have the same total, so by size they
+have equal numbers of weights involving $t$. If they used a small
+weight, two incident edges would have that same weight. This is
+impossible. All weights therefore use $t$. On vertices $a<b<c<d$
+there are at least five different weights, since
+$a+b<a+c<b+c<b+d<c+d$. This needs six labels, and Section 10 gives
+a construction with six.
+
+\hd{An unbounded cost for allowing only four.}
+For each $r\ge1$ we give examples with $\mu_4=n+2r+4$.
+Choose any finite cell sizes $m_i\ge2$ for $i\ge0$. Set $a_0=1$,
+$b_i=a_i+m_i$, $a_{i+1}=b_i+2$. Let $K$ be the union of any $r$ cells
+and take
+\[
+\begin{aligned}
+ K_i&=\{34(32^{b_i}+32^{a_i+j}):0\le j<m_i\},\qquad P=\bigcup_iK_i,\\
+ Q&=\{q\ge1:q\bmod17\in\{4,6,9,10,12,14\}\}\cup(K-1)\cup(K+1)\cup K.
+\end{aligned}
+\]
+Private digits give $B_6$. The multiples of 17 in $D$ are exactly $K+K$.
+Thus only different selected cells can be joined by a prescribed zero.
+The colouring by selected cell, using one of these colours elsewhere,
+gives the upper rank bound. A separate colour for the rest gives the
+converse hypothesis. The first points of the chosen cells give a
+triangular minor of size $r$, using $x=0$ and the second point in the
+earlier cell for $z$.
+
+Use $F_n$, two labels $L(p)$ per selected cell, and three collisions
+two modulo three each over ten times the preceding maximum.
+A quartet with at most one label outside $F_n$ has at most three
+usable weights. Every other quartet is $B_4$. Cancel the three extras
+by size, separate the sums of small indices modulo $M$, then recover
+the cell multiplicities point by point from the private digits.
+At most two small indices remain, determined with multiplicity by
+their count and sum. The largest label exceeds the other three combined,
+since even a difference inside a cell exceeds the contributions of
+three earlier labels. Only the extras can be vertices. Section 7
+rules out the quartet, proving the lower bound. Thus
+$\mu_4-\mu=2r+3-k$ is unbounded, even with arbitrarily many late failures.
+\newpage
+
+\section{Scope and verification}
+\hd{Which work does the graph do?}
+If the exact set $F$ is supplied, its finiteness answers the yes-or-no
+question and $|F|+4$ works whenever $F$ is finite. Even without that
+list, a qualitative shortcut is possible in Section 2. Infinitely many
+failures would yield arbitrarily many widely spaced failing addresses.
+Taking every other one gives a triangular minor, using zero and the
+intervening address. This argument alone gives no uniform label bound
+when many failures are close together.
+
+The positive proof in Sections 3--4 obtains its bound on each finite
+input without that argument. The same prescription works when the
+global answer is negative. In Section 8, even complete failure locations
+do not replace the two sumsets at the sharp bound. Sections 9--12 give
+the maximum possible variation when all nonvertices are known as well.
+None of this asserts that every proof of equality must use the graph.
+The existence of a coarse cover of the failures at bounded $\mu$ follows
+in full generality from Section 10 of \shiftref.
+
+\hd{Formal results.}
+See \src{CHECKING.md}{CHECKING.md} for the pinned dependencies.
+The script \src{check-lens.py}{check-lens.py} checks the following
+statements against explicit definitions, rejects changed targets and
+replays the kernel. A rank bound uses a matrix on all addresses
+$0,\ldots,N$. Extending by zeros or restricting to the prescribed
+indices leaves the minimum rank unchanged.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.33\linewidth}p{0.61\linewidth}@{}}
+\toprule
+Source & Result\\\midrule
+\Lfile{Rank}, \Lfile{Decision} & Section bound, decision in Theorem 1
+and the two orders.\\
+\Lfile{Window}, \Lfile{Sample} & Hidden choices, order-four prefixes
+and the finite test of Section 5.\\
+\Lfile{Main} & The two explicit bases at $b=2$, their exact thresholds
+and the impossibility of a function of $F$ alone.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The general constructions in Sections 6--12 are written proofs.
+The scripts \src{checks/lens-twins.py}{lens-twins.py} and
+\src{checks/lens-star.py}{lens-star.py} test finite instances only,
+including all $1\,672$ combinations of $b,s$ and the two masks for
+$1\le b\le3$ in Section 8.
+
+\hd{Sources and credit.}
+\EG, \href{https://www.renyi.hu/~p_erdos/1980-22.pdf\#page=6}{On bases with an exact order},
+\emph{Acta Arith.} 37 (1980), 201--207, Remark 3(iii).
+For matrix rank bounds in graph theory see W.~Haemers,
+\emph{On some problems of Lov\'asz concerning the Shannon capacity
+of a graph} (1979). For shift graphs see Kaiser et al.,
+\href{https://arxiv.org/abs/2601.16342}{arXiv:2601.16342}.
+J.~Lopez, \four{} and \shiftref{} (2026).
+Rahim Iqbal supplied the Lean order definitions.
+An Erd\H{o}s Problem a Day reviewer asked the localization question.
+Javi Lopez coordinated the project. OpenAI Codex (Astra) developed
+the proofs, Lean code, finite checks and text. Er Magnific acknowledges
+Magnific's support.
+\end{document}

@@ -2,6 +2,14 @@
 
 [Main paper](paper.pdf) · [Lean statement](Decision.lean#L122-L131) · [Verification guide](CHECKING.md) · [Public runs](https://github.com/Javilop/erdos-338-restricted-order/actions/workflows/verify.yml) · [Bibliography and credit](#earlier-work-and-credit)
 
+[Pair sums beyond the location of exceptions](papers/lens.pdf) · [TeX](papers/lens.tex) · [Decision](LensDecision.lean) · [Finite test](LensSample.lean) · [Exact thresholds](LensMain.lean) · [Focused replay](check-lens.py)
+
+**31 December 2026.** A partial binary matrix is read from two sumsets of omissions in the basis. In the order-three family of Section 2, bounded minimum rank is equivalent to equality of orders. Rank at most r on a finite section already forces a four-clique on any 2r + 5 collision labels in that section. The positive proof uses a triangular minor and complementary pair sums before any classification of failures.
+
+Two explicit bases have exactly the same five failing collision totals. One needs seven labels, the other nine. Lean certifies both minima. There are also [order-four examples](LensWindow.lean) with arbitrarily many failures under the cutoff where seven labels suffice. The written extension in Section 8 combines the finite test and unbounded ratios of sharp sizes with the failure locations held fixed. Sections 9–12 even fix every vertex and the global pair support. See [scope and reproduction](CHECKING.md#sumset-matrix). An exact list of failures would still decide the qualitative question by its finiteness.
+
+Javi Lopez coordinated this work. OpenAI Codex (Astra) developed the proofs, code, tests and paper. This is a family result for part (iii).
+
 [Sparse translates and the restricted order](papers/shift.pdf) · [TeX](papers/shift.tex) · [Order criterion](ShiftDecision.lean) · [Four queries](ShiftOptimal.lean) · [No finite estimator](ShiftSeparation.lean) · [Focused replay](check-shift.py)
 
 [Eight comparison statements](https://github.com/Javilop/erdos-338-shift/blob/dd711fc3c82de5c9d548ee1f7deecf2a974214ed/Challenge.lean) · [Proofs](https://github.com/Javilop/erdos-338-shift/blob/dd711fc3c82de5c9d548ee1f7deecf2a974214ed/Solution.lean) · [Source revision](https://github.com/Javilop/erdos-338-restricted-order/tree/166a19a1adab02eace4f1ba7e9d4a89fefbd63ba)

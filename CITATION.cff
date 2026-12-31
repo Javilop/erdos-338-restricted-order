@@ -21,6 +21,13 @@ references:
     authors:
       - family-names: Lopez
         given-names: Javi
+    title: "Pair sums beyond the location of exceptions"
+    year: 2026
+    url: "https://github.com/Javilop/erdos-338-restricted-order/blob/main/papers/lens.pdf"
+  - type: report
+    authors:
+      - family-names: Lopez
+        given-names: Javi
     title: "Sparse translates and the restricted order"
     year: 2026
     url: "https://github.com/Javilop/erdos-338-restricted-order/blob/166a19a1adab02eace4f1ba7e9d4a89fefbd63ba/papers/shift.pdf"
